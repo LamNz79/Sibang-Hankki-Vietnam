@@ -272,7 +272,8 @@
     "comingSoon": "Sắp ra mắt",
     "recentVisit": "Lần ghé gần đây",
     "completed": "Đã hoàn tất",
-    "coupons": "Coupon của tôi"
+    "coupons": "Coupon của tôi",
+    "rewards": "Phần thưởng của tôi"
   },
   "ReservationQr": {
     "home": {
@@ -2152,7 +2153,8 @@
       "howToUse": "Cách sử dụng",
       "noStacking": "Không dùng chung với coupon khác.",
       "findTime": "Tìm giờ đặt bàn phù hợp",
-      "goToShop": "Đến Shop"
+      "goToShop": "Đến Shop",
+      "birthdayTagline": "Ước một điều thật đẹp nhé."
     },
     "status": {
       "available": "Dùng được",
@@ -2160,5 +2162,38 @@
       "expired": "Hết hạn"
     },
     "loadError": "Không tải được coupon. Vui lòng thử lại."
+  },
+  "Rewards": {
+    "title": "Phần thưởng của tôi",
+    "heading": "Quán quen của bạn",
+    "visitRewards": "Thưởng lượt ghé",
+    "visits": "{count}/{goal} lượt ghé",
+    "remaining": "Còn {count} lượt ghé nữa để nhận {reward}.",
+    "goalReached": "Đã đạt mục tiêu! Coupon thưởng đã có trong Coupon của tôi.",
+    "noStamps": "Hoàn thành một lượt ghé để nhận tem đầu tiên.",
+    "birthday": {
+      "label": "Quà sinh nhật",
+      "available": "Dùng được {from} - {until}",
+      "saved": "Đã lưu vào Coupon của tôi",
+      "viewCoupon": "Xem coupon"
+    },
+    "activity": {
+      "title": "Hoạt động gần đây",
+      "empty": "Chưa có hoạt động nào.",
+      "STAMP_EARNED": {
+        "title": "Đã hoàn thành lượt ghé",
+        "delta": "+1 tem"
+      },
+      "STAMP_REVERSED": {
+        "title": "Lượt ghé bị hủy",
+        "delta": "-1 tem"
+      },
+      "REWARD_ISSUED": {
+        "title": "Đã nhận coupon thưởng",
+        "delta": "Coupon"
+      }
+    },
+    "howItWorks": "Tem được cộng sau mỗi lượt ghé hoàn thành. Phần thưởng được lưu vào Coupon của tôi.",
+    "loadError": "Không tải được phần thưởng. Vui lòng thử lại."
   }
 }
