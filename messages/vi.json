@@ -1871,40 +1871,31 @@
   "Waitlist": {
     "venue": {
       "title": "Đăng ký hàng chờ",
-      "restaurantLabel": "Nhà hàng",
+      "onsiteToday": "Hàng chờ tại quán · Hôm nay",
       "waitingParties": "{count} nhóm đang chờ",
-      "stepOf": "Bước 1",
-      "chooseMethod": "Bạn muốn đăng ký bằng cách nào?",
-      "chooseMethodHint": "Hàng chờ chỉ đăng ký tại nhà hàng.",
       "phone": "Nhập số điện thoại",
-      "phoneHint": "Số điện thoại giúp nhà hàng tìm lượt đăng ký của bạn.",
-      "memberQr": "Quét QR thành viên trên app",
-      "memberQrHint": "Dùng mã QR thành viên Sibang Hankki của bạn.",
+      "memberQr": "Quét QR trên app",
+      "phoneNoAccount": "Đăng ký bằng số điện thoại không cần tài khoản",
       "changeMethod": "Đổi phương thức",
       "phoneLabel": "Số điện thoại",
       "phonePlaceholder": "Nhập số điện thoại",
       "qrScanned": "Đã quét QR thành viên (demo)",
       "partySize": "Số người",
       "confirm": "Xác nhận và lấy số",
-      "startAnother": "Đăng ký lượt khác",
-      "onsiteTitle": "Bạn đang ở nhà hàng",
-      "onsiteDescription": "Tính năng hàng chờ chỉ đăng ký trực tiếp tại nhà hàng.",
-      "howItWorks": "Cách hoạt động",
-      "howItWorksStep1": "Chọn phương thức đăng ký.",
-      "howItWorksStep2": "Nhận số thứ tự của bạn.",
-      "howItWorksStep3": "Đưa ticket này khi đến lượt."
+      "startAnother": "Đăng ký lượt khác"
     },
     "ticket": {
-      "title": "Số thứ tự của bạn",
+      "title": "Phiếu chờ của bạn",
       "waiting": "Đang chờ",
       "called": "Đã gọi",
-      "waitingTitle": "Bạn đang ở trong hàng chờ",
-      "calledTitle": "Đến lượt bạn",
-      "calledHint": "Vui lòng đến quầy và gặp nhân viên nhà hàng.",
-      "partySize": "Số người",
-      "previewStatus": "Xem thử trạng thái",
+      "waitingTitle": "Bạn đang trong hàng chờ",
+      "calledTitle": "Đến lượt bạn rồi!",
+      "calledHint": "Vui lòng đến quầy lễ tân.",
+      "waitingHint": "Chúng tôi sẽ báo khi đến lượt bạn.",
+      "queueNumber": "Số thứ tự của bạn",
+      "guests": "{count} khách",
       "viewRestaurant": "Xem nhà hàng",
-      "mockNotice": "Số demo - thông báo thật chưa được kết nối."
+      "mockNotice": "Phiếu demo - thông báo thật chưa được kết nối."
     }
   },
   "Navigation": {

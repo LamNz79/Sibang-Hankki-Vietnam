@@ -11,3 +11,7 @@ export type WaitlistTicket = {
 export function callWaitlistTicket(ticket: WaitlistTicket): WaitlistTicket {
   return { ...ticket, status: "called" };
 }
+
+export function formatQueueNumber(sequence: number): string {
+  return "A-" + String(sequence).padStart(3, "0");
+}

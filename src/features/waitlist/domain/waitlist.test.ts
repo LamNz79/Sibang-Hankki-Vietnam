@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { callWaitlistTicket, type WaitlistTicket } from "./waitlist";
+import { callWaitlistTicket, formatQueueNumber, type WaitlistTicket } from "./waitlist";
 
 const ticket: WaitlistTicket = {
   queueNumber: "W-042",
@@ -16,5 +16,10 @@ describe("waitlist ticket transitions", () => {
     expect(ticket.status).toBe("waiting");
     expect(called.status).toBe("called");
     expect(called.queueNumber).toBe(ticket.queueNumber);
+  });
+
+  it("formats queue numbers like A-018", () => {
+    expect(formatQueueNumber(18)).toBe("A-018");
+    expect(formatQueueNumber(1234)).toBe("A-1234");
   });
 });
