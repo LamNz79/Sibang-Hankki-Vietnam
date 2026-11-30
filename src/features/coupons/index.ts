@@ -1,1 +1,1 @@
-export { ApplyCouponScreen, CouponWalletScreen } from "./components/coupon-screens";
+export { ApplyCouponScreen, CouponDetailScreen, CouponWalletScreen } from "./components/coupon-screens";

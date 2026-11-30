@@ -2066,11 +2066,26 @@
       "shop": "Shop"
     },
     "items": {
-      "restaurant100k": "VND 100,000 off",
-      "birthdayDessert": "A dessert on us",
-      "shopFirstOrder": "10% off your first order",
-      "restaurant50kUsed": "VND 50,000 off",
-      "shopAutumnExpired": "15% off autumn picks"
+      "restaurant100k": {
+        "title": "VND 100,000 off",
+        "description": "A thank-you discount for your next dinner at Anan Saigon."
+      },
+      "birthdayDessert": {
+        "title": "A dessert on us",
+        "description": "A complimentary dessert for your birthday visit."
+      },
+      "shopFirstOrder": {
+        "title": "10% off your first order",
+        "description": "Welcome to the Shop. Enjoy 10% off your first purchase."
+      },
+      "restaurant50kUsed": {
+        "title": "VND 50,000 off",
+        "description": "A discount for a dinner at Anan Saigon."
+      },
+      "shopAutumnExpired": {
+        "title": "15% off autumn picks",
+        "description": "Seasonal savings on autumn Shop picks."
+      }
     },
     "scope": {
       "shop": "Shop purchases only",
@@ -2083,7 +2098,6 @@
     "validUntil": "Valid until {date}",
     "validRange": "Valid {from} - {until}",
     "viewDetails": "View details",
-    "useForBooking": "Use for a booking",
     "howToUse": {
       "restaurant": "Select this coupon for an eligible reservation. Staff will confirm its use when you visit.",
       "shop": "Apply this coupon at Shop checkout."
@@ -2106,6 +2120,29 @@
       "note": "One coupon per booking. Staff will verify it at the restaurant.",
       "submit": "Apply coupon",
       "applied": "Coupon applied (demo)."
+    },
+    "detail": {
+      "header": {
+        "restaurant": "Restaurant coupon",
+        "birthday": "Birthday coupon",
+        "shop": "Shop coupon"
+      },
+      "status": "Coupon status",
+      "linked": "Linked to your account. Valid for one use.",
+      "validDates": "Valid dates",
+      "minSpend": "Minimum spend",
+      "maxDiscount": "Maximum discount",
+      "whereToUse": "Where to use",
+      "usesAvailable": "Uses available",
+      "howToUse": "How to use",
+      "noStacking": "Cannot be combined with another coupon.",
+      "findTime": "Find an eligible time",
+      "goToShop": "Go to Shop"
+    },
+    "status": {
+      "available": "Available",
+      "used": "Used",
+      "expired": "Expired"
     }
   }
 }
