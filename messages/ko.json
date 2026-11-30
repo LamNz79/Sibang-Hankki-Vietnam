@@ -285,7 +285,8 @@
     "recentVisit": "최근 방문",
     "completed": "완료",
     "coupons": "내 쿠폰",
-    "waitlist": "대기"
+    "waitlist": "대기",
+    "rewards": "내 리워드"
   },
   "ReservationQr": {
     "home": {

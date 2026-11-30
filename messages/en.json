@@ -285,7 +285,8 @@
     "recentVisit": "Recent visit",
     "completed": "Completed",
     "coupons": "My coupons",
-    "waitlist": "Waitlist"
+    "waitlist": "Waitlist",
+    "rewards": "My rewards"
   },
   "ReservationQr": {
     "home": {
