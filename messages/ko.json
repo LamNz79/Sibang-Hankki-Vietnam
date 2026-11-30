@@ -1868,6 +1868,36 @@
       "errorHint": "이전 설정이 유지됩니다. 다시 시도하세요."
     }
   },
+  "Waitlist": {
+    "venue": {
+      "title": "대기 등록",
+      "onsiteToday": "현장 대기 · 오늘",
+      "waitingParties": "{count}팀 대기 중",
+      "phone": "전화번호 입력",
+      "memberQr": "내 앱 QR 스캔",
+      "phoneNoAccount": "전화번호 등록은 계정이 필요 없습니다",
+      "changeMethod": "방법 변경",
+      "phoneLabel": "전화번호",
+      "phonePlaceholder": "전화번호 입력",
+      "qrScanned": "회원 QR 스캔 완료 (데모)",
+      "partySize": "인원",
+      "confirm": "확인하고 번호 받기",
+      "startAnother": "다른 등록 시작"
+    },
+    "ticket": {
+      "title": "나의 대기표",
+      "waiting": "대기 중",
+      "called": "호출됨",
+      "waitingTitle": "대기열에 등록되었습니다",
+      "calledTitle": "입장하실 차례입니다!",
+      "calledHint": "리셉션으로 와 주세요.",
+      "waitingHint": "차례가 되면 알려 드립니다.",
+      "queueNumber": "대기 번호",
+      "guests": "{count}명",
+      "viewRestaurant": "레스토랑 보기",
+      "mockNotice": "데모 대기표 - 실시간 알림은 연결되지 않았습니다."
+    }
+  },
   "Navigation": {
     "customer": {
       "home": "홈",

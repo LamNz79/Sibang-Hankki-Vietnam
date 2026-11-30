@@ -1868,6 +1868,36 @@
       "errorHint": "Your previous settings are still active. Try again."
     }
   },
+  "Waitlist": {
+    "venue": {
+      "title": "Join the waitlist",
+      "onsiteToday": "On-site waitlist · Today",
+      "waitingParties": "{count} parties waiting",
+      "phone": "Enter phone number",
+      "memberQr": "Scan my app QR",
+      "phoneNoAccount": "Phone registration needs no account",
+      "changeMethod": "Change method",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Enter phone number",
+      "qrScanned": "Member QR scanned (demo)",
+      "partySize": "Party size",
+      "confirm": "Confirm and get number",
+      "startAnother": "Start another registration"
+    },
+    "ticket": {
+      "title": "Your waiting ticket",
+      "waiting": "Waiting",
+      "called": "Called",
+      "waitingTitle": "You are in the queue",
+      "calledTitle": "It's your turn!",
+      "calledHint": "Please come to reception.",
+      "waitingHint": "We will notify you when it is your turn.",
+      "queueNumber": "Your queue number",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "viewRestaurant": "View restaurant",
+      "mockNotice": "Demo ticket - live notifications are not connected."
+    }
+  },
   "Navigation": {
     "customer": {
       "home": "Home",
