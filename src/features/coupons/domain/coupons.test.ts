@@ -6,6 +6,8 @@ const restaurantCoupon: Coupon = {
   kind: "restaurant",
   scope: "restaurant",
   status: "available",
+  title: "t",
+  description: null,
   discount: { type: "amount", value: 100_000 },
   restaurantSlug: "anan-saigon",
   minSpend: 500_000,
@@ -17,6 +19,8 @@ const shopCoupon: Coupon = {
   kind: "shop",
   scope: "shop",
   status: "available",
+  title: "t",
+  description: null,
   discount: { type: "percent", value: 10, max: 50_000 },
   validUntil: "2026-12-31",
 };

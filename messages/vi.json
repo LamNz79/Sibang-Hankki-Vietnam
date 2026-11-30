@@ -1883,7 +1883,8 @@
       "qrScanned": "Đã quét QR thành viên (demo)",
       "partySize": "Số người",
       "confirm": "Xác nhận và lấy số",
-      "startAnother": "Đăng ký lượt khác"
+      "startAnother": "Đăng ký lượt khác",
+      "registerError": "Không đăng ký được. Vui lòng thử lại."
     },
     "ticket": {
       "title": "Phiếu chờ của bạn",
@@ -1896,8 +1897,13 @@
       "queueNumber": "Số thứ tự của bạn",
       "guests": "{count} khách",
       "viewRestaurant": "Xem nhà hàng",
-      "mockNotice": "Phiếu demo - thông báo thật chưa được kết nối."
-    }
+      "mockNotice": "Phiếu demo - thông báo thật chưa được kết nối.",
+      "closed": "Đã kết thúc",
+      "closedTitle": "Phiếu chờ này đã đóng",
+      "closedHint": "Cảm ơn bạn đã ghé quán.",
+      "notFound": "Không tìm thấy phiếu chờ."
+    },
+    "loadError": "Không tải được hàng chờ. Vui lòng thử lại."
   },
   "Navigation": {
     "customer": {
@@ -2095,28 +2101,6 @@
       "birthday": "Sinh nhật",
       "shop": "Shop"
     },
-    "items": {
-      "restaurant100k": {
-        "title": "Giảm 100.000 ₫",
-        "description": "Ưu đãi cảm ơn cho bữa tối tiếp theo của bạn tại Anan Saigon."
-      },
-      "birthdayDessert": {
-        "title": "Tặng bạn một món tráng miệng",
-        "description": "Một món tráng miệng miễn phí cho lần ghé quán dịp sinh nhật."
-      },
-      "shopFirstOrder": {
-        "title": "Giảm 10% đơn đầu tiên",
-        "description": "Chào mừng bạn đến Shop. Giảm 10% cho lần mua đầu tiên."
-      },
-      "restaurant50kUsed": {
-        "title": "Giảm 50.000 ₫",
-        "description": "Ưu đãi cho bữa ăn tại Anan Saigon."
-      },
-      "shopAutumnExpired": {
-        "title": "Giảm 15% sản phẩm mùa thu",
-        "description": "Ưu đãi theo mùa cho các sản phẩm mùa thu ở Shop."
-      }
-    },
     "scope": {
       "shop": "Chỉ áp dụng khi mua ở Shop",
       "dineIn": "Các nhà hàng ăn tại chỗ được chọn"
@@ -2149,7 +2133,8 @@
       "payAtRestaurant": "Thanh toán tại nhà hàng",
       "note": "Mỗi lượt đặt bàn dùng một coupon. Nhân viên sẽ kiểm tra tại nhà hàng.",
       "submit": "Áp dụng coupon",
-      "applied": "Đã áp dụng coupon (demo)."
+      "applied": "Đã áp dụng coupon (demo).",
+      "applyError": "Không áp dụng được coupon. Vui lòng thử lại."
     },
     "detail": {
       "header": {
@@ -2173,6 +2158,7 @@
       "available": "Dùng được",
       "used": "Đã dùng",
       "expired": "Hết hạn"
-    }
+    },
+    "loadError": "Không tải được coupon. Vui lòng thử lại."
   }
 }

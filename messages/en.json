@@ -1883,7 +1883,8 @@
       "qrScanned": "Member QR scanned (demo)",
       "partySize": "Party size",
       "confirm": "Confirm and get number",
-      "startAnother": "Start another registration"
+      "startAnother": "Start another registration",
+      "registerError": "Could not register. Please try again."
     },
     "ticket": {
       "title": "Your waiting ticket",
@@ -1896,8 +1897,13 @@
       "queueNumber": "Your queue number",
       "guests": "{count, plural, one {# guest} other {# guests}}",
       "viewRestaurant": "View restaurant",
-      "mockNotice": "Demo ticket - live notifications are not connected."
-    }
+      "mockNotice": "Demo ticket - live notifications are not connected.",
+      "closed": "Finished",
+      "closedTitle": "This ticket is closed",
+      "closedHint": "Thank you for visiting.",
+      "notFound": "Waitlist ticket not found."
+    },
+    "loadError": "Could not load the waitlist. Please try again."
   },
   "Navigation": {
     "customer": {
@@ -2095,28 +2101,6 @@
       "birthday": "Birthday",
       "shop": "Shop"
     },
-    "items": {
-      "restaurant100k": {
-        "title": "VND 100,000 off",
-        "description": "A thank-you discount for your next dinner at Anan Saigon."
-      },
-      "birthdayDessert": {
-        "title": "A dessert on us",
-        "description": "A complimentary dessert for your birthday visit."
-      },
-      "shopFirstOrder": {
-        "title": "10% off your first order",
-        "description": "Welcome to the Shop. Enjoy 10% off your first purchase."
-      },
-      "restaurant50kUsed": {
-        "title": "VND 50,000 off",
-        "description": "A discount for a dinner at Anan Saigon."
-      },
-      "shopAutumnExpired": {
-        "title": "15% off autumn picks",
-        "description": "Seasonal savings on autumn Shop picks."
-      }
-    },
     "scope": {
       "shop": "Shop purchases only",
       "dineIn": "Selected dine-in restaurants"
@@ -2149,7 +2133,8 @@
       "payAtRestaurant": "Pay at restaurant",
       "note": "One coupon per booking. Staff will verify it at the restaurant.",
       "submit": "Apply coupon",
-      "applied": "Coupon applied (demo)."
+      "applied": "Coupon applied (demo).",
+      "applyError": "Could not apply the coupon. Please try again."
     },
     "detail": {
       "header": {
@@ -2173,6 +2158,7 @@
       "available": "Available",
       "used": "Used",
       "expired": "Expired"
-    }
+    },
+    "loadError": "Could not load coupons. Please try again."
   }
 }

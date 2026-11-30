@@ -12,6 +12,8 @@ export type Coupon = {
   /** Where it can be redeemed: restaurant bookings or Shop orders. */
   scope: "restaurant" | "shop";
   status: CouponStatus;
+  title: string;
+  description: string | null;
   discount: CouponDiscount;
   /** Restaurant-scoped coupons limited to one restaurant; undefined = any participating restaurant. */
   restaurantSlug?: string;
