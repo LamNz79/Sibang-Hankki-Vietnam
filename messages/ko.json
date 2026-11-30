@@ -1883,7 +1883,8 @@
       "qrScanned": "회원 QR 스캔 완료 (데모)",
       "partySize": "인원",
       "confirm": "확인하고 번호 받기",
-      "startAnother": "다른 등록 시작"
+      "startAnother": "다른 등록 시작",
+      "registerError": "등록하지 못했습니다. 다시 시도해 주세요."
     },
     "ticket": {
       "title": "나의 대기표",
@@ -1896,8 +1897,13 @@
       "queueNumber": "대기 번호",
       "guests": "{count}명",
       "viewRestaurant": "레스토랑 보기",
-      "mockNotice": "데모 대기표 - 실시간 알림은 연결되지 않았습니다."
-    }
+      "mockNotice": "데모 대기표 - 실시간 알림은 연결되지 않았습니다.",
+      "closed": "종료",
+      "closedTitle": "종료된 대기표입니다",
+      "closedHint": "방문해 주셔서 감사합니다.",
+      "notFound": "대기표를 찾을 수 없습니다."
+    },
+    "loadError": "대기 정보를 불러오지 못했습니다. 다시 시도해 주세요."
   },
   "Navigation": {
     "customer": {
@@ -2095,28 +2101,6 @@
       "birthday": "생일",
       "shop": "샵"
     },
-    "items": {
-      "restaurant100k": {
-        "title": "100,000동 할인",
-        "description": "Anan Saigon에서의 다음 식사를 위한 감사 할인입니다."
-      },
-      "birthdayDessert": {
-        "title": "디저트를 선물해 드려요",
-        "description": "생일 방문 시 디저트를 무료로 드립니다."
-      },
-      "shopFirstOrder": {
-        "title": "첫 주문 10% 할인",
-        "description": "샵에 오신 것을 환영합니다. 첫 구매 10% 할인."
-      },
-      "restaurant50kUsed": {
-        "title": "50,000동 할인",
-        "description": "Anan Saigon 식사 할인입니다."
-      },
-      "shopAutumnExpired": {
-        "title": "가을 상품 15% 할인",
-        "description": "샵 가을 상품 시즌 할인입니다."
-      }
-    },
     "scope": {
       "shop": "샵 구매 전용",
       "dineIn": "일부 매장 식사 레스토랑"
@@ -2149,7 +2133,8 @@
       "payAtRestaurant": "레스토랑에서 결제",
       "note": "예약당 쿠폰 1장만 사용할 수 있습니다. 레스토랑에서 직원이 확인합니다.",
       "submit": "쿠폰 적용",
-      "applied": "쿠폰이 적용되었습니다 (데모)."
+      "applied": "쿠폰이 적용되었습니다 (데모).",
+      "applyError": "쿠폰을 적용하지 못했습니다. 다시 시도해 주세요."
     },
     "detail": {
       "header": {
@@ -2173,6 +2158,7 @@
       "available": "사용 가능",
       "used": "사용 완료",
       "expired": "기간 만료"
-    }
+    },
+    "loadError": "쿠폰을 불러오지 못했습니다. 다시 시도해 주세요."
   }
 }

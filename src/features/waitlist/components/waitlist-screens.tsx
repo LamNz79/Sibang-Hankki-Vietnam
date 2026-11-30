@@ -7,6 +7,7 @@ import {
   Button,
   Card,
   Group,
+  Loader,
   NumberInput,
   Paper,
   Stack,
@@ -25,37 +26,27 @@ import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { PrimaryActionButton, StatusBadge, SurfaceCard } from "@/components/ui";
 import { LanguageSelect } from "@/features/i18n";
 import { uiColors } from "@/theme";
-import {
-  callWaitlistTicket,
-  formatQueueNumber,
-  type WaitlistStatus,
-  type WaitlistTicket,
-} from "../domain/waitlist";
+import type { WaitlistTicket } from "../domain/waitlist";
+import { demoMemberToken, demoVenueSlug } from "../data/demo-waitlist-api";
+import { useRegisterWaitlist, useVenueWaitlist, useWaitlistEntry } from "../hooks/use-waitlist";
 
-// Illustrative demo data (spec: "Illustrative prices, times, policies and customer data").
-const demoRestaurant = {
-  name: "Anan Saigon",
-  slug: "anan-saigon",
-  area: "Vietnamese · Ho Chi Minh City",
-  waitingParties: 8,
-  nextQueue: 18,
-};
-
-const demoTicket: WaitlistTicket = {
-  queueNumber: formatQueueNumber(demoRestaurant.nextQueue),
-  partySize: 2,
-  restaurantName: demoRestaurant.name,
-  restaurantSlug: demoRestaurant.slug,
-  status: "waiting",
-};
+function QueryState({ isError }: { isError: boolean }) {
+  const t = useTranslations("Waitlist");
+  return isError ? (
+    <Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>
+  ) : (
+    <Group justify="center" py="xl"><Loader color="warmCoral" /></Group>
+  );
+}
 
 export function VenueWaitlistScreen() {
   const t = useTranslations("Waitlist.venue");
   const [method, setMethod] = useState<"phone" | "qr" | null>(null);
   const [phone, setPhone] = useState("");
   const [partySize, setPartySize] = useState<number | string>(2);
-  const [nextQueue, setNextQueue] = useState(demoRestaurant.nextQueue);
   const [ticket, setTicket] = useState<WaitlistTicket | null>(null);
+  const summary = useVenueWaitlist(demoVenueSlug);
+  const registration = useRegisterWaitlist(demoVenueSlug);
 
   const reset = () => {
     setTicket(null);
@@ -65,12 +56,11 @@ export function VenueWaitlistScreen() {
   };
 
   const register = () => {
-    setTicket({
-      ...demoTicket,
-      queueNumber: formatQueueNumber(nextQueue),
-      partySize: Number(partySize) || 1,
-    });
-    setNextQueue((value) => value + 1);
+    const base = { idempotencyKey: crypto.randomUUID(), partySize: Number(partySize) || 1 };
+    registration.mutate(
+      method === "qr" ? { ...base, method: "MEMBER_QR", memberToken: demoMemberToken } : { ...base, method: "PHONE", phone },
+      { onSuccess: setTicket },
+    );
   };
 
   const canConfirm = method === "qr" || phone.replace(/\D/g, "").length >= 8;
@@ -95,6 +85,8 @@ export function VenueWaitlistScreen() {
             {t("startAnother")}
           </Button>
         </>
+      ) : summary.isPending || summary.isError ? (
+        <QueryState isError={summary.isError} />
       ) : (
         <>
           <Paper p="md" radius="lg" withBorder style={{ background: uiColors.brandPrimarySubtle }}>
@@ -102,12 +94,14 @@ export function VenueWaitlistScreen() {
               <Text size="sm" fw={700} c={uiColors.brandPrimary}>
                 {t("onsiteToday")}
               </Text>
-              <Title order={2}>{demoRestaurant.name}</Title>
-              <Text size="sm" c={uiColors.textSecondary}>{demoRestaurant.area}</Text>
+              <Title order={2}>{summary.data.restaurant.name}</Title>
+              <Text size="sm" c={uiColors.textSecondary}>
+                {[summary.data.restaurant.cuisineType, summary.data.restaurant.cityName].filter(Boolean).join(" · ")}
+              </Text>
               <Group gap={6}>
                 <IconUsers size={16} />
                 <Text size="sm" fw={700}>
-                  {t("waitingParties", { count: demoRestaurant.waitingParties })}
+                  {t("waitingParties", { count: summary.data.waitingParties })}
                 </Text>
               </Group>
             </Stack>
@@ -170,9 +164,10 @@ export function VenueWaitlistScreen() {
                   </Card>
                 )}
                 <NumberInput label={t("partySize")} min={1} max={20} value={partySize} onChange={setPartySize} />
-                <PrimaryActionButton color="warmCoral" size="lg" disabled={!canConfirm} onClick={register}>
+                <PrimaryActionButton color="warmCoral" size="lg" disabled={!canConfirm} loading={registration.isPending} onClick={register}>
                   {t("confirm")}
                 </PrimaryActionButton>
+                {registration.isError ? <Text size="sm" c="red" ta="center">{t("registerError")}</Text> : null}
               </Stack>
             </SurfaceCard>
           )}
@@ -182,10 +177,18 @@ export function VenueWaitlistScreen() {
   );
 }
 
-// Opened from the call notification. Demo: `?status=waiting` previews the waiting state.
-export function CustomerWaitlistScreen({ status = "called" }: { status?: WaitlistStatus }) {
+// Opened from the call notification (real route: /waitlist/{entryId}).
+export function CustomerWaitlistScreen({ entryId }: { entryId: string }) {
   const t = useTranslations("Waitlist.ticket");
-  const ticket = status === "called" ? callWaitlistTicket(demoTicket) : demoTicket;
+  const { data: ticket, isPending, isError } = useWaitlistEntry(entryId);
+
+  if (isPending || isError || !ticket) {
+    return (
+      <MobileShell title={t("title")} backHref="/" bottomNav={<BottomNav activePath="" />}>
+        {ticket === null ? <Text ta="center">{t("notFound")}</Text> : <QueryState isError={isError} />}
+      </MobileShell>
+    );
+  }
 
   return (
     <MobileShell title={t("title")} backHref="/" bottomNav={<BottomNav activePath="" />}>
@@ -207,18 +210,19 @@ export function CustomerWaitlistScreen({ status = "called" }: { status?: Waitlis
 function WaitlistTicketCard({ ticket }: { ticket: WaitlistTicket }) {
   const t = useTranslations("Waitlist.ticket");
   const called = ticket.status === "called";
+  const key = ticket.status;
 
   return (
     <SurfaceCard tone={called ? "brand" : "default"} p="xl">
       <Stack align="center" gap="sm">
-        <Title order={2} ta="center">{t(called ? "calledTitle" : "waitingTitle")}</Title>
+        <Title order={2} ta="center">{t(`${key}Title`)}</Title>
         <Text size="sm" c={uiColors.textSecondary}>{ticket.restaurantName}</Text>
         <Text size="sm" c={uiColors.textSecondary}>{t("queueNumber")}</Text>
         <Title order={1} size="3.4rem">{ticket.queueNumber}</Title>
         <Text fw={700}>{t("guests", { count: ticket.partySize })}</Text>
-        <StatusBadge tone={called ? "success" : "warning"}>{t(called ? "called" : "waiting")}</StatusBadge>
+        <StatusBadge tone={called ? "success" : key === "waiting" ? "warning" : "neutral"}>{t(key)}</StatusBadge>
         <Text ta="center" fw={700} c={called ? uiColors.statusSuccessText : uiColors.textSecondary}>
-          {t(called ? "calledHint" : "waitingHint")}
+          {t(`${key}Hint`)}
         </Text>
       </Stack>
     </SurfaceCard>

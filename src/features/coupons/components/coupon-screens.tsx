@@ -4,78 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Box, Button, Divider, Group, Radio, SegmentedControl, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Box, Button, Divider, Group, Loader, Radio, SegmentedControl, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconCake, IconChevronRight, IconShoppingBag, IconTicket, IconToolsKitchen2 } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { PrimaryActionButton, StatusBadge, SurfaceCard } from "@/components/ui";
 import { uiColors, uiRadii } from "@/theme";
-import {
-  couponDiscountAmount,
-  couponIneligibleReason,
-  type Coupon,
-  type CouponStatus,
-} from "../domain/coupons";
-
-// shortcut: illustrative demo coupons and booking; replace with the coupon API when issuing/redemption exists.
-const demoCoupons: Coupon[] = [
-  {
-    id: "restaurant100k",
-    kind: "restaurant",
-    scope: "restaurant",
-    status: "available",
-    discount: { type: "amount", value: 100_000 },
-    restaurantSlug: "anan-saigon",
-    restaurantName: "Anan Saigon",
-    minSpend: 500_000,
-    validUntil: "2026-11-30",
-  },
-  {
-    id: "birthdayDessert",
-    kind: "birthday",
-    scope: "restaurant",
-    status: "available",
-    discount: { type: "item" },
-    minSpend: 300_000,
-    validFrom: "2026-11-25",
-    validUntil: "2026-12-01",
-  },
-  {
-    id: "shopFirstOrder",
-    kind: "shop",
-    scope: "shop",
-    status: "available",
-    discount: { type: "percent", value: 10, max: 50_000 },
-    validUntil: "2026-12-31",
-  },
-  {
-    id: "restaurant50kUsed",
-    kind: "restaurant",
-    scope: "restaurant",
-    status: "used",
-    discount: { type: "amount", value: 50_000 },
-    restaurantSlug: "anan-saigon",
-    restaurantName: "Anan Saigon",
-    minSpend: 300_000,
-    validUntil: "2026-11-15",
-  },
-  {
-    id: "shopAutumnExpired",
-    kind: "shop",
-    scope: "shop",
-    status: "expired",
-    discount: { type: "percent", value: 15, max: 100_000 },
-    validUntil: "2026-10-31",
-  },
-];
-
-const demoBooking = {
-  restaurantSlug: "anan-saigon",
-  restaurantName: "Anan Saigon",
-  date: "2026-11-28T19:30:00",
-  guests: 2,
-  menu: [{ name: "Dim sum set", quantity: 2, price: 350_000 }],
-};
+import type { Coupon, CouponStatus } from "../domain/coupons";
+import { demoReservationDraft } from "../data/demo-coupon-api";
+import { useApplyCoupon, useCouponEligibility, useMyCoupon, useMyCoupons } from "../hooks/use-coupons";
 
 function useCouponFormat() {
   const t = useTranslations("Coupons");
@@ -88,8 +25,6 @@ function useCouponFormat() {
   return {
     t,
     money,
-    title: (coupon: Coupon) => t(`items.${coupon.id}.title` as "items.restaurant100k.title"),
-    description: (coupon: Coupon) => t(`items.${coupon.id}.description` as "items.restaurant100k.description"),
     where: (coupon: Coupon) =>
       coupon.scope === "shop" ? t("scope.shop") : coupon.restaurantName ?? t("scope.dineIn"),
     condition: (coupon: Coupon) =>
@@ -107,6 +42,15 @@ function useCouponFormat() {
   };
 }
 
+function QueryState({ isError }: { isError: boolean }) {
+  const t = useTranslations("Coupons");
+  return isError ? (
+    <Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>
+  ) : (
+    <Group justify="center" py="xl"><Loader color="warmCoral" /></Group>
+  );
+}
+
 const kindStyle = {
   restaurant: { icon: IconToolsKitchen2, color: uiColors.brandPrimary, surface: uiColors.brandPrimarySubtle },
   birthday: { icon: IconCake, color: uiColors.accentVipText, surface: uiColors.accentVipSurface },
@@ -119,8 +63,9 @@ export function CouponWalletScreen() {
   const f = useCouponFormat();
   const { t } = f;
   const [status, setStatus] = useState<CouponStatus>("available");
-  const count = (value: CouponStatus) => demoCoupons.filter((coupon) => coupon.status === value).length;
-  const visible = demoCoupons.filter((coupon) => coupon.status === status);
+  const { data: coupons = [], isPending, isError } = useMyCoupons();
+  const count = (value: CouponStatus) => coupons.filter((coupon) => coupon.status === value).length;
+  const visible = coupons.filter((coupon) => coupon.status === status);
 
   return (
     <MobileShell title={t("wallet.title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
@@ -137,7 +82,9 @@ export function CouponWalletScreen() {
         ]}
       />
 
-      {visible.length === 0 ? (
+      {isPending || isError ? (
+        <QueryState isError={isError} />
+      ) : visible.length === 0 ? (
         <Text ta="center" c={uiColors.textSecondary}>{t("wallet.empty")}</Text>
       ) : (
         visible.map((coupon) => {
@@ -158,7 +105,7 @@ export function CouponWalletScreen() {
                       <Text size="xs" fw={800} tt="uppercase" c={kind.color}>{t(`kind.${coupon.kind}`)}</Text>
                       {!active ? <StatusBadge tone={statusTone[coupon.status]}>{t(`status.${coupon.status}`)}</StatusBadge> : null}
                     </Group>
-                    <Title order={3}>{f.title(coupon)}</Title>
+                    <Title order={3}>{coupon.title}</Title>
                     <Text size="sm">{f.where(coupon)}</Text>
                     {condition ? <Text size="sm" c={uiColors.textSecondary}>{condition}</Text> : null}
                     <Group justify="space-between" mt={4} wrap="nowrap">
@@ -191,8 +138,15 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 export function CouponDetailScreen({ couponId }: { couponId: string }) {
   const f = useCouponFormat();
   const { t, money } = f;
-  const coupon = demoCoupons.find((item) => item.id === couponId);
-  if (!coupon) notFound();
+  const { data: coupon, isPending, isError } = useMyCoupon(couponId);
+  if (coupon === null) notFound();
+  if (isPending || isError || !coupon) {
+    return (
+      <MobileShell title={t("wallet.title")} backHref="/my/coupons" bottomNav={<BottomNav activePath="/my" />}>
+        <QueryState isError={isError} />
+      </MobileShell>
+    );
+  }
 
   const kind = kindStyle[coupon.kind];
   const KindIcon = kind.icon;
@@ -215,8 +169,8 @@ export function CouponDetailScreen({ couponId }: { couponId: string }) {
             <KindIcon size={30} color={kind.color} />
           </ThemeIcon>
           <Text size="xs" fw={800} tt="uppercase" c={kind.color}>{t(`kind.${coupon.kind}`)}</Text>
-          <Title order={2} ta="center">{f.title(coupon)}</Title>
-          <Text size="sm" ta="center" c={uiColors.textSecondary}>{f.description(coupon)}</Text>
+          <Title order={2} ta="center">{coupon.title}</Title>
+          <Text size="sm" ta="center" c={uiColors.textSecondary}>{coupon.description}</Text>
         </Stack>
       </SurfaceCard>
 
@@ -260,29 +214,33 @@ export function ApplyCouponScreen() {
   const f = useCouponFormat();
   const { t, money } = f;
   const locale = useLocale();
-  const subtotal = demoBooking.menu.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const booking = { restaurantSlug: demoBooking.restaurantSlug, subtotal };
-  const options = demoCoupons.filter((coupon) => coupon.status === "available");
-  const [selectedId, setSelectedId] = useState<string | null>(
-    options.find((coupon) => couponIneligibleReason(coupon, booking) === null)?.id ?? null,
-  );
+  const draft = demoReservationDraft;
+  const subtotal = draft.menu.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const coupons = useMyCoupons();
+  const eligibility = useCouponEligibility({ restaurantSlug: draft.restaurantSlug, subtotal, reservationId: draft.reservationId });
+  const applyCoupon = useApplyCoupon();
+  const checks = new Map((eligibility.data ?? []).map((check) => [check.couponId, check]));
+  const options = (coupons.data ?? []).filter((coupon) => coupon.status === "available" && checks.has(coupon.id));
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  // Default to the first eligible coupon until the customer picks one.
+  const selectedId = pickedId ?? options.find((coupon) => checks.get(coupon.id)?.reason === null)?.id ?? null;
   const selected = options.find((coupon) => coupon.id === selectedId) ?? null;
-  const discount = selected ? couponDiscountAmount(selected, subtotal) : 0;
+  const discount = selected ? checks.get(selected.id)?.discountAmount ?? 0 : 0;
   const bookingDate = new Intl.DateTimeFormat(locale, {
     weekday: "short",
     day: "numeric",
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(new Date(demoBooking.date));
+  }).format(new Date(draft.startsAt));
 
   return (
     <MobileShell title={t("apply.title")} backHref="/my/coupons" bottomNav={<BottomNav activePath="/reservations" />}>
       <SurfaceCard p="md">
         <Stack gap={4}>
-          <Title order={3}>{demoBooking.restaurantName}</Title>
+          <Title order={3}>{draft.restaurantName}</Title>
           <Text size="sm" c={uiColors.textSecondary}>
-            {bookingDate} · {t("apply.guests", { count: demoBooking.guests })}
+            {bookingDate} · {t("apply.guests", { count: draft.partySize })}
           </Text>
         </Stack>
       </SurfaceCard>
@@ -292,17 +250,20 @@ export function ApplyCouponScreen() {
           <Text fw={700}>{t("apply.selectedMenu")}</Text>
           <Text fw={800}>{money(subtotal)}</Text>
         </Group>
-        {demoBooking.menu.map((item) => (
+        {draft.menu.map((item) => (
           <Text key={item.name} size="sm" c={uiColors.textSecondary}>
             {item.name} × {item.quantity}
           </Text>
         ))}
       </SurfaceCard>
 
-      <Radio.Group value={selectedId} onChange={setSelectedId} aria-label={t("apply.title")}>
+      {coupons.isPending || eligibility.isPending || coupons.isError || eligibility.isError ? (
+        <QueryState isError={coupons.isError || eligibility.isError} />
+      ) : (
+      <Radio.Group value={selectedId} onChange={setPickedId} aria-label={t("apply.title")}>
         <Stack gap="sm">
           {options.map((coupon) => {
-            const reason = couponIneligibleReason(coupon, booking);
+            const reason = checks.get(coupon.id)?.reason ?? null;
             const condition = f.condition(coupon);
             return (
               <Radio.Card key={coupon.id} value={coupon.id} disabled={reason !== null} radius="lg" p="md"
@@ -310,7 +271,7 @@ export function ApplyCouponScreen() {
                 <Group wrap="nowrap" align="flex-start">
                   <Radio.Indicator />
                   <Stack gap={2} style={{ flex: 1 }}>
-                    <Text fw={800}>{f.title(coupon)}</Text>
+                    <Text fw={800}>{coupon.title}</Text>
                     <Text size="sm" c={uiColors.textSecondary}>
                       {[f.where(coupon), condition].filter(Boolean).join(" · ")}
                     </Text>
@@ -326,6 +287,7 @@ export function ApplyCouponScreen() {
           })}
         </Stack>
       </Radio.Group>
+      )}
 
       <SurfaceCard p="md">
         <Stack gap="xs">
@@ -356,7 +318,17 @@ export function ApplyCouponScreen() {
         color="warmCoral"
         size="lg"
         disabled={!selected}
-        onClick={() => notifications.show({ message: t("apply.applied"), color: "teal" })}
+        loading={applyCoupon.isPending}
+        onClick={() =>
+          selected &&
+          applyCoupon.mutate(
+            { reservationId: draft.reservationId, couponId: selected.id },
+            {
+              onSuccess: () => notifications.show({ message: t("apply.applied"), color: "teal" }),
+              onError: () => notifications.show({ message: t("apply.applyError"), color: "red" }),
+            },
+          )
+        }
       >
         {t("apply.submit")}
       </PrimaryActionButton>
