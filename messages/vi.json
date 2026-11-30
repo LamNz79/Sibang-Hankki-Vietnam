@@ -271,7 +271,8 @@
     "pastCount": "{count} trước đây",
     "comingSoon": "Sắp ra mắt",
     "recentVisit": "Lần ghé gần đây",
-    "completed": "Đã hoàn tất"
+    "completed": "Đã hoàn tất",
+    "coupons": "Coupon của tôi"
   },
   "ReservationQr": {
     "home": {
@@ -2078,6 +2079,100 @@
       "low": "Giá: thấp đến cao",
       "high": "Giá: cao đến thấp",
       "name": "Tên: A–Z"
+    }
+  },
+  "Coupons": {
+    "wallet": {
+      "title": "Coupon của tôi",
+      "heading": "Một chút ưu đãi dành cho bạn",
+      "available": "Dùng được {count}",
+      "used": "Đã dùng",
+      "expired": "Hết hạn",
+      "empty": "Chưa có coupon nào."
+    },
+    "kind": {
+      "restaurant": "Nhà hàng",
+      "birthday": "Sinh nhật",
+      "shop": "Shop"
+    },
+    "items": {
+      "restaurant100k": {
+        "title": "Giảm 100.000 ₫",
+        "description": "Ưu đãi cảm ơn cho bữa tối tiếp theo của bạn tại Anan Saigon."
+      },
+      "birthdayDessert": {
+        "title": "Tặng bạn một món tráng miệng",
+        "description": "Một món tráng miệng miễn phí cho lần ghé quán dịp sinh nhật."
+      },
+      "shopFirstOrder": {
+        "title": "Giảm 10% đơn đầu tiên",
+        "description": "Chào mừng bạn đến Shop. Giảm 10% cho lần mua đầu tiên."
+      },
+      "restaurant50kUsed": {
+        "title": "Giảm 50.000 ₫",
+        "description": "Ưu đãi cho bữa ăn tại Anan Saigon."
+      },
+      "shopAutumnExpired": {
+        "title": "Giảm 15% sản phẩm mùa thu",
+        "description": "Ưu đãi theo mùa cho các sản phẩm mùa thu ở Shop."
+      }
+    },
+    "scope": {
+      "shop": "Chỉ áp dụng khi mua ở Shop",
+      "dineIn": "Các nhà hàng ăn tại chỗ được chọn"
+    },
+    "condition": {
+      "minSpend": "Cho hóa đơn từ {amount}",
+      "maxDiscount": "Giảm tối đa {amount}"
+    },
+    "validUntil": "Hạn dùng đến {date}",
+    "validRange": "Hạn dùng {from} - {until}",
+    "viewDetails": "Xem chi tiết",
+    "howToUse": {
+      "restaurant": "Chọn coupon này cho lượt đặt bàn đủ điều kiện. Nhân viên sẽ xác nhận khi bạn đến quán.",
+      "shop": "Áp dụng coupon này khi thanh toán ở Shop."
+    },
+    "apply": {
+      "title": "Áp dụng coupon",
+      "guests": "{count} khách",
+      "selectedMenu": "Món đã chọn",
+      "eligible": "Đủ điều kiện",
+      "reason": {
+        "notAvailable": "Không khả dụng",
+        "shopOnly": "Không áp dụng cho đặt bàn nhà hàng",
+        "otherRestaurant": "Chỉ dùng ở nhà hàng khác",
+        "minSpend": "Chưa đạt mức chi tiêu tối thiểu"
+      },
+      "subtotal": "Tạm tính món",
+      "discount": "Giảm giá coupon",
+      "freeItem": "Tặng tráng miệng",
+      "payAtRestaurant": "Thanh toán tại nhà hàng",
+      "note": "Mỗi lượt đặt bàn dùng một coupon. Nhân viên sẽ kiểm tra tại nhà hàng.",
+      "submit": "Áp dụng coupon",
+      "applied": "Đã áp dụng coupon (demo)."
+    },
+    "detail": {
+      "header": {
+        "restaurant": "Coupon nhà hàng",
+        "birthday": "Coupon sinh nhật",
+        "shop": "Coupon Shop"
+      },
+      "status": "Trạng thái coupon",
+      "linked": "Gắn với tài khoản của bạn. Dùng được một lần.",
+      "validDates": "Thời hạn",
+      "minSpend": "Chi tiêu tối thiểu",
+      "maxDiscount": "Giảm tối đa",
+      "whereToUse": "Nơi áp dụng",
+      "usesAvailable": "Lượt dùng còn lại",
+      "howToUse": "Cách sử dụng",
+      "noStacking": "Không dùng chung với coupon khác.",
+      "findTime": "Tìm giờ đặt bàn phù hợp",
+      "goToShop": "Đến Shop"
+    },
+    "status": {
+      "available": "Dùng được",
+      "used": "Đã dùng",
+      "expired": "Hết hạn"
     }
   }
 }
