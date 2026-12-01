@@ -169,6 +169,7 @@ export function CouponDetailScreen({ couponId }: { couponId: string }) {
             <KindIcon size={30} color={kind.color} />
           </ThemeIcon>
           <Text size="xs" fw={800} tt="uppercase" c={kind.color}>{t(`kind.${coupon.kind}`)}</Text>
+          {coupon.kind === "birthday" ? <Text fw={800} c={kind.color}>{t("detail.birthdayTagline")}</Text> : null}
           <Title order={2} ta="center">{coupon.title}</Title>
           <Text size="sm" ta="center" c={uiColors.textSecondary}>{coupon.description}</Text>
         </Stack>

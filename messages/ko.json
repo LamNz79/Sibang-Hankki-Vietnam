@@ -272,7 +272,8 @@
     "comingSoon": "준비 중",
     "recentVisit": "최근 방문",
     "completed": "완료",
-    "coupons": "내 쿠폰"
+    "coupons": "내 쿠폰",
+    "rewards": "내 리워드"
   },
   "ReservationQr": {
     "home": {
@@ -2152,7 +2153,8 @@
       "howToUse": "사용 방법",
       "noStacking": "다른 쿠폰과 함께 사용할 수 없습니다.",
       "findTime": "예약 가능한 시간 찾기",
-      "goToShop": "샵으로 가기"
+      "goToShop": "샵으로 가기",
+      "birthdayTagline": "소원을 빌어 보세요."
     },
     "status": {
       "available": "사용 가능",
@@ -2160,5 +2162,38 @@
       "expired": "기간 만료"
     },
     "loadError": "쿠폰을 불러오지 못했습니다. 다시 시도해 주세요."
+  },
+  "Rewards": {
+    "title": "내 리워드",
+    "heading": "단골 매장",
+    "visitRewards": "방문 리워드",
+    "visits": "{goal}회 중 {count}회 방문",
+    "remaining": "{count}번 더 방문하면 {reward}을 받아요.",
+    "goalReached": "목표 달성! 리워드 쿠폰이 내 쿠폰에 저장되었습니다.",
+    "noStamps": "방문을 완료하면 첫 스탬프를 받아요.",
+    "birthday": {
+      "label": "생일 리워드",
+      "available": "{from} - {until} 사용 가능",
+      "saved": "내 쿠폰에 저장됨",
+      "viewCoupon": "쿠폰 보기"
+    },
+    "activity": {
+      "title": "최근 활동",
+      "empty": "아직 활동이 없습니다.",
+      "STAMP_EARNED": {
+        "title": "방문 완료",
+        "delta": "+1 스탬프"
+      },
+      "STAMP_REVERSED": {
+        "title": "방문 취소",
+        "delta": "-1 스탬프"
+      },
+      "REWARD_ISSUED": {
+        "title": "리워드 쿠폰 발급",
+        "delta": "쿠폰"
+      }
+    },
+    "howItWorks": "방문을 완료할 때마다 스탬프가 적립됩니다. 리워드는 내 쿠폰에 저장됩니다.",
+    "loadError": "리워드를 불러오지 못했습니다. 다시 시도해 주세요."
   }
 }

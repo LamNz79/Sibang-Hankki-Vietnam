@@ -32,6 +32,7 @@ import {
   IconMap2,
   IconSettings,
   IconTicket,
+  IconGift,
 } from "@tabler/icons-react";
 import type { Icon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -309,6 +310,14 @@ export function AccountScreen() {
           iconBackground={uiColors.brandPrimarySubtle}
           iconColor={uiColors.brandPrimary}
           label={t("coupons")}
+        />
+        <Box h={1} ml={48} bg={uiColors.border} />
+        <AccountMenuItem
+          href="/my/rewards"
+          icon={IconGift}
+          iconBackground={uiColors.statusSuccessSurface}
+          iconColor={uiColors.statusSuccessText}
+          label={t("rewards")}
         />
         <Box h={1} ml={48} bg={uiColors.border} />
         <AccountMenuItem

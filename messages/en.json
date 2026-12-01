@@ -272,7 +272,8 @@
     "comingSoon": "Coming soon",
     "recentVisit": "Recent visit",
     "completed": "Completed",
-    "coupons": "My coupons"
+    "coupons": "My coupons",
+    "rewards": "My rewards"
   },
   "ReservationQr": {
     "home": {
@@ -2152,7 +2153,8 @@
       "howToUse": "How to use",
       "noStacking": "Cannot be combined with another coupon.",
       "findTime": "Find an eligible time",
-      "goToShop": "Go to Shop"
+      "goToShop": "Go to Shop",
+      "birthdayTagline": "Make a wish."
     },
     "status": {
       "available": "Available",
@@ -2160,5 +2162,38 @@
       "expired": "Expired"
     },
     "loadError": "Could not load coupons. Please try again."
+  },
+  "Rewards": {
+    "title": "My rewards",
+    "heading": "Your regular spot",
+    "visitRewards": "Visit rewards",
+    "visits": "{count} of {goal} visits",
+    "remaining": "{count, plural, one {# more visit} other {# more visits}} to unlock {reward}.",
+    "goalReached": "Goal reached! Your reward coupon is in My coupons.",
+    "noStamps": "Complete a visit to earn your first stamp.",
+    "birthday": {
+      "label": "Birthday reward",
+      "available": "Available {from} - {until}",
+      "saved": "Saved to My coupons",
+      "viewCoupon": "View coupon"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "No activity yet.",
+      "STAMP_EARNED": {
+        "title": "Completed visit",
+        "delta": "+1 stamp"
+      },
+      "STAMP_REVERSED": {
+        "title": "Visit cancelled",
+        "delta": "-1 stamp"
+      },
+      "REWARD_ISSUED": {
+        "title": "Reward coupon issued",
+        "delta": "Coupon"
+      }
+    },
+    "howItWorks": "Stamps are added after each completed visit. Rewards are saved to My coupons.",
+    "loadError": "Could not load rewards. Please try again."
   }
 }
