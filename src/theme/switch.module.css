@@ -1,0 +1,13 @@
+/* Mantine's off-state (gray-3 track, borderless white thumb) is invisible on white cards. */
+.track {
+  border: 1px solid var(--mantine-color-gray-6);
+}
+
+.thumb {
+  border: 1px solid var(--mantine-color-gray-6);
+}
+
+input:checked + .track,
+input:checked + .track .thumb {
+  border-color: var(--switch-color);
+}

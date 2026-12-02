@@ -12,6 +12,7 @@ import {
   Text,
   UnstyledButton,
   createTheme,
+  useComputedColorScheme,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -94,6 +95,8 @@ export function SystemAdminShell({ children }: { children: ReactNode }) {
     },
   }), [preferences.themeColor]);
   const userid = session.data?.userid ?? "SA";
+  // Scheme-scoped accent variables are emitted as #system-admin-theme[data-mantine-color-scheme=...].
+  const colorScheme = useComputedColorScheme("light");
 
   return (
     <AccountPreferencesProvider value={preferences}>
@@ -104,6 +107,7 @@ export function SystemAdminShell({ children }: { children: ReactNode }) {
     >
     <div
       id="system-admin-theme"
+      data-mantine-color-scheme={colorScheme}
       data-density={preferences.displayDensity.toLowerCase()}
       style={preferences.displayDensity === "COMPACT" ? {
         "--mantine-spacing-xl": "1rem",
