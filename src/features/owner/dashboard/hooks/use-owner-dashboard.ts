@@ -23,6 +23,8 @@ export type OwnerDashboardSummary = {
   bookings: number;
   expectedGuests: number;
   preOrders: number;
+  /** Menu pre-orders the owner still has to accept or decline. */
+  pendingPreOrders: number;
   vipGuests: number;
 };
 
@@ -98,6 +100,9 @@ export function useOwnerDashboard() {
     ),
     preOrders: activeReservations.filter((reservation) => reservation.preOrder)
       .length,
+    pendingPreOrders: activeReservations.filter(
+      (reservation) => reservation.menuPreOrder?.status === "SUBMITTED",
+    ).length,
     vipGuests: activeReservations.filter(
       (reservation) => reservation.tier === "vip",
     ).length,

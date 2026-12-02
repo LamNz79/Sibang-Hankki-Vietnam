@@ -46,13 +46,16 @@ export function ReservationStatusBadge({
 export function GuestContextBadges({
   tier,
   preOrder,
+  preOrderPending = false,
 }: {
   tier?: GuestTier;
   preOrder?: boolean;
+  /** A submitted menu pre-order waiting for the owner's decision. */
+  preOrderPending?: boolean;
 }) {
   const t = useTranslations("OwnerReservationDetails.badges");
 
-  if (!tier && !preOrder) return null;
+  if (!tier && !preOrder && !preOrderPending) return null;
 
   return (
     <Group gap={6}>
@@ -62,7 +65,11 @@ export function GuestContextBadges({
         </StatusBadge>
       ) : null}
 
-      {preOrder ? (
+      {preOrderPending ? (
+        <StatusBadge tone="warning">
+          {t("preOrderPending")}
+        </StatusBadge>
+      ) : preOrder ? (
         <StatusBadge tone="info">
           {t("preOrder")}
         </StatusBadge>

@@ -52,6 +52,7 @@ export function OwnerReservationRow({
             <GuestContextBadges
               tier={reservation.tier}
               preOrder={reservation.preOrder}
+              preOrderPending={reservation.menuPreOrder?.status === "SUBMITTED"}
             />
           </Group>
           <Text size="xs" c={uiColors.textSecondary} lineClamp={1}>

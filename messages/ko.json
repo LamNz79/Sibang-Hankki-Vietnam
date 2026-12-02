@@ -594,11 +594,12 @@
       "filter": "예약 필터"
     },
     "overview": {
-      "metrics": {
-        "bookings": "예약",
-        "expectedGuests": "예상 고객",
-        "preOrders": "사전 주문",
-        "vipGuests": "VIP 고객"
+      "summary": {
+        "bookings": "예약 {count}건",
+        "guests": "고객 {count}명",
+        "preOrders": "사전 주문 {count}건",
+        "vipGuests": "VIP {count}명",
+        "pendingPreOrders": "메뉴 승인 대기 {count}건"
       },
       "attention": {
         "title": "확인 필요",
@@ -738,7 +739,8 @@
       "vip": "VIP",
       "regular": "일반",
       "new": "신규",
-      "preOrder": "사전 주문"
+      "preOrder": "사전 주문",
+      "preOrderPending": "메뉴 승인 대기"
     },
     "notes": {
       "title": "서비스 메모",

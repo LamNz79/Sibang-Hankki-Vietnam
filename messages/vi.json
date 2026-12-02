@@ -594,11 +594,12 @@
       "filter": "Lọc đặt bàn"
     },
     "overview": {
-      "metrics": {
-        "bookings": "Đặt bàn",
-        "expectedGuests": "Khách dự kiến",
-        "preOrders": "Đặt món trước",
-        "vipGuests": "Khách VIP"
+      "summary": {
+        "bookings": "{count} bàn",
+        "guests": "{count} khách",
+        "preOrders": "{count} đặt món",
+        "vipGuests": "{count} VIP",
+        "pendingPreOrders": "{count} chờ duyệt món"
       },
       "attention": {
         "title": "Cần xử lý",
@@ -738,7 +739,8 @@
       "vip": "VIP",
       "regular": "Thường xuyên",
       "new": "Mới",
-      "preOrder": "Đặt món trước"
+      "preOrder": "Đặt món trước",
+      "preOrderPending": "Chờ duyệt món"
     },
     "notes": {
       "title": "Ghi chú phục vụ",

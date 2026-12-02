@@ -594,11 +594,12 @@
       "filter": "Filter reservations"
     },
     "overview": {
-      "metrics": {
-        "bookings": "Bookings",
-        "expectedGuests": "Expected guests",
-        "preOrders": "Pre-orders",
-        "vipGuests": "VIP guests"
+      "summary": {
+        "bookings": "{count, plural, one {# table} other {# tables}}",
+        "guests": "{count, plural, one {# guest} other {# guests}}",
+        "preOrders": "{count, plural, one {# pre-order} other {# pre-orders}}",
+        "vipGuests": "{count} VIP",
+        "pendingPreOrders": "{count} awaiting menu review"
       },
       "attention": {
         "title": "Needs attention",
@@ -738,7 +739,8 @@
       "vip": "VIP",
       "regular": "Regular",
       "new": "New",
-      "preOrder": "Pre-order"
+      "preOrder": "Pre-order",
+      "preOrderPending": "Menu awaiting review"
     },
     "notes": {
       "title": "Service notes",
