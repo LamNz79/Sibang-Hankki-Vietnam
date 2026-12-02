@@ -181,6 +181,7 @@ export function selectVisibleReservations(
           restaurantName: restaurant.name || reservation.restaurantName,
           district: restaurant.area || reservation.district,
           cuisineLabel: restaurant.cuisineLabel || reservation.cuisineLabel,
+          cuisineKey: restaurant.cuisineKey,
           restaurantImageUrl:
             restaurant.imageUrl || reservation.restaurantImageUrl,
           restaurantImageAlt:

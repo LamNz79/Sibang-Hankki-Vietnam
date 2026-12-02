@@ -16,10 +16,8 @@ import {
   Stack,
   Text,
   TextInput,
-  ThemeIcon,
 } from "@mantine/core";
 import {
-  IconCalendarCheck,
   IconCalendarEvent,
   IconChevronRight,
   IconClock,
@@ -284,18 +282,6 @@ export function ReservationsScreen() {
       subtitle={t("subtitle")}
       bottomNav={<BottomNav activePath="/reservations" />}
     >
-      <Stack gap={6} align="center" py="sm">
-        <ThemeIcon size={52} radius={999} color="warmCoral" variant="light">
-          <IconCalendarCheck size={26} />
-        </ThemeIcon>
-        <Text fw={800} size="lg" c={uiColors.textPrimary}>
-          {t("heading")}
-        </Text>
-        <Text size="sm" c={uiColors.textSecondary}>
-          {t("description")}
-        </Text>
-      </Stack>
-
       <Stack gap="sm">
         <SegmentedControl
           fullWidth

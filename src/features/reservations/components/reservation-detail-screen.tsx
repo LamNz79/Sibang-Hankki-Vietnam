@@ -76,7 +76,8 @@ export function ReservationDetailScreen() {
   }
 
   const reference = getReservationReference(reservation);
-  const { isAlternative } = getReservationStatusFlags(reservation);
+  const { isAlternative, isConfirmed } = getReservationStatusFlags(reservation);
+  const checkInCard = <ReservationCheckInCard reservation={reservation} />;
 
   return (
     <MobileShell
@@ -84,15 +85,19 @@ export function ReservationDetailScreen() {
       backHref="/reservations"
       bottomNav={<BottomNav activePath="/reservations" />}
     >
-      <ReservationStatusSummary reservation={reservation} />
-      {isAlternative ? (
+      {/* The proposal card already states that a reply is needed. */}
+      {isAlternative && reservation.alternativeProposal ? (
         <CustomerAlternativeProposalCard reservation={reservation} />
-      ) : null}
+      ) : (
+        <ReservationStatusSummary reservation={reservation} />
+      )}
+      {/* A confirmed guest opens this page at the door: QR first. */}
+      {isConfirmed ? checkInCard : null}
       <CustomerChangeRequestCard reservation={reservation} />
       <ReservationReferenceCard reference={reference} />
       <ReservationRestaurantCard reservation={reservation} />
       <ReservationInformationCard reservation={reservation} />
-      <ReservationCheckInCard reservation={reservation} />
+      {isConfirmed ? null : checkInCard}
       <ReservationDetailActions
         reservation={reservation}
         onCancel={() => cancellation.mutate()}

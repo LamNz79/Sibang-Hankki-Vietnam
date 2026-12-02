@@ -539,7 +539,7 @@
       "change": "변경",
       "cancelRequest": "요청 취소",
       "cancel": "취소",
-      "changeHint": "정책 확정 후 변경 기능이 추가됩니다",
+      "changeHint": "다른 요청이 처리 중일 때는 변경할 수 없습니다",
       "cancelHint": "이 예약은 온라인으로 취소할 수 없습니다",
       "cancelTitle": "이 예약을 취소할까요?",
       "cancelDescription": "식당에서 테이블 보류를 해제합니다. 이 작업은 되돌릴 수 없습니다.",

@@ -60,7 +60,6 @@ export function ReservationDetailActions({
           color="gray"
           radius="md"
           disabled={!canChange}
-          title={!canChange ? t("changeHint") : undefined}
         >
           {isPending ? t("changeRequest") : t("change")}
         </Button>
@@ -69,12 +68,17 @@ export function ReservationDetailActions({
           color="red"
           radius="md"
           disabled={!canCancel}
-          title={!canCancel ? t("cancelHint") : undefined}
           onClick={() => setCancelOpened(true)}
         >
           {isPending ? t("cancelRequest") : t("cancel")}
         </Button>
       </SimpleGrid>
+      {/* Visible text, not a title tooltip: touch and screen readers never see tooltips. */}
+      {!canCancel ? (
+        <Text size="xs" c="dimmed">{t("cancelHint")}</Text>
+      ) : reservation.changeRequest?.status === "PENDING" ? (
+        <Text size="xs" c="dimmed">{t("changeHint")}</Text>
+      ) : null}
 
       <Modal
         opened={cancelOpened}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Box, Card, Group, Stack, Text } from "@mantine/core";
 import { IconChevronRight } from "@tabler/icons-react";
 import type { CustomerReservation } from "@/features/reservations/types";
+import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import { uiColors } from "@/theme";
 
 /** Links the reservation detail to its restaurant profile. */
@@ -10,6 +11,8 @@ export function ReservationRestaurantCard({
 }: {
   reservation: CustomerReservation;
 }) {
+  const cuisineLabel = useCuisineLabel();
+
   return (
     <Card
       component={Link}
@@ -45,7 +48,8 @@ export function ReservationRestaurantCard({
             {reservation.restaurantName}
           </Text>
           <Text size="xs" c={uiColors.textSecondary}>
-            {reservation.district} · {reservation.cuisineLabel}
+            {reservation.district} ·{" "}
+            {cuisineLabel({ ...reservation, cuisineKey: reservation.cuisineKey ?? "" })}
           </Text>
         </Stack>
         <IconChevronRight size={18} color={uiColors.textMuted} />

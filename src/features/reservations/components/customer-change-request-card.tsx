@@ -1,7 +1,6 @@
 "use client";
 
-import { Card, Group, Stack, Text, ThemeIcon } from "@mantine/core";
-import { IconCalendarClock, IconX } from "@tabler/icons-react";
+import { Card, Stack, Text } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import type { CustomerReservation } from "@/features/reservations/types";
 import { restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
@@ -24,7 +23,6 @@ export function CustomerChangeRequestCard({
     day: "numeric",
     timeZone: restaurantTimeZone,
   });
-  const Icon = pending ? IconCalendarClock : IconX;
 
   return (
     <Card
@@ -37,16 +35,7 @@ export function CustomerChangeRequestCard({
         border: `1px solid ${uiColors.border}`,
       }}
     >
-      <Group gap="sm" wrap="nowrap" align="flex-start">
-        <ThemeIcon
-          color={pending ? "blue" : "red"}
-          variant="light"
-          radius="xl"
-          size={38}
-        >
-          <Icon size={19} />
-        </ThemeIcon>
-        <Stack gap={3} style={{ flex: 1 }}>
+      <Stack gap={3}>
           <Text fw={800} size="sm" c={uiColors.textPrimary}>
             {pending ? t("pendingTitle") : t("declinedTitle")}
           </Text>
@@ -60,8 +49,7 @@ export function CustomerChangeRequestCard({
               {request.message}
             </Text>
           ) : null}
-        </Stack>
-      </Group>
+      </Stack>
     </Card>
   );
 }
