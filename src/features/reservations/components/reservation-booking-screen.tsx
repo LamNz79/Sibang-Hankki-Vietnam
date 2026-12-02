@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { Alert, Box, Button, SimpleGrid, Stack, Text, Textarea, TextInput } from "@mantine/core";
+import { Alert, Box, Button, Group, SimpleGrid, Stack, Text, Textarea, TextInput } from "@mantine/core";
 import { MobileShell } from "@/components/layout/customer";
 import { BookingDateSelector } from "@/features/reservations/components/booking-date-selector";
 import { BookingGuestSelector } from "@/features/reservations/components/booking-guest-selector";
@@ -14,6 +14,7 @@ import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import type { BookingPrefillParams } from "@/features/reservations/domain/booking-prefill";
 import { useReservationBooking } from "@/features/reservations/hooks/use-reservation-booking";
 import { restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
+import { uiColors } from "@/theme";
 
 type ReservationBookingScreenProps = {
   restaurant: RestaurantRecord;
@@ -53,31 +54,41 @@ export function ReservationBookingScreen({
       bottomNav={null}
       wideOnDesktop
       footerContent={
-        // On desktop the submit button sits under the right (details) column.
-        <Box w={{ base: "100%", md: "calc(50% - 16px)" }} ml="auto">
-          <Button
-            fullWidth
-            radius="md"
-            size="lg"
-            color="warmCoral"
-            disabled={!booking.canSubmit}
-            onClick={booking.submit}
-            loading={booking.submissionPending}
-          >
-            {booking.selectedTime
-              ? changeReservationId
-                ? t("submit.change")
-                : t("submit.reservation")
-              : t("submit.selectTime")}
-          </Button>
-        </Box>
+        // Desktop: the left half recaps the choice, the button sits under the details column.
+        <Group justify="space-between" wrap="nowrap" gap={32}>
+          <Text visibleFrom="md" fw={600} c={uiColors.textPrimary} aria-live="polite">
+            {[
+              selectedDateLabel,
+              booking.selectedTime,
+              t("footerGuests", { count: booking.selectedGuests }),
+            ].filter(Boolean).join(" · ")}
+          </Text>
+          <Box w={{ base: "100%", md: "calc(50% - 16px)" }} style={{ flexShrink: 0 }}>
+            <Button
+              fullWidth
+              radius="md"
+              size="lg"
+              color="warmCoral"
+              disabled={!booking.canSubmit}
+              onClick={booking.submit}
+              loading={booking.submissionPending}
+            >
+              {booking.selectedTime
+                ? changeReservationId
+                  ? t("submit.change")
+                  : t("submit.reservation")
+                : t("submit.selectTime")}
+            </Button>
+          </Box>
+        </Group>
       }
     >
-      <BookingRestaurantSummary restaurant={restaurant} />
-
       {/* Desktop: slot choice (left) beside guest details (right). Phones: one column. */}
       <SimpleGrid cols={{ base: 1, md: 2 }} spacing={32} verticalSpacing={18}>
         <Stack gap={18}>
+          {/* In the left column so the two columns are about the same height on desktop. */}
+          <BookingRestaurantSummary restaurant={restaurant} />
+
           <BookingDateSelector
             value={booking.selectedDate}
             label={selectedDateLabel}
@@ -138,23 +149,25 @@ export function ReservationBookingScreen({
             <>
               <Stack gap="sm">
                 <Text fw={700}>{t("contact.title")}</Text>
-                <TextInput
-                  label={t("contact.name")}
-                  value={booking.customerName}
-                  onChange={(event) => booking.setCustomerName(event.currentTarget.value)}
-                  autoComplete="name"
-                  maxLength={120}
-                  required
-                />
-                <TextInput
-                  label={t("contact.phone")}
-                  type="tel"
-                  value={booking.customerPhone}
-                  onChange={(event) => booking.setCustomerPhone(event.currentTarget.value)}
-                  autoComplete="tel"
-                  maxLength={30}
-                  required
-                />
+                <SimpleGrid cols={{ base: 1, md: 2 }} spacing="sm" verticalSpacing="sm">
+                  <TextInput
+                    label={t("contact.name")}
+                    value={booking.customerName}
+                    onChange={(event) => booking.setCustomerName(event.currentTarget.value)}
+                    autoComplete="name"
+                    maxLength={120}
+                    required
+                  />
+                  <TextInput
+                    label={t("contact.phone")}
+                    type="tel"
+                    value={booking.customerPhone}
+                    onChange={(event) => booking.setCustomerPhone(event.currentTarget.value)}
+                    autoComplete="tel"
+                    maxLength={30}
+                    required
+                  />
+                </SimpleGrid>
                 <TextInput
                   label={t("contact.email")}
                   type="email"

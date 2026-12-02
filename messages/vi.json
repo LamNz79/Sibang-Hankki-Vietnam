@@ -311,6 +311,7 @@
   "CustomerBooking": {
     "title": "Đặt bàn",
     "subtitle": "Thông tin đặt bàn",
+    "footerGuests": "{count} khách",
     "submit": {
       "change": "Yêu cầu giờ này",
       "reservation": "Gửi yêu cầu đặt bàn",

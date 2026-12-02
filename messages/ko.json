@@ -311,6 +311,7 @@
   "CustomerBooking": {
     "title": "테이블 예약",
     "subtitle": "예약 정보",
+    "footerGuests": "{count}명",
     "submit": {
       "change": "이 시간으로 요청",
       "reservation": "예약 요청",

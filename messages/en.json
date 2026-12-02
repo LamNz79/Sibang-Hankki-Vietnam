@@ -311,6 +311,7 @@
   "CustomerBooking": {
     "title": "Book a table",
     "subtitle": "Table booking",
+    "footerGuests": "{count, plural, one {# guest} other {# guests}}",
     "submit": {
       "change": "Request this time",
       "reservation": "Request reservation",

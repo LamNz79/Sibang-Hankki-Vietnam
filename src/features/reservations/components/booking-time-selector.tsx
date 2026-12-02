@@ -21,7 +21,8 @@ export function BookingTimeSelector({
         {t("title")}
       </Text>
       {times.length > 0 ? (
-        <SimpleGrid cols={3} spacing="sm">
+        // Desktop: 5 shorter columns so a full day of slots doesn't push the column past the screen.
+        <SimpleGrid cols={{ base: 3, md: 5 }} spacing="sm">
           {times.map((time) => {
             const active = value === time;
 
@@ -31,7 +32,8 @@ export function BookingTimeSelector({
                 component="button"
                 type="button"
                 aria-pressed={active}
-                p="md"
+                px="xs"
+                py={{ base: "md", md: 10 }}
                 radius="md"
                 onClick={() => onChange(time)}
                 style={{
