@@ -1,5 +1,9 @@
 /* Let labels wrap instead of truncating ("Từ chối yêu cầ…") in narrow two-button rows. */
 .root {
+  /* With height auto the inner row no longer fills the button; centre it as a column flex item. */
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
   height: auto;
   min-height: var(--button-height);
   padding-block: 4px;
