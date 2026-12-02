@@ -32,6 +32,17 @@ export function getLiveAvailabilityState(
   };
 }
 
+/** "Recommended" order: restaurants with a bookable slot today first, then by name. */
+export function sortByRecommended<T extends { slug: string; name: string }>(
+  restaurants: T[],
+  availability: Record<string, RestaurantAvailability | null | undefined>,
+) {
+  const hasSlot = (slug: string) => (getFirstLiveTime(availability[slug]) ? 0 : 1);
+  return [...restaurants].sort(
+    (a, b) => hasSlot(a.slug) - hasSlot(b.slug) || a.name.localeCompare(b.name),
+  );
+}
+
 export function getFirstLiveTime(
   availability: RestaurantAvailability | null | undefined,
 ) {

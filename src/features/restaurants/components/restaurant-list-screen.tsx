@@ -15,13 +15,10 @@ import {
   Text,
   TextInput,
   ThemeIcon,
-  Title,
 } from "@mantine/core";
 import {
   IconAdjustmentsHorizontal,
   IconArrowsSort,
-  IconClock,
-  IconMapPin,
   IconMapPinOff,
   IconSearch,
   IconSearchOff,
@@ -40,9 +37,10 @@ import {
 } from "@/features/restaurants/domain/city";
 import {
   getFirstLiveTime,
-  getLiveAvailabilityState,
+  sortByRecommended,
   type RestaurantAvailabilityMap,
 } from "@/features/restaurants/domain/live-availability";
+import { RestaurantCard } from "@/features/restaurants/components/restaurant-card";
 import { uiColors } from "@/theme";
 
 type SortKey = "recommended" | "earliest";
@@ -52,12 +50,6 @@ const sortOptions: SortKey[] = ["recommended", "earliest"];
 const priceOptions: PriceKey[] = ["all", "under150", "under300", "over300"];
 const cuisineOptions: (CuisineKey | "all")[] = ["all", "korean", "chinese", "vietnamese", "japanese", "western"];
 const benefitOptions: BenefitKey[] = ["special_deal", "available", "date_night", "michelin"];
-const restaurantLogos: Record<string, string> = {
-  "anan-saigon": "/images/restaurant-logos/anan-saigon.jpg",
-  refinery: "/images/restaurant-logos/refinery.jpg",
-  "mori-teppan": "/images/restaurant-logos/mori-teppan.jpg",
-  "hanoi-hearth": "/images/restaurant-logos/hanoi-hearth.jpg",
-};
 
 const actionChipStyles = { label: { borderRadius: 999, background: uiColors.surface, border: `1px solid ${uiColors.borderStrong}`, minHeight: 40, paddingInline: 14, color: uiColors.textPrimary, fontWeight: 500 }, iconWrapper: { display: "none" } };
 function nextOption<T>(list: readonly T[], current: T): T { const i = list.indexOf(current); return list[(i + 1) % list.length]; }
@@ -68,7 +60,6 @@ function filterChipStyles(active: boolean) { return active ? { label: { borderRa
 
 function RestaurantsContent({ restaurants, availability }: { restaurants: RestaurantSummary[]; availability: RestaurantAvailabilityMap }) {
   const t = useTranslations("RestaurantDiscovery");
-  const availabilityT = useTranslations("RestaurantAvailability");
   const router = useRouter();
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get("category") ?? undefined;
@@ -101,7 +92,7 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
   const [query, setQuery] = useState(() => searchParams.get("search") ?? "");
 
   const filteredRestaurants = (() => {
-    let list = restaurants.filter((restaurant) => {
+    const list = restaurants.filter((restaurant) => {
       const haystack = `${restaurant.name} ${restaurant.area} ${restaurant.cuisineLabel}`.toLowerCase();
       const matchesQuery = query.trim().length === 0 || haystack.includes(query.trim().toLowerCase());
       const matchesCity =
@@ -115,16 +106,12 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
       return matchesQuery && matchesCity && matchesPrice && matchesCuisine && matchesBenefits;
     });
 
-    list = [...list].sort((a, b) => {
-      if (sortBy === "earliest") {
-        return (getFirstLiveTime(availability[a.slug]) ?? "99:99").localeCompare(
-          getFirstLiveTime(availability[b.slug]) ?? "99:99",
-        );
-      }
-      return a.name.localeCompare(b.name);
-    });
-
-    return list;
+    return sortBy === "earliest"
+      ? [...list].sort((a, b) =>
+          (getFirstLiveTime(availability[a.slug]) ?? "99:99").localeCompare(
+            getFirstLiveTime(availability[b.slug]) ?? "99:99",
+          ))
+      : sortByRecommended(list, availability);
   })();
 
   const resetFilters = () => {
@@ -145,35 +132,13 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
     const nextQuery = locationParams.toString();
     router.replace(nextQuery ? `/restaurants?${nextQuery}` : "/restaurants");
   };
-  const liveAvailabilityLabel = (restaurantAvailability: RestaurantAvailabilityMap[string]) => {
-    const state = getLiveAvailabilityState(restaurantAvailability);
-    if (state.kind === "available") {
-      return availabilityT(state.confirmationRequired
-        ? "availableConfirmation"
-        : "available", { time: state.time });
-    }
-    if (state.kind === "unavailable") {
-      return availabilityT("unavailable", { count: state.partySize });
-    }
-    return availabilityT(state.kind);
-  };
 
   return (
     <>
       <MobileShell title={pageTitle} subtitle={t("subtitle")} backHref="/" bottomNav={<BottomNav activePath="/restaurants" />}>
         <TextInput radius="xl" size="md" placeholder={t("searchPlaceholder")} value={query} onChange={(e) => setQuery(e.currentTarget.value)} leftSection={<IconSearch size={16} color={uiColors.textSecondary} />} styles={{ input: { border: `1px solid ${uiColors.border}`, background: uiColors.surface, height: 50, color: uiColors.textPrimary } }} />
 
-        <Card radius="lg" p="md" style={{ background: uiColors.surfaceAlt, border: `1px solid ${uiColors.border}` }}>
-          <Group wrap="nowrap" align="flex-start">
-            <ThemeIcon radius="xl" size={40} variant="light" style={{ background: uiColors.brandPrimarySoft, color: uiColors.brandPrimary, flexShrink: 0 }}>
-              <IconClock size={18} />
-            </ThemeIcon>
-            <Stack gap={2}>
-              <Text fw={700} c={uiColors.textPrimary}>{t("availabilityTitle")}</Text>
-              <Text size="sm" c={uiColors.textSecondary}>{t("availabilityDescription")}</Text>
-            </Stack>
-          </Group>
-        </Card>
+        <Text size="sm" c={uiColors.textSecondary}>{t("availabilityContext")}</Text>
 
         <Group gap="xs" wrap="nowrap" style={{ overflowX: "auto" }} className="hide-scrollbar">
           <Chip radius="xl" size="sm" checked={Boolean(selectedCategory)} readOnly styles={{ label: { borderRadius: 10, background: uiColors.brandPrimarySoft, border: `1px solid ${uiColors.border}`, minHeight: 30, paddingInline: 10, color: uiColors.brandPrimary, fontWeight: 600 }, iconWrapper: { display: "none" } }}>{selectedCategory?.label ?? t("all")}</Chip>
@@ -234,53 +199,9 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
               )}
             </Stack>
           </Card>
-        ) : filteredRestaurants.map((restaurant) => {
-          const logoUrl = restaurantLogos[restaurant.slug];
-          const cardImageUrl = logoUrl ?? restaurant.imageUrl;
-          return (
-            <Link key={restaurant.slug} href={`/restaurants/${restaurant.slug}`} style={{ textDecoration: "none" }}>
-              <Card radius="lg" p={0} style={{ border: `1px solid ${uiColors.border}`, background: uiColors.surface, boxShadow: "none", overflow: "hidden" }}>
-                <Group gap={0} wrap="nowrap" align="stretch">
-                  <Box
-                    w={96}
-                    miw={96}
-                    role="img"
-                    aria-label={t("imageAlt", { name: restaurant.name })}
-                    style={{
-                      backgroundColor: restaurant.heroAccent,
-                      backgroundImage: cardImageUrl ? `url("${cardImageUrl}")` : undefined,
-                      backgroundPosition: "center",
-                      backgroundRepeat: "no-repeat",
-                      backgroundSize: logoUrl ? "contain" : "cover",
-                      display: "grid",
-                      placeItems: "center",
-                      color: uiColors.textSecondary,
-                      fontSize: 28,
-                      fontWeight: 800,
-                    }}
-                  >
-                    {cardImageUrl ? null : restaurant.name.charAt(0)}
-                  </Box>
-                  <Stack gap={6} p="md" style={{ flex: 1 }}>
-                    <Title order={3} size="h4" fw={700} c={uiColors.textPrimary}>{restaurant.name}</Title>
-                    <Text size="sm" c={uiColors.textSecondary}>{restaurant.cuisineLabel}</Text>
-                    <Group gap={6}>
-                      <IconMapPin size={14} color={uiColors.textSecondary} />
-                      <Text size="sm" c={uiColors.textSecondary}>{restaurant.area}</Text>
-                    </Group>
-                    <Group gap={6} align="flex-start" wrap="nowrap">
-                      <IconClock size={14} color={uiColors.brandPrimary} style={{ marginTop: 2, flexShrink: 0 }} />
-                      <Stack gap={0}>
-                        <Text size="sm" fw={700} c={uiColors.brandPrimary}>{liveAvailabilityLabel(availability[restaurant.slug])}</Text>
-                        <Text size="xs" c={uiColors.textSecondary}>{t("cardAvailabilityHint")}</Text>
-                      </Stack>
-                    </Group>
-                  </Stack>
-                </Group>
-              </Card>
-            </Link>
-          );
-        })}
+        ) : filteredRestaurants.map((restaurant) => (
+          <RestaurantCard key={restaurant.slug} restaurant={restaurant} availability={availability[restaurant.slug]} />
+        ))}
       </MobileShell>
 
       <Drawer opened={filtersOpened} onClose={() => setFiltersOpened(false)} position="right" size="78%" title={<Text fw={800}>{t("filters")}</Text>} classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }} styles={{ content: { width: "100%", maxWidth: 560, marginLeft: "auto", marginRight: "auto", right: "50%", transform: "translateX(50%)" }, body: { paddingBottom: 0, minHeight: "calc(100vh - 61px)", display: "flex", flexDirection: "column" }, header: { borderBottom: `1px solid ${uiColors.border}` } }}>
