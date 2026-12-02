@@ -669,6 +669,9 @@
     "title": "Reservation details",
     "eyebrow": "Selected guest only",
     "notFound": "Reservation not found.",
+    "loading": "Loading reservation…",
+    "updateErrorTitle": "Unable to update reservation",
+    "updateErrorDescription": "Refresh the page and try again.",
     "notification": {
       "title": "Confirmation sent",
       "message": "{guest} was notified that the table is confirmed."

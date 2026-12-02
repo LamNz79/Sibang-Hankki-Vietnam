@@ -14,20 +14,14 @@ import {
   Stack,
   Text,
   Textarea,
-  ThemeIcon,
 } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import {
-  IconBell,
-  IconCalendarEvent,
   IconCheck,
   IconDots,
   IconPhone,
-  IconSofa,
-  IconToolsKitchen3,
   IconUserCheck,
   IconUserX,
-  IconUsers,
   IconX,
 } from "@tabler/icons-react";
 import { OwnerShell } from "@/features/owner/shared";
@@ -54,54 +48,38 @@ import {
   VisitStatus,
 } from "@/features/reservations/types";
 
+/** One labelled fact; a large party is highlighted so staff plan the table. */
 function ReservationInfoRow({
-  icon: InfoIcon,
   label,
   value,
-  iconBackground,
-  iconColor,
   emphasized = false,
 }: {
-  icon: typeof IconCalendarEvent;
   label: string;
   value: string;
-  iconBackground: string;
-  iconColor: string;
   emphasized?: boolean;
 }) {
   return (
-    <Group
-      gap="sm"
-      wrap="nowrap"
+    <Stack
+      gap={0}
       px={emphasized ? "sm" : 0}
       py={emphasized ? "xs" : 0}
       style={{
         borderRadius: 12,
-        background: emphasized ? iconBackground : undefined,
-        border: emphasized ? `1px solid ${uiColors.border}` : undefined,
+        background: emphasized ? uiColors.statusWarningSurface : undefined,
+        border: emphasized ? `1px solid ${uiColors.statusWarningBorder}` : undefined,
       }}
     >
-      <ThemeIcon
-        size={30}
-        radius="md"
-        variant="filled"
-        style={{ background: iconBackground, color: iconColor }}
+      <Text size="xs" c={uiColors.textSecondary}>
+        {label}
+      </Text>
+      <Text
+        size={emphasized ? "md" : "sm"}
+        fw={emphasized ? 800 : 600}
+        c={emphasized ? uiColors.statusWarningText : uiColors.textPrimary}
       >
-        <InfoIcon size={16} />
-      </ThemeIcon>
-      <Stack gap={0}>
-        <Text size="xs" c={uiColors.textSecondary}>
-          {label}
-        </Text>
-        <Text
-          size={emphasized ? "md" : "sm"}
-          fw={emphasized ? 800 : 600}
-          c={emphasized ? iconColor : uiColors.textPrimary}
-        >
-          {value}
-        </Text>
-      </Stack>
-    </Group>
+        {value}
+      </Text>
+    </Stack>
   );
 }
 
@@ -142,7 +120,7 @@ export function OwnerReservationDetailScreen() {
     return (
       <OwnerShell title={t("title")} backHref="/owner">
         <Card p="xl">
-          <Text fw={700}>Loading reservation...</Text>
+          <Text fw={700}>{t("loading")}</Text>
         </Card>
       </OwnerShell>
     );
@@ -302,8 +280,8 @@ export function OwnerReservationDetailScreen() {
     >
       <Stack gap="md">
         {actions.isError ? (
-          <Alert color="red" title="Unable to update reservation" role="alert">
-            Refresh the reservation and try again.
+          <Alert color="red" title={t("updateErrorTitle")} role="alert">
+            {t("updateErrorDescription")}
           </Alert>
         ) : null}
 
@@ -333,14 +311,10 @@ export function OwnerReservationDetailScreen() {
               {t("information.title")}
             </Text>
             <ReservationInfoRow
-              icon={IconCalendarEvent}
               label={t("information.date")}
               value={formatDate(reservation.date)}
-              iconBackground={uiColors.detailDateSurface}
-              iconColor={uiColors.detailDateText}
             />
             <ReservationInfoRow
-              icon={IconUsers}
               label={
                 isLargeParty
                   ? t("information.largeParty")
@@ -349,31 +323,17 @@ export function OwnerReservationDetailScreen() {
               value={t("information.guestCount", {
                 count: reservation.partySize,
               })}
-              iconBackground={
-                isLargeParty
-                  ? uiColors.statusWarningSurface
-                  : uiColors.detailGuestsSurface
-              }
-              iconColor={
-                isLargeParty
-                  ? uiColors.statusWarningText
-                  : uiColors.detailGuestsText
-              }
-              emphasized
+              emphasized={isLargeParty}
             />
             <ReservationInfoRow
-              icon={IconSofa}
               label={t("information.table")}
               value={
                 reservation.table === "Not assigned"
                   ? t("information.notAssigned")
                   : reservation.table
               }
-              iconBackground={uiColors.brandPrimarySoft}
-              iconColor={uiColors.brandPrimary}
             />
             <ReservationInfoRow
-              icon={IconToolsKitchen3}
               label={t("information.preOrder")}
               value={
                 reservation.preOrderName ??
@@ -381,8 +341,6 @@ export function OwnerReservationDetailScreen() {
                   ? t("information.seePreOrder")
                   : t("information.noPreOrder"))
               }
-              iconBackground={uiColors.detailPreOrderSurface}
-              iconColor={uiColors.detailPreOrderText}
             />
           </Stack>
         </Card>
@@ -430,39 +388,26 @@ export function OwnerReservationDetailScreen() {
               border: `1px solid ${uiColors.border}`,
             }}
           >
-            <Group gap="sm" wrap="nowrap">
-              <ThemeIcon color="teal" variant="light" radius="xl">
-                <IconCheck size={17} />
-              </ThemeIcon>
-              <Stack gap={2} style={{ flex: 1 }}>
-                <Text fw={750} size="sm" c={uiColors.statusSuccessText}>
-                  {t("confirmation.title")}
-                </Text>
-                <Text size="xs" c={uiColors.textSecondary}>
-                  {t("confirmation.description")}
-                </Text>
-              </Stack>
-            </Group>
+            <Stack gap={2}>
+              <Text fw={750} size="sm" c={uiColors.statusSuccessText}>
+                {t("confirmation.title")}
+              </Text>
+              <Text size="xs" c={uiColors.textSecondary}>
+                {t("confirmation.description")}
+              </Text>
+            </Stack>
 
-            <Group grow gap="sm" mt="md">
-              <Button
-                variant="outline"
-                color="teal"
-                leftSection={<IconBell size={17} />}
-                disabled
-              >
-                {t("confirmation.notify")}
-              </Button>
-              <Button
-                component="a"
-                href={`tel:${reservation.phone ?? ""}`}
-                variant="default"
-                leftSection={<IconPhone size={17} />}
-                disabled={!reservation.phone}
-              >
-                {t("confirmation.call")}
-              </Button>
-            </Group>
+            {/* The in-app "notify" button was never enabled; calling is the real action. */}
+            <Button
+              component="a"
+              href={`tel:${reservation.phone ?? ""}`}
+              variant="default"
+              mt="md"
+              leftSection={<IconPhone size={17} />}
+              disabled={!reservation.phone}
+            >
+              {t("confirmation.call")}
+            </Button>
           </Card>
         ) : null}
       </Stack>

@@ -669,6 +669,9 @@
     "title": "Chi tiết đặt bàn",
     "eyebrow": "Thông tin khách đã chọn",
     "notFound": "Không tìm thấy đặt bàn.",
+    "loading": "Đang tải đặt bàn…",
+    "updateErrorTitle": "Không cập nhật được đặt bàn",
+    "updateErrorDescription": "Tải lại trang rồi thử lại.",
     "notification": {
       "title": "Đã gửi xác nhận",
       "message": "Đã thông báo cho {guest} rằng bàn đã được xác nhận."
