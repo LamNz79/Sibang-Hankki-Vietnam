@@ -58,9 +58,12 @@
       "title": "Today's dining benefits",
       "description": "Discover current restaurant offers."
     },
+    "availableToday": {
+      "title": "Tables left today",
+      "viewAll": "View all"
+    },
     "sections": {
       "specialCategories": "Special categories",
-      "upToFive": "Up to 5",
       "exploreCity": "Explore by city",
       "viewAll": "View all",
       "sortBy": "Sort by",
@@ -110,7 +113,9 @@
     "contact": "Contact the restaurant for this party size",
     "unavailable": "No online times for {count} guests today",
     "available": "Available today from {time}",
-    "availableConfirmation": "Available today from {time} · confirmation required"
+    "availableConfirmation": "Available today from {time} · confirmation required",
+    "nextTomorrow": "Full today · next table tomorrow {time}",
+    "nextOnDate": "Full today · next table {date} at {time}"
   },
   "RestaurantDiscovery": {
     "title": "Restaurant list",
@@ -119,10 +124,8 @@
     "hoChiMinhCity": "Ho Chi Minh City",
     "subtitle": "Filtered results",
     "searchPlaceholder": "Search restaurant or area",
-    "availabilityTitle": "Availability is shown per restaurant",
-    "availabilityDescription": "Browse first, then choose the exact date, time, and party size in the booking step.",
+    "availabilityContext": "Open times for 2 guests · today. Change date and party size when booking.",
     "all": "All",
-    "available": "Available",
     "filters": "Filters",
     "reset": "Reset",
     "sort": {
@@ -160,7 +163,6 @@
     "restaurants": "Restaurants",
     "categoryResults": "{category} restaurants",
     "imageAlt": "{name} image",
-    "cardAvailabilityHint": "Based on 2 guests today. Choose exact details in the booking step.",
     "priceRange": "Price range",
     "cuisineTitle": "Cuisine",
     "benefitsTitle": "Special benefits",
@@ -182,11 +184,13 @@
     "photosTitle": "{name} photos",
     "openHours": "Opening hours",
     "priceRange": "Price range",
-    "address": "Address",
     "openInGoogleMaps": "Open in Google Maps",
     "directions": "Get directions to {name}",
     "about": "About this restaurant",
     "availabilityHint": "Availability shown for 2 guests today. Choose another date or party size in the booking step.",
+    "bookSlot": "Book at {time}",
+    "preOrder": "Pre-order dishes · pay at the restaurant",
+    "preOrderFrom": "Pre-order dishes · pay at the restaurant · from {amount, number} VND",
     "menu": "Menu",
     "menuItemCount": "{count, plural, one {# item} other {# items}}",
     "viewFullMenu": "View full menu",
@@ -309,6 +313,7 @@
   "CustomerBooking": {
     "title": "Book a table",
     "subtitle": "Table booking",
+    "footerGuests": "{count, plural, one {# guest} other {# guests}}",
     "submit": {
       "change": "Request this time",
       "reservation": "Request reservation",
@@ -316,7 +321,6 @@
     },
     "date": {
       "title": "Date",
-      "selected": "Selected date",
       "none": "No date selected"
     },
     "guests": {
@@ -590,11 +594,12 @@
       "filter": "Filter reservations"
     },
     "overview": {
-      "metrics": {
-        "bookings": "Bookings",
-        "expectedGuests": "Expected guests",
-        "preOrders": "Pre-orders",
-        "vipGuests": "VIP guests"
+      "summary": {
+        "bookings": "{count, plural, one {# table} other {# tables}}",
+        "guests": "{count, plural, one {# guest} other {# guests}}",
+        "preOrders": "{count, plural, one {# pre-order} other {# pre-orders}}",
+        "vipGuests": "{count} VIP",
+        "pendingPreOrders": "{count} menu to review"
       },
       "attention": {
         "title": "Needs attention",
@@ -734,7 +739,8 @@
       "vip": "VIP",
       "regular": "Regular",
       "new": "New",
-      "preOrder": "Pre-order"
+      "preOrder": "Pre-order",
+      "preOrderPending": "Menu awaiting review"
     },
     "notes": {
       "title": "Service notes",

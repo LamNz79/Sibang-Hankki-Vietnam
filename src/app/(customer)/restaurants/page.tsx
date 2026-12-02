@@ -1,7 +1,6 @@
 import { RestaurantListScreen } from "@/features/restaurants";
 import { getRestaurants } from "@/features/restaurants/data/api";
-import { getRestaurantLocalDate } from "@/features/restaurants/domain/live-availability";
-import { getAvailability } from "@/features/reservations/data/availability";
+import { getTodayAvailability } from "@/features/restaurants/data/today-availability";
 
 function positiveInteger(value: string | string[] | undefined) {
   const parsed = Number(Array.isArray(value) ? value[0] : value);
@@ -18,18 +17,7 @@ export default async function CustomerRestaurantsPage({
     provinceCode: positiveInteger(query.provinceCode),
     wardCode: positiveInteger(query.wardCode),
   });
-  const today = getRestaurantLocalDate();
-  const availability = Object.fromEntries(
-    await Promise.all(
-      restaurants.map(async (restaurant) => {
-        try {
-          return [restaurant.slug, await getAvailability(restaurant.slug, today, 2)] as const;
-        } catch {
-          return [restaurant.slug, null] as const;
-        }
-      }),
-    ),
-  );
+  const availability = await getTodayAvailability(restaurants);
 
   return <RestaurantListScreen restaurants={restaurants} availability={availability} />;
 }

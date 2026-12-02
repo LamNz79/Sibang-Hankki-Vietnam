@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 import { ActionIcon, Badge, Box, Button, Card, Group, Image, Modal, SimpleGrid, Stack, Text, ThemeIcon, Title, Tooltip } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { IconCalendarTime, IconCash, IconClock, IconExternalLink, IconHeart, IconInfoCircle, IconMapPin, IconPhoto } from "@tabler/icons-react";
+import { IconCalendarTime, IconCash, IconClock, IconExternalLink, IconHeart, IconInfoCircle, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { MobileShell } from "@/components/layout/customer";
 import { RestaurantMenuSection } from "@/features/restaurants/components/restaurant-menu-section";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import { googleMapsDirectionsUrl } from "@/features/restaurants/domain/google-maps";
 import { getLiveAvailabilityState } from "@/features/restaurants/domain/live-availability";
+import { useAvailabilityLabel } from "@/features/restaurants/hooks/use-availability-label";
+import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import { useSavedRestaurants } from "@/features/restaurants/hooks/use-saved-restaurants";
 import type { RestaurantAvailability } from "@/features/reservations/data/availability";
 import { ApiError } from "@/lib/api/client";
@@ -26,7 +28,13 @@ export function RestaurantDetailsScreen({
 }) {
   const t = useTranslations("RestaurantDetails");
   const router = useRouter();
-  const availabilityT = useTranslations("RestaurantAvailability");
+  const discoveryT = useTranslations("RestaurantDiscovery");
+  const cuisineLabel = useCuisineLabel();
+  // Tags are free text from the API ("Special deal"); translate the ones that match a known benefit.
+  const tagLabel = (tag: string) => {
+    const key = `benefits.${tag.trim().toLowerCase().replace(/\s+/g, "_")}`;
+    return discoveryT.has(key) ? discoveryT(key) : tag;
+  };
   const [galleryOpened, gallery] = useDisclosure(false);
   const saved = useSavedRestaurants();
   const isSaved = saved.isSaved(restaurant.slug);
@@ -37,13 +45,13 @@ export function RestaurantDetailsScreen({
       : [];
   const menuCategories = restaurant.menuCategories ?? [];
   const availabilityState = getLiveAvailabilityState(availability);
-  const availabilityLabel = availabilityState.kind === "available"
-    ? availabilityT(availabilityState.confirmationRequired
-      ? "availableConfirmation"
-      : "available", { time: availabilityState.time })
-    : availabilityState.kind === "unavailable"
-      ? availabilityT("unavailable", { count: availabilityState.partySize })
-      : availabilityT(availabilityState.kind);
+  const availabilityLabel = useAvailabilityLabel()(availabilityState);
+  // Today's open slots, or the single next open slot on a later day, as one-tap booking links.
+  const slotLinks = !availability
+    ? []
+    : availabilityState.kind === "next"
+      ? [{ date: availabilityState.date, time: availabilityState.time }]
+      : availability.slots.slice(0, 4).map((time) => ({ date: availability.date, time }));
 
   return (
     <MobileShell
@@ -147,8 +155,8 @@ export function RestaurantDetailsScreen({
 
       <Stack gap="sm">
         <Group gap="xs">
-          <Badge variant="light" color="warmCoral" radius="xl">
-            {restaurant.cuisineLabel}
+          <Badge variant="light" color="warmCoral" radius="xl" tt="none">
+            {cuisineLabel(restaurant)}
           </Badge>
           <Group gap={4} wrap="nowrap">
             <IconMapPin size={14} color={uiColors.textSecondary} />
@@ -167,77 +175,50 @@ export function RestaurantDetailsScreen({
               color="gray"
               radius="xl"
               size="md"
+              tt="none"
               styles={{ label: { color: uiColors.textPrimary } }}
             >
-              {tag}
+              {tagLabel(tag)}
             </Badge>
           ))}
         </Group>
       </Stack>
 
-      <SimpleGrid cols={2} spacing="sm">
-        <Card radius="lg" p="md" style={{ border: `1px solid ${uiColors.border}`, background: uiColors.surface }}>
-          <Stack gap="sm">
-            <ThemeIcon radius="xl" size={36} variant="light" color="warmCoral">
-              <IconClock size={18} />
-            </ThemeIcon>
-            <Stack gap={2}>
-              <Text size="xs" fw={700} c={uiColors.textSecondary}>{t("openHours")}</Text>
-              <Text size="sm" fw={750} c={uiColors.textPrimary}>{restaurant.openHours}</Text>
-            </Stack>
-          </Stack>
-        </Card>
-
-        <Card radius="lg" p="md" style={{ border: `1px solid ${uiColors.border}`, background: uiColors.surface }}>
-          <Stack gap="sm">
-            <ThemeIcon radius="xl" size={36} variant="light" color="warmCoral">
-              <IconCash size={18} />
-            </ThemeIcon>
-            <Stack gap={2}>
-              <Text size="xs" fw={700} c={uiColors.textSecondary}>{t("priceRange")}</Text>
-              <Text size="sm" fw={750} c={uiColors.textPrimary}>{restaurant.priceRangeLabel}</Text>
-            </Stack>
-          </Stack>
-        </Card>
-      </SimpleGrid>
-
-      <Card
-        component="a"
-        href={googleMapsDirectionsUrl(restaurant)}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={t("directions", { name: restaurant.name })}
-        radius="lg"
-        p="md"
-        style={{
-          border: `1px solid ${uiColors.border}`,
-          background: uiColors.surface,
-          color: "inherit",
-          textDecoration: "none",
-        }}
-      >
-        <Group gap="sm" wrap="nowrap" align="flex-start">
-          <ThemeIcon radius="xl" size={36} variant="light" color="warmCoral" style={{ flexShrink: 0 }}>
-            <IconMapPin size={18} />
-          </ThemeIcon>
-          <Stack gap="xs" style={{ flex: 1, minWidth: 0 }}>
-            <Stack gap={2}>
-              <Text size="xs" fw={700} c={uiColors.textSecondary}>{t("address")}</Text>
-              <Text size="sm" fw={650} c={uiColors.textPrimary}>{restaurant.address}</Text>
-            </Stack>
-            <Group gap={5} wrap="nowrap">
-              <IconExternalLink size={16} color={uiColors.brandPrimary} />
-              <Text
-                size="xs"
-                fw={700}
-                c={uiColors.brandPrimary}
-                style={{ whiteSpace: "nowrap" }}
-              >
-                {t("openInGoogleMaps")}
-              </Text>
-            </Group>
-          </Stack>
+      {/* Plain fact rows instead of an icon-in-a-tinted-square card per fact. */}
+      <Card radius="lg" p={0} style={{ border: `1px solid ${uiColors.border}`, background: uiColors.surface }}>
+        <Group gap="sm" wrap="nowrap" px="md" py="sm" style={{ borderBottom: `1px solid ${uiColors.border}` }}>
+          <IconClock size={18} color={uiColors.textSecondary} style={{ flexShrink: 0 }} />
+          <Text size="sm" c={uiColors.textSecondary} style={{ flex: 1 }}>{t("openHours")}</Text>
+          <Text size="sm" fw={700} c={uiColors.textPrimary}>{restaurant.openHours}</Text>
         </Group>
+        <Group gap="sm" wrap="nowrap" px="md" py="sm" style={{ borderBottom: `1px solid ${uiColors.border}` }}>
+          <IconCash size={18} color={uiColors.textSecondary} style={{ flexShrink: 0 }} />
+          <Text size="sm" c={uiColors.textSecondary} style={{ flex: 1 }}>{t("priceRange")}</Text>
+          <Text size="sm" fw={700} c={uiColors.textPrimary}>{restaurant.priceRangeLabel}</Text>
+        </Group>
+        <Box
+          component="a"
+          href={googleMapsDirectionsUrl(restaurant)}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={t("directions", { name: restaurant.name })}
+          px="md"
+          py="sm"
+          style={{ display: "block", color: "inherit", textDecoration: "none" }}
+        >
+          <Group gap="sm" wrap="nowrap" align="flex-start">
+            <IconMapPin size={18} color={uiColors.textSecondary} style={{ flexShrink: 0, marginTop: 2 }} />
+            <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
+              <Text size="sm" fw={650} c={uiColors.textPrimary}>{restaurant.address}</Text>
+              <Group gap={5} wrap="nowrap">
+                <IconExternalLink size={16} color={uiColors.brandPrimary} />
+                <Text size="xs" fw={700} c={uiColors.brandPrimary} style={{ whiteSpace: "nowrap" }}>
+                  {t("openInGoogleMaps")}
+                </Text>
+              </Group>
+            </Stack>
+          </Group>
+        </Box>
       </Card>
 
       <Card radius="lg" p="lg" style={{ border: `1px solid ${uiColors.border}`, background: uiColors.brandPrimarySoft }}>
@@ -245,12 +226,45 @@ export function RestaurantDetailsScreen({
           <ThemeIcon radius="xl" size={38} variant="light" style={{ background: "rgba(255,255,255,0.72)", color: uiColors.brandPrimary, flexShrink: 0 }}>
             <IconCalendarTime size={18} />
           </ThemeIcon>
-          <Stack gap={2}>
+          <Stack gap="xs" style={{ flex: 1 }}>
             <Text fw={700} c={uiColors.brandPrimary}>{availabilityLabel}</Text>
+            {availability && slotLinks.length > 0 ? (
+              <Group gap="xs">
+                {slotLinks.map(({ date, time }) => (
+                  <Button
+                    key={`${date}-${time}`}
+                    component={Link}
+                    href={`/reservation?${new URLSearchParams({
+                      restaurant: restaurant.slug,
+                      date,
+                      time,
+                      guests: String(availability.partySize),
+                    }).toString()}`}
+                    aria-label={t("bookSlot", { time })}
+                    variant="default"
+                    radius="md"
+                    size="sm"
+                  >
+                    {time}
+                  </Button>
+                ))}
+              </Group>
+            ) : null}
             <Text size="sm" c={uiColors.textSecondary}>{t("availabilityHint")}</Text>
           </Stack>
         </Group>
       </Card>
+
+      {restaurant.preOrderEnabled ? (
+        <Group gap="xs" wrap="nowrap">
+          <IconToolsKitchen2 size={18} color={uiColors.brandPrimary} style={{ flexShrink: 0 }} />
+          <Text size="sm" fw={600} c={uiColors.textPrimary}>
+            {restaurant.preOrderMinSubtotal
+              ? t("preOrderFrom", { amount: restaurant.preOrderMinSubtotal })
+              : t("preOrder")}
+          </Text>
+        </Group>
+      ) : null}
 
       <Card
         radius="lg"

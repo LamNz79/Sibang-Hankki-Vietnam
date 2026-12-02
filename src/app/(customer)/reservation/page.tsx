@@ -2,12 +2,16 @@ import { ReservationBookingScreen } from "@/features/reservations";
 import { getRestaurant } from "@/features/restaurants/data/api";
 import { notFound, redirect } from "next/navigation";
 
+type SearchValue = string | string[] | undefined;
+const first = (value: SearchValue) => (Array.isArray(value) ? value[0] : value);
+
 export default async function CustomerReservationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ restaurant?: string; change?: string }>;
+  searchParams: Promise<Record<string, SearchValue>>;
 }) {
-  const { restaurant: slug, change } = await searchParams;
+  const query = await searchParams;
+  const slug = first(query.restaurant);
   if (!slug) redirect("/restaurants");
   const restaurant = await getRestaurant(slug);
 
@@ -16,7 +20,12 @@ export default async function CustomerReservationPage({
   return (
     <ReservationBookingScreen
       restaurant={restaurant}
-      changeReservationId={change}
+      changeReservationId={first(query.change)}
+      prefill={{
+        date: first(query.date),
+        time: first(query.time),
+        guests: first(query.guests),
+      }}
     />
   );
 }

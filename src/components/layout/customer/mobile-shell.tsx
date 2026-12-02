@@ -19,6 +19,8 @@ type MobileShellProps = {
   headerContent?: ReactNode;
   headerAction?: ReactNode;
   withHeaderBorder?: boolean;
+  /** Widen the column from the md breakpoint (992px) for two-column screens. Phones are unchanged. */
+  wideOnDesktop?: boolean;
 };
 
 export function MobileShell({
@@ -31,6 +33,7 @@ export function MobileShell({
   headerContent,
   headerAction,
   withHeaderBorder = true,
+  wideOnDesktop = false,
 }: MobileShellProps) {
   return (
     <Box
@@ -41,7 +44,7 @@ export function MobileShell({
       <Box
         mx="auto"
         w="100%"
-        maw={560}
+        maw={wideOnDesktop ? { base: 560, md: 1040 } : 560}
         h="100dvh"
         miw={0}
         style={{

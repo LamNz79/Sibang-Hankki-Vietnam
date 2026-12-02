@@ -3,6 +3,7 @@ import {
   getFirstLiveTime,
   getLiveAvailabilityState,
   getRestaurantLocalDate,
+  sortByRecommended,
 } from "@/features/restaurants/domain/live-availability";
 
 const availability = {
@@ -27,6 +28,41 @@ describe("live restaurant availability", () => {
       time: "11:30",
       confirmationRequired: false,
     });
+  });
+
+  it("recommends bookable restaurants first, then sorts by name", () => {
+    const restaurants = [
+      { slug: "anan", name: "Anan" },
+      { slug: "royal", name: "The Royal Pavilion" },
+      { slug: "hearth", name: "Hanoi Hearth" },
+      { slug: "mori", name: "Mori" },
+    ];
+    const sorted = sortByRecommended(restaurants, {
+      anan: { ...availability, slots: [] },
+      royal: availability,
+      hearth: null,
+      mori: availability,
+    });
+    expect(sorted.map((r) => r.slug)).toEqual(["mori", "royal", "anan", "hearth"]);
+    expect(restaurants[0].slug).toBe("anan");
+  });
+
+  it("offers the next open slot when today is full", () => {
+    expect(getLiveAvailabilityState({
+      ...availability,
+      slots: [],
+      nextAvailable: { date: "2026-10-20", time: "11:30" },
+    })).toEqual({ kind: "next", date: "2026-10-20", time: "11:30", tomorrow: true });
+    expect(getLiveAvailabilityState({
+      ...availability,
+      slots: [],
+      nextAvailable: { date: "2026-10-23", time: "18:00" },
+    })).toEqual({ kind: "next", date: "2026-10-23", time: "18:00", tomorrow: false });
+    expect(getLiveAvailabilityState({
+      ...availability,
+      slots: [],
+      nextAvailable: null,
+    })).toEqual({ kind: "unavailable", partySize: 2 });
   });
 
   it("does not claim availability when no live slots exist", () => {

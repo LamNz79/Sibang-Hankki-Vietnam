@@ -7,6 +7,8 @@ export type RestaurantAvailability = {
   partySize: number;
   slots: string[];
   requiresRestaurantConfirmation: boolean;
+  /** First open slot in the following days when `date` has none; absent on older APIs. */
+  nextAvailable?: { date: string; time: string } | null;
 };
 
 export async function getAvailability(

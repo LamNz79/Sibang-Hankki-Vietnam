@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   Card,
   Group,
-  SimpleGrid,
   Stack,
   Text,
   ThemeIcon,
@@ -11,12 +10,8 @@ import {
   IconAlertCircle,
   IconCalendarEvent,
   IconChevronRight,
-  IconRosetteDiscountCheck,
-  IconToolsKitchen3,
-  IconUsers,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { MetricCard } from "@/components/ui";
 import type { OwnerDashboardSummary } from "@/features/owner/dashboard/hooks/use-owner-dashboard";
 import type { OwnerReservation } from "@/features/owner/types";
 import { uiColors } from "@/theme";
@@ -34,36 +29,28 @@ export function OwnerDashboardOverview({
   nextArrival,
 }: OwnerDashboardOverviewProps) {
   const t = useTranslations("OwnerDashboard.overview");
-  const metrics = [
-    {
-      value: String(summary.bookings),
-      label: t("metrics.bookings"),
-      icon: IconCalendarEvent,
-    },
-    {
-      value: String(summary.expectedGuests),
-      label: t("metrics.expectedGuests"),
-      icon: IconUsers,
-    },
-    {
-      value: String(summary.preOrders),
-      label: t("metrics.preOrders"),
-      icon: IconToolsKitchen3,
-    },
-    {
-      value: String(summary.vipGuests),
-      label: t("metrics.vipGuests"),
-      icon: IconRosetteDiscountCheck,
-    },
-  ];
+  // One summary line keeps the reservation list on the first screen.
+  const summaryParts = [
+    t("summary.bookings", { count: summary.bookings }),
+    t("summary.guests", { count: summary.expectedGuests }),
+    summary.preOrders > 0 ? t("summary.preOrders", { count: summary.preOrders }) : null,
+    summary.vipGuests > 0 ? t("summary.vipGuests", { count: summary.vipGuests }) : null,
+  ].filter(Boolean);
 
   return (
-    <Stack gap="lg">
-      <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
-        {metrics.map((metric) => (
-          <MetricCard key={metric.label} {...metric} />
-        ))}
-      </SimpleGrid>
+    <Stack gap="md">
+      <Text size="sm" fw={600} c={uiColors.textSecondary}>
+        {summaryParts.join(" · ")}
+        {summary.pendingPreOrders > 0 ? (
+          <>
+            {" · "}
+            {/* nowrap: the pending count wraps as one phrase, never mid-phrase */}
+            <Text span size="sm" fw={700} c={uiColors.statusWarningTextStrong} style={{ whiteSpace: "nowrap" }}>
+              {t("summary.pendingPreOrders", { count: summary.pendingPreOrders })}
+            </Text>
+          </>
+        ) : null}
+      </Text>
 
       {actionRequiredReservations.length > 0 ? (
         <Card
