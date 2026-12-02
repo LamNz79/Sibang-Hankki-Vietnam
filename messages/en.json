@@ -113,7 +113,9 @@
     "contact": "Contact the restaurant for this party size",
     "unavailable": "No online times for {count} guests today",
     "available": "Available today from {time}",
-    "availableConfirmation": "Available today from {time} · confirmation required"
+    "availableConfirmation": "Available today from {time} · confirmation required",
+    "nextTomorrow": "Full today · next table tomorrow {time}",
+    "nextOnDate": "Full today · next table {date} at {time}"
   },
   "RestaurantDiscovery": {
     "title": "Restaurant list",

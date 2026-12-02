@@ -6,6 +6,7 @@ import { IconClock, IconMapPin } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { RestaurantSummary } from "@/features/restaurants/data/types";
 import { getLiveAvailabilityState } from "@/features/restaurants/domain/live-availability";
+import { useAvailabilityLabel } from "@/features/restaurants/hooks/use-availability-label";
 import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import type { RestaurantAvailability } from "@/features/reservations/data/availability";
 import { uiColors } from "@/theme";
@@ -26,16 +27,13 @@ export function RestaurantCard({
   availability: RestaurantAvailability | null | undefined;
 }) {
   const t = useTranslations("RestaurantDiscovery");
-  const availabilityT = useTranslations("RestaurantAvailability");
   const cuisineLabel = useCuisineLabel();
   const state = getLiveAvailabilityState(availability);
-  const availabilityLabel = state.kind === "available"
-    ? availabilityT(state.confirmationRequired ? "availableConfirmation" : "available", { time: state.time })
-    : state.kind === "unavailable"
-      ? availabilityT("unavailable", { count: state.partySize })
-      : availabilityT(state.kind);
+  const availabilityLabel = useAvailabilityLabel()(state);
   // No slot today is a normal state, not an error: keep it neutral.
-  const availabilityColor = state.kind === "available" ? uiColors.brandPrimary : uiColors.textSecondary;
+  const availabilityColor = state.kind === "available"
+    ? uiColors.brandPrimary
+    : state.kind === "next" ? uiColors.textPrimary : uiColors.textSecondary;
   const logoUrl = restaurantLogos[restaurant.slug];
   const cardImageUrl = logoUrl ?? restaurant.imageUrl;
 
@@ -72,7 +70,7 @@ export function RestaurantCard({
             </Group>
             <Group gap={6} align="flex-start" wrap="nowrap">
               <IconClock size={14} color={availabilityColor} style={{ marginTop: 2, flexShrink: 0 }} />
-              <Text size="sm" fw={state.kind === "available" ? 700 : 500} c={availabilityColor}>{availabilityLabel}</Text>
+              <Text size="sm" fw={state.kind === "available" ? 700 : state.kind === "next" ? 600 : 500} c={availabilityColor}>{availabilityLabel}</Text>
             </Group>
           </Stack>
         </Group>

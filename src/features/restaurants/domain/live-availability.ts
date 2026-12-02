@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import type { RestaurantAvailability } from "@/features/reservations/data/availability";
 import { getRestaurantDateKey } from "@/lib/date-time";
 
@@ -14,6 +15,7 @@ export type LiveAvailabilityState =
   | { kind: "unknown" }
   | { kind: "contact" }
   | { kind: "unavailable"; partySize: number }
+  | { kind: "next"; date: string; time: string; tomorrow: boolean }
   | { kind: "available"; time: string; confirmationRequired: boolean };
 
 export function getLiveAvailabilityState(
@@ -21,8 +23,15 @@ export function getLiveAvailabilityState(
 ): LiveAvailabilityState {
   if (!availability) return { kind: "unknown" };
   if (availability.slots.length === 0) {
-    return availability.requiresRestaurantConfirmation
-      ? { kind: "contact" }
+    if (availability.requiresRestaurantConfirmation) return { kind: "contact" };
+    const next = availability.nextAvailable;
+    return next
+      ? {
+          kind: "next",
+          date: next.date,
+          time: next.time,
+          tomorrow: next.date === dayjs(availability.date).add(1, "day").format("YYYY-MM-DD"),
+        }
       : { kind: "unavailable", partySize: availability.partySize };
   }
   return {

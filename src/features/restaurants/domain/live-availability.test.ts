@@ -47,6 +47,24 @@ describe("live restaurant availability", () => {
     expect(restaurants[0].slug).toBe("anan");
   });
 
+  it("offers the next open slot when today is full", () => {
+    expect(getLiveAvailabilityState({
+      ...availability,
+      slots: [],
+      nextAvailable: { date: "2026-10-20", time: "11:30" },
+    })).toEqual({ kind: "next", date: "2026-10-20", time: "11:30", tomorrow: true });
+    expect(getLiveAvailabilityState({
+      ...availability,
+      slots: [],
+      nextAvailable: { date: "2026-10-23", time: "18:00" },
+    })).toEqual({ kind: "next", date: "2026-10-23", time: "18:00", tomorrow: false });
+    expect(getLiveAvailabilityState({
+      ...availability,
+      slots: [],
+      nextAvailable: null,
+    })).toEqual({ kind: "unavailable", partySize: 2 });
+  });
+
   it("does not claim availability when no live slots exist", () => {
     expect(
       getLiveAvailabilityState({ ...availability, slots: [] }),

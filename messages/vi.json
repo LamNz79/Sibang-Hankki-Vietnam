@@ -113,7 +113,9 @@
     "contact": "Liên hệ nhà hàng cho số lượng khách này",
     "unavailable": "Hôm nay không còn giờ trực tuyến cho {count} khách",
     "available": "Hôm nay còn bàn từ {time}",
-    "availableConfirmation": "Hôm nay còn bàn từ {time} · cần nhà hàng xác nhận"
+    "availableConfirmation": "Hôm nay còn bàn từ {time} · cần nhà hàng xác nhận",
+    "nextTomorrow": "Hôm nay hết giờ · còn bàn ngày mai {time}",
+    "nextOnDate": "Hôm nay hết giờ · còn bàn {date} lúc {time}"
   },
   "RestaurantDiscovery": {
     "title": "Danh sách nhà hàng",

@@ -113,7 +113,9 @@
     "contact": "이 인원수는 레스토랑에 문의하세요",
     "unavailable": "오늘 {count}명 온라인 예약 가능 시간이 없습니다",
     "available": "오늘 {time}부터 예약 가능",
-    "availableConfirmation": "오늘 {time}부터 예약 가능 · 레스토랑 확인 필요"
+    "availableConfirmation": "오늘 {time}부터 예약 가능 · 레스토랑 확인 필요",
+    "nextTomorrow": "오늘 마감 · 내일 {time} 예약 가능",
+    "nextOnDate": "오늘 마감 · {date} {time} 예약 가능"
   },
   "RestaurantDiscovery": {
     "title": "레스토랑 목록",

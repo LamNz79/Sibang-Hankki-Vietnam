@@ -12,6 +12,7 @@ import { RestaurantMenuSection } from "@/features/restaurants/components/restaur
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import { googleMapsDirectionsUrl } from "@/features/restaurants/domain/google-maps";
 import { getLiveAvailabilityState } from "@/features/restaurants/domain/live-availability";
+import { useAvailabilityLabel } from "@/features/restaurants/hooks/use-availability-label";
 import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import { useSavedRestaurants } from "@/features/restaurants/hooks/use-saved-restaurants";
 import type { RestaurantAvailability } from "@/features/reservations/data/availability";
@@ -27,7 +28,6 @@ export function RestaurantDetailsScreen({
 }) {
   const t = useTranslations("RestaurantDetails");
   const router = useRouter();
-  const availabilityT = useTranslations("RestaurantAvailability");
   const discoveryT = useTranslations("RestaurantDiscovery");
   const cuisineLabel = useCuisineLabel();
   // Tags are free text from the API ("Special deal"); translate the ones that match a known benefit.
@@ -45,13 +45,13 @@ export function RestaurantDetailsScreen({
       : [];
   const menuCategories = restaurant.menuCategories ?? [];
   const availabilityState = getLiveAvailabilityState(availability);
-  const availabilityLabel = availabilityState.kind === "available"
-    ? availabilityT(availabilityState.confirmationRequired
-      ? "availableConfirmation"
-      : "available", { time: availabilityState.time })
-    : availabilityState.kind === "unavailable"
-      ? availabilityT("unavailable", { count: availabilityState.partySize })
-      : availabilityT(availabilityState.kind);
+  const availabilityLabel = useAvailabilityLabel()(availabilityState);
+  // Today's open slots, or the single next open slot on a later day, as one-tap booking links.
+  const slotLinks = !availability
+    ? []
+    : availabilityState.kind === "next"
+      ? [{ date: availabilityState.date, time: availabilityState.time }]
+      : availability.slots.slice(0, 4).map((time) => ({ date: availability.date, time }));
 
   return (
     <MobileShell
@@ -228,15 +228,15 @@ export function RestaurantDetailsScreen({
           </ThemeIcon>
           <Stack gap="xs" style={{ flex: 1 }}>
             <Text fw={700} c={uiColors.brandPrimary}>{availabilityLabel}</Text>
-            {availability && availability.slots.length > 0 ? (
+            {availability && slotLinks.length > 0 ? (
               <Group gap="xs">
-                {availability.slots.slice(0, 4).map((time) => (
+                {slotLinks.map(({ date, time }) => (
                   <Button
-                    key={time}
+                    key={`${date}-${time}`}
                     component={Link}
                     href={`/reservation?${new URLSearchParams({
                       restaurant: restaurant.slug,
-                      date: availability.date,
+                      date,
                       time,
                       guests: String(availability.partySize),
                     }).toString()}`}
