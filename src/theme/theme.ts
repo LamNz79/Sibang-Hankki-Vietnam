@@ -4,6 +4,7 @@ import {
   uiRadii,
   uiTypography,
 } from "@/theme/tokens";
+import buttonClasses from "@/theme/button.module.css";
 import switchClasses from "@/theme/switch.module.css";
 
 export const appTheme = createTheme({
@@ -18,6 +19,9 @@ export const appTheme = createTheme({
   components: {
     // Plain object, not Switch.extend(): server components import "@/theme",
     // where Mantine components are client references without .extend.
+    Button: {
+      classNames: { root: buttonClasses.root, label: buttonClasses.label },
+    },
     Switch: {
       classNames: { track: switchClasses.track, thumb: switchClasses.thumb },
     },

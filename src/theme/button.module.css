@@ -1,0 +1,12 @@
+/* Let labels wrap instead of truncating ("Từ chối yêu cầ…") in narrow two-button rows. */
+.root {
+  height: auto;
+  min-height: var(--button-height);
+  padding-block: 4px;
+}
+
+.label {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
