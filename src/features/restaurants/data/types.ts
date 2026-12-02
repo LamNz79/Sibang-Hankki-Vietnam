@@ -64,4 +64,7 @@ export type RestaurantRecord = RestaurantSummary & {
   slotMatrix: Record<string, Record<string, string[]>>;
   menuCategories: RestaurantMenuCategory[];
   bookingPolicy?: RestaurantBookingPolicy;
+  /** Service setting; absent (older API) means pre-order is off. */
+  preOrderEnabled?: boolean;
+  preOrderMinSubtotal?: number | null;
 };

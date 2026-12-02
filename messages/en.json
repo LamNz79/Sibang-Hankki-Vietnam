@@ -358,12 +358,13 @@
         "close": "Close dish selection",
         "add": "Add {item}",
         "remove": "Remove one {item}",
-        "quantity": "{item}: {quantity} selected"
+        "quantity": "{item}: {quantity} selected",
+        "payAtRestaurant": "Pay at the restaurant. No online payment is taken; the restaurant reviews your dishes."
       },
       "preOrder": "Additional pre-order note (optional)",
-      "preOrderDescription": "Dish selections and this note are requests for the restaurant, not a confirmed food order.",
+      "preOrderDescription": "Your note is shared with the restaurant together with any dishes you selected.",
       "preOrderPlaceholder": "For example: no peanuts or separate the sauce",
-      "preOrderTooLong": "The selected dishes and note are too long. Remove an item or shorten the note."
+      "preOrderBelowMinimum": "Pre-orders at this restaurant start from {amount, number} VND. Add more dishes or clear your selection."
     },
     "errors": {
       "changeTitle": "Unable to change this reservation",
@@ -698,7 +699,8 @@
       "table": "Table",
       "notAssigned": "Not assigned",
       "preOrder": "Pre-order",
-      "noPreOrder": "No pre-order"
+      "noPreOrder": "No pre-order",
+      "seePreOrder": "See pre-ordered dishes below"
     },
     "confirmation": {
       "title": "Guest confirmation",
@@ -787,6 +789,18 @@
         "closed": "Restaurant is closed",
         "other": "Other"
       }
+    },
+    "preOrder": {
+      "title": "Menu pre-order",
+      "decisionHint": "Accept or decline the whole pre-order. Declining keeps the table booking.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "declineTitle": "Decline the pre-order?",
+      "declineDescription": "The guest keeps the table booking and sees your reason.",
+      "reason": "Reason",
+      "error": "Unable to update the pre-order. Refresh and try again.",
+      "keep": "Keep",
+      "confirmDecline": "Decline pre-order"
     }
   },
   "OwnerCheckIn": {
@@ -1655,7 +1669,8 @@
         "booking": "Booking settings",
         "hours": "Business hours",
         "menu": "Menu",
-        "media": "Photos"
+        "media": "Photos",
+        "services": "Services"
       },
       "statuses": {
         "DRAFT": "Draft",
@@ -1694,6 +1709,16 @@
         "hoursError": "Could not save business hours.",
         "slotsGenerated": "Generated {count} slots.",
         "regenerateError": "Could not regenerate slots."
+      },
+      "services": {
+        "title": "Restaurant services",
+        "description": "Turn on services for this restaurant. A service only goes live once its requirements are met.",
+        "preOrder": "Menu pre-order (pay at restaurant)",
+        "preOrderDescription": "Guests choose dishes when booking; no online payment is taken.",
+        "saved": "Service settings saved.",
+        "saveError": "Unable to save service settings.",
+        "gateBlocked": "Add at least one available menu item before enabling pre-order.",
+        "loadError": "Unable to load service settings."
       }
     },
     "reservations": {
@@ -2011,6 +2036,19 @@
           "saturday": "Saturday",
           "sunday": "Sunday"
         }
+      },
+      "preOrder": {
+        "title": "Menu pre-order",
+        "enabled": "On",
+        "disabled": "Off",
+        "enabledDescription": "Guests can pre-order dishes when booking and pay at the restaurant.",
+        "disabledDescription": "Pre-order is not enabled for this restaurant. Contact Sibang Hankki to turn it on.",
+        "minSubtotal": "Minimum pre-order subtotal",
+        "minSubtotalDescription": "Leave empty for no minimum.",
+        "save": "Save pre-order settings",
+        "saved": "Pre-order settings saved.",
+        "saveError": "Unable to save pre-order settings.",
+        "loadError": "Unable to load pre-order settings."
       }
     },
     "bookingSlotsModal": {
@@ -2160,5 +2198,16 @@
       "expired": "Expired"
     },
     "loadError": "Could not load coupons. Please try again."
+  },
+  "PreOrder": {
+    "payAtRestaurant": "Pay at restaurant",
+    "subtotal": "Menu subtotal",
+    "declineReason": "Reason: {reason}",
+    "status": {
+      "SUBMITTED": "Awaiting restaurant",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined",
+      "CANCELLED": "Cancelled"
+    }
   }
 }

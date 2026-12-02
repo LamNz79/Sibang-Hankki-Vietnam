@@ -144,7 +144,7 @@ export function ReservationBookingScreen({
               autosize
               minRows={2}
             />
-            {restaurant.menuCategories.length > 0 ? (
+            {booking.preOrderEnabled ? (
               <BookingMenuSelector
                 categories={restaurant.menuCategories}
                 quantities={booking.preOrderQuantities}
@@ -161,8 +161,12 @@ export function ReservationBookingScreen({
               autosize
               minRows={2}
             />
-            {booking.preOrderTooLong ? (
-              <Alert color="red">{t("requests.preOrderTooLong")}</Alert>
+            {booking.preOrderBelowMinimum ? (
+              <Alert color="red">
+                {t("requests.preOrderBelowMinimum", {
+                  amount: booking.preOrderMinSubtotal ?? 0,
+                })}
+              </Alert>
             ) : null}
           </Stack>
         </>

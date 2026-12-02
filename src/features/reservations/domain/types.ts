@@ -49,6 +49,24 @@ export interface CustomerChangeRequest {
   status: "PENDING" | "DECLINED";
 }
 
+/** Menu pre-order linked to a reservation, as returned by the API (pay at restaurant). */
+export interface ReservationPreOrder {
+  id: string;
+  status: "SUBMITTED" | "ACCEPTED" | "DECLINED" | "CANCELLED";
+  paymentMode: "PAY_AT_RESTAURANT";
+  subtotal: number;
+  currency: string;
+  items: {
+    menuId: string | null;
+    name: string;
+    unitPrice: number;
+    quantity: number;
+    lineTotal: number;
+  }[];
+  declineReason: string | null;
+  decidedAt: string | null;
+}
+
 /** Customer-facing reservation record currently persisted by the prototype. */
 export interface CustomerReservation {
   id: string;
@@ -71,7 +89,9 @@ export interface CustomerReservation {
   changeRequest?: CustomerChangeRequest;
   previousDate?: string;
   previousTime?: string;
+  /** Guest note about the pre-order (free text). */
   preOrder?: string;
+  menuPreOrder?: ReservationPreOrder;
   specialRequest?: string;
   customerAction?: ReservationCustomerAction;
   createdAt: string;

@@ -15,7 +15,10 @@ import {
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { getAvailability } from "@/features/reservations/data/availability";
 import { createReservation } from "@/features/reservations/data/create-reservation";
-import { buildPreOrderNote } from "@/features/reservations/domain/pre-order";
+import {
+  buildPreOrderItems,
+  preOrderSubtotal,
+} from "@/features/reservations/domain/pre-order";
 import {
   getBookingWindowEndDate,
   resolveBookingPolicy,
@@ -85,12 +88,15 @@ export function useReservationBooking({
   const availableTimes = availability.isFetching || availability.isError
     ? [] : availability.data?.slots ?? [];
   const validEmail = !customerEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
-  const submittedPreOrderNote = buildPreOrderNote(
-    restaurant.menuCategories,
-    preOrderQuantities,
-    preOrderNote,
-  );
-  const preOrderTooLong = submittedPreOrderNote.length > 1000;
+  const preOrderEnabled = restaurant.preOrderEnabled === true &&
+    restaurant.menuCategories.some((category) => category.items.length > 0);
+  const preOrderItems = preOrderEnabled
+    ? buildPreOrderItems(restaurant.menuCategories, preOrderQuantities)
+    : [];
+  const subtotal = preOrderSubtotal(restaurant.menuCategories, preOrderQuantities);
+  const preOrderMinSubtotal = restaurant.preOrderMinSubtotal ?? null;
+  const preOrderBelowMinimum = preOrderItems.length > 0 &&
+    preOrderMinSubtotal !== null && subtotal < preOrderMinSubtotal;
   const createMutation = useMutation({
     mutationFn: createReservation,
     onSuccess: (response) => {
@@ -109,7 +115,7 @@ export function useReservationBooking({
         time: response.time,
         guests: response.partySize,
         specialRequest: specialRequest.trim() || undefined,
-        preOrder: submittedPreOrderNote || undefined,
+        preOrder: preOrderNote.trim() || undefined,
         status:
           response.status === "CONFIRMED"
             ? ReservationStatus.Confirmed
@@ -131,7 +137,7 @@ export function useReservationBooking({
       customerName.trim() &&
       customerPhone.trim() &&
       validEmail &&
-      !preOrderTooLong &&
+      !preOrderBelowMinimum &&
       !createMutation.isPending,
   );
   const canSubmitChange = Boolean(
@@ -221,7 +227,8 @@ export function useReservationBooking({
       customerPhone: customerPhone.trim(),
       customerEmail: customerEmail.trim() || undefined,
       specialRequest: specialRequest.trim() || undefined,
-      preOrderNote: submittedPreOrderNote || undefined,
+      preOrderNote: preOrderNote.trim() || undefined,
+      preOrderItems: preOrderItems.length > 0 ? preOrderItems : undefined,
     });
   };
 
@@ -272,7 +279,10 @@ export function useReservationBooking({
       });
       resetSubmission();
     },
-    preOrderTooLong,
+    preOrderEnabled,
+    preOrderSubtotal: subtotal,
+    preOrderMinSubtotal,
+    preOrderBelowMinimum,
     changeMessage,
     setChangeMessage: (value: string) => {
       setChangeMessage(value);

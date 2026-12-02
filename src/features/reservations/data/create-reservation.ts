@@ -12,6 +12,7 @@ export type CreateReservationInput = {
   customerEmail?: string;
   specialRequest?: string;
   preOrderNote?: string;
+  preOrderItems?: { menuId: string; quantity: number }[];
 };
 
 export type CreateReservationResponse = {
@@ -44,6 +45,10 @@ export async function createReservation(
   } catch (error) {
     if (error instanceof ApiError && error.status === 409) {
       throw new Error("This time is no longer available. Please choose another time.");
+    }
+    // shortcut: backend pre-order error codes are not final; map them individually once published.
+    if (error instanceof ApiError && error.status === 422) {
+      throw new Error("Some pre-order dishes are no longer available. Please review your menu selection.");
     }
     throw new Error("Unable to create the reservation. Please try again.");
   }

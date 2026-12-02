@@ -4,7 +4,9 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  acceptOwnerPreOrder,
   cancelOwnerReservation,
+  declineOwnerPreOrder,
   checkInOwnerReservation,
   completeOwnerReservation,
   confirmOwnerReservation,
@@ -120,7 +122,9 @@ export function useOwnerReservationActions(id: string) {
         | { kind: "accept-change"; requestId: string }
         | { kind: "decline-change"; requestId: string }
         | { kind: "seat" }
-        | { kind: "complete" },
+        | { kind: "complete" }
+        | { kind: "accept-pre-order" }
+        | { kind: "decline-pre-order"; reason: string },
     ) => {
       if (action.kind === "confirm") return confirmOwnerReservation(id);
       if (action.kind === "decline") {
@@ -130,6 +134,10 @@ export function useOwnerReservationActions(id: string) {
         return cancelOwnerReservation(id, action.reason);
       }
       if (action.kind === "no-show") return markNoShowOwnerReservation(id);
+      if (action.kind === "accept-pre-order") return acceptOwnerPreOrder(id);
+      if (action.kind === "decline-pre-order") {
+        return declineOwnerPreOrder(id, action.reason);
+      }
       if (action.kind === "propose") {
         return proposeAlternativeOwnerReservation(id, action.proposal);
       }
@@ -165,6 +173,9 @@ export function useOwnerReservationActions(id: string) {
       mutation.mutateAsync({ kind: "decline-change", requestId }),
     seat: () => mutation.mutate({ kind: "seat" }),
     complete: () => mutation.mutate({ kind: "complete" }),
+    acceptPreOrder: () => mutation.mutateAsync({ kind: "accept-pre-order" }),
+    declinePreOrder: (reason: string) =>
+      mutation.mutateAsync({ kind: "decline-pre-order", reason }),
   };
 }
 

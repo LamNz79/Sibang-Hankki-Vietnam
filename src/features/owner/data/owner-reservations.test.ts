@@ -6,6 +6,7 @@ import {
   completeOwnerReservation,
   confirmOwnerReservation,
   createOwnerWalkIn,
+  declineOwnerPreOrder,
   declineOwnerReservation,
   getOwnerReservationPage,
   markNoShowOwnerReservation,
@@ -278,6 +279,50 @@ describe("owner reservation API mapping", () => {
         method: "POST",
         headers: expect.objectContaining({ "X-CSRF-TOKEN": "csrf-token" }),
         body: JSON.stringify({ reason: "Fully booked" }),
+      }),
+    ]);
+  });
+
+  it("maps a structured pre-order and declines it as a whole", async () => {
+    const preOrder = {
+      id: "pre-order-id",
+      status: "SUBMITTED" as const,
+      paymentMode: "PAY_AT_RESTAURANT" as const,
+      subtotal: 700_000,
+      currency: "VND",
+      items: [{ menuId: "dim-sum", name: "Dim sum set", unitPrice: 350_000, quantity: 2, lineTotal: 700_000 }],
+      declineReason: null,
+      decidedAt: null,
+    };
+    expect(toOwnerReservation({ ...pendingRecord, preOrder })).toMatchObject({
+      preOrder: true,
+      preOrderName: undefined,
+      menuPreOrder: preOrder,
+    });
+
+    vi.stubEnv("API_BASE_URL", "");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({
+        headerName: "X-CSRF-TOKEN",
+        parameterName: "_csrf",
+        token: "csrf-token",
+      }))
+      .mockResolvedValueOnce(Response.json({
+        ...pendingRecord,
+        preOrder: { ...preOrder, status: "DECLINED", declineReason: "Out of stock" },
+      }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      declineOwnerPreOrder("reservation-id", "Out of stock"),
+    ).resolves.toMatchObject({ menuPreOrder: { status: "DECLINED" } });
+    expect(fetchMock.mock.calls[1]).toEqual([
+      "/api/owner/reservations/reservation-id/pre-order/decline",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.objectContaining({ "X-CSRF-TOKEN": "csrf-token" }),
+        body: JSON.stringify({ reason: "Out of stock" }),
       }),
     ]);
   });

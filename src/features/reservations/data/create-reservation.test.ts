@@ -35,6 +35,7 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
         specialRequest: "Window seat",
         preOrderNote: "Sharing set for two",
+        preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
       }),
     ).resolves.toEqual(response);
 
@@ -54,6 +55,7 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
         specialRequest: "Window seat",
         preOrderNote: "Sharing set for two",
+        preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
       }),
     });
   });
@@ -75,5 +77,25 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
       }),
     ).rejects.toThrow("no longer available");
+  });
+
+  it("explains a rejected pre-order", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(null, { status: 422 })),
+    );
+
+    await expect(
+      createReservation({
+        idempotencyKey: "request-1",
+        restaurantSlug: "anan-saigon",
+        date: "2026-10-05",
+        time: "18:30",
+        partySize: 2,
+        customerName: "Minh Lam",
+        customerPhone: "0900000000",
+        preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
+      }),
+    ).rejects.toThrow("pre-order");
   });
 });

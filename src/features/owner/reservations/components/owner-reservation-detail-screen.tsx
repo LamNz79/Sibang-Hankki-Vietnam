@@ -46,6 +46,7 @@ import { OwnerReservationSummaryCard } from "./owner-reservation-summary-card";
 import {
   OwnerReservationResponsePanel,
 } from "./owner-reservation-response-panel";
+import { OwnerPreOrderCard } from "./owner-pre-order-card";
 import { OwnerServiceNotesCard } from "./owner-service-notes-card";
 import {
   LARGE_PARTY_THRESHOLD,
@@ -374,12 +375,27 @@ export function OwnerReservationDetailScreen() {
             <ReservationInfoRow
               icon={IconToolsKitchen3}
               label={t("information.preOrder")}
-              value={reservation.preOrderName ?? t("information.noPreOrder")}
+              value={
+                reservation.preOrderName ??
+                (reservation.menuPreOrder
+                  ? t("information.seePreOrder")
+                  : t("information.noPreOrder"))
+              }
               iconBackground={uiColors.detailPreOrderSurface}
               iconColor={uiColors.detailPreOrderText}
             />
           </Stack>
         </Card>
+
+        {reservation.menuPreOrder ? (
+          <OwnerPreOrderCard
+            preOrder={reservation.menuPreOrder}
+            onAccept={actions.acceptPreOrder}
+            onDecline={actions.declinePreOrder}
+            pending={actions.isPending}
+            error={actions.isError}
+          />
+        ) : null}
 
         <OwnerServiceNotesCard note={reservation.note} />
 
