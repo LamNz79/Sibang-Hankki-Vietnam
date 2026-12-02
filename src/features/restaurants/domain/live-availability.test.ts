@@ -47,6 +47,20 @@ describe("live restaurant availability", () => {
     expect(restaurants[0].slug).toBe("anan");
   });
 
+  it("ranks full-today-but-open-later above fully booked", () => {
+    const restaurants = [
+      { slug: "anan", name: "Anan" },
+      { slug: "hearth", name: "Hanoi Hearth" },
+      { slug: "royal", name: "The Royal Pavilion" },
+    ];
+    const sorted = sortByRecommended(restaurants, {
+      anan: { ...availability, slots: [] },
+      hearth: { ...availability, slots: [], nextAvailable: { date: "2026-10-20", time: "11:30" } },
+      royal: availability,
+    });
+    expect(sorted.map((r) => r.slug)).toEqual(["royal", "hearth", "anan"]);
+  });
+
   it("offers the next open slot when today is full", () => {
     expect(getLiveAvailabilityState({
       ...availability,

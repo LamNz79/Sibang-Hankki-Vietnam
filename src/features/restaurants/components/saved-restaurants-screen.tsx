@@ -18,11 +18,13 @@ import { notifications } from "@mantine/notifications";
 import { IconHeart, IconMapPin, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
+import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import { useSavedRestaurants } from "@/features/restaurants/hooks/use-saved-restaurants";
 import { uiColors } from "@/theme";
 
 export function SavedRestaurantsScreen() {
   const t = useTranslations("SavedRestaurants");
+  const cuisineLabel = useCuisineLabel();
   const saved = useSavedRestaurants();
   const visible = saved.restaurants;
 
@@ -92,7 +94,7 @@ export function SavedRestaurantsScreen() {
                 />
                 <Stack gap={5} p="md" style={{ flex: 1, minWidth: 0 }}>
                   <Title order={2} size="h4" lineClamp={1}>{restaurant.name}</Title>
-                  <Text size="sm" c={uiColors.textSecondary}>{restaurant.cuisineLabel}</Text>
+                  <Text size="sm" c={uiColors.textSecondary}>{cuisineLabel(restaurant)}</Text>
                   <Group gap={5} wrap="nowrap">
                     <IconMapPin size={14} color={uiColors.textSecondary} />
                     <Text size="sm" c={uiColors.textSecondary} lineClamp={1}>
