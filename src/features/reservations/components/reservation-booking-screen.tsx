@@ -75,6 +75,37 @@ export function ReservationBookingScreen({
         onChange={booking.selectDate}
       />
 
+      {changeReservationId ? null : (
+        <BookingGuestSelector
+          value={booking.selectedGuests}
+          minimum={booking.bookingPolicy.minimumPartySize}
+          maximum={booking.bookingPolicy.maximumOnlinePartySize}
+          largePartyThreshold={booking.bookingPolicy.largePartyThreshold}
+          onChange={booking.selectGuests}
+        />
+      )}
+
+      {booking.availabilityLoading ? <Text role="status">{t("availability.loading")}</Text> :
+      booking.availabilityError ? (
+        <Alert color="red" title={t("availability.errorTitle")} role="alert">
+          <Text size="sm">{t("availability.errorDescription")}</Text>
+          <Button variant="light" color="red" onClick={booking.retryAvailability}>{t("availability.retry")}</Button>
+        </Alert>
+      ) : (
+        <Stack gap="sm">
+          {booking.requiresRestaurantConfirmation && booking.availableTimes.length > 0 ? (
+            <Alert color="yellow" title={t("availability.confirmationTitle")}>
+              {t("availability.confirmationDescription")}
+            </Alert>
+          ) : null}
+          <BookingTimeSelector
+            times={booking.availableTimes}
+            value={booking.selectedTime}
+            onChange={booking.selectTime}
+          />
+        </Stack>
+      )}
+
       {changeReservationId ? (
         <Stack gap="sm">
           <Alert color="blue" title={t("change.title")}>
@@ -92,14 +123,6 @@ export function ReservationBookingScreen({
         </Stack>
       ) : (
         <>
-          <BookingGuestSelector
-            value={booking.selectedGuests}
-            minimum={booking.bookingPolicy.minimumPartySize}
-            maximum={booking.bookingPolicy.maximumOnlinePartySize}
-            largePartyThreshold={booking.bookingPolicy.largePartyThreshold}
-            onChange={booking.selectGuests}
-          />
-
           <Stack gap="sm">
             <Text fw={700}>{t("contact.title")}</Text>
             <TextInput
@@ -189,27 +212,6 @@ export function ReservationBookingScreen({
             : t("errors.submissionDescription")}
         </Alert>
       ) : null}
-
-      {booking.availabilityLoading ? <Text role="status">{t("availability.loading")}</Text> :
-      booking.availabilityError ? (
-        <Alert color="red" title={t("availability.errorTitle")} role="alert">
-          <Text size="sm">{t("availability.errorDescription")}</Text>
-          <Button variant="light" color="red" onClick={booking.retryAvailability}>{t("availability.retry")}</Button>
-        </Alert>
-      ) : (
-        <Stack gap="sm">
-          {booking.requiresRestaurantConfirmation && booking.availableTimes.length > 0 ? (
-            <Alert color="yellow" title={t("availability.confirmationTitle")}>
-              {t("availability.confirmationDescription")}
-            </Alert>
-          ) : null}
-          <BookingTimeSelector
-            times={booking.availableTimes}
-            value={booking.selectedTime}
-            onChange={booking.selectTime}
-          />
-        </Stack>
-      )}
 
       <ReservationRequestSuccessModal
         opened={booking.successOpened}
