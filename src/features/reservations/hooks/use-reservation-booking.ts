@@ -31,11 +31,17 @@ import {
   useRequestAnotherTime,
   useRequestReservationChange,
 } from "@/features/reservations/hooks/use-customer-reservations";
+import {
+  parseBookingPrefill,
+  type BookingPrefillParams,
+} from "@/features/reservations/domain/booking-prefill";
 import { getRestaurantDateKey } from "@/lib/date-time";
 
 type UseReservationBookingOptions = {
   restaurant: RestaurantRecord;
   changeReservationId?: string | null;
+  /** Raw date/time/guests from the URL, e.g. a slot tapped on the restaurant page. */
+  prefill?: BookingPrefillParams;
 };
 
 /**
@@ -45,6 +51,7 @@ type UseReservationBookingOptions = {
 export function useReservationBooking({
   restaurant,
   changeReservationId,
+  prefill,
 }: UseReservationBookingOptions) {
   const bookingPolicy = resolveBookingPolicy(restaurant.bookingPolicy);
   const bookingStartDate = useMemo(
@@ -56,12 +63,18 @@ export function useReservationBooking({
     [bookingPolicy.bookingWindowDays, bookingStartDate],
   );
   const defaultDate = bookingStartDate.format("YYYY-MM-DD");
+  const [initial] = useState(() => parseBookingPrefill(
+    prefill ?? {},
+    bookingPolicy,
+    defaultDate,
+    bookingEndDate.format("YYYY-MM-DD"),
+  ));
 
-  const [selectedDate, setSelectedDate] = useState<string | null>(defaultDate);
+  const [selectedDate, setSelectedDate] = useState<string | null>(initial.date ?? defaultDate);
   const [selectedGuests, setSelectedGuests] = useState(
-    bookingPolicy.minimumPartySize,
+    initial.guests ?? bookingPolicy.minimumPartySize,
   );
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string | null>(initial.time ?? null);
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");

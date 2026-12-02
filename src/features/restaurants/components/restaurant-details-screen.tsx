@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ActionIcon, Badge, Box, Button, Card, Group, Image, Modal, SimpleGrid, Stack, Text, ThemeIcon, Title, Tooltip } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { IconCalendarTime, IconCash, IconClock, IconExternalLink, IconHeart, IconInfoCircle, IconMapPin, IconPhoto } from "@tabler/icons-react";
+import { IconCalendarTime, IconCash, IconClock, IconExternalLink, IconHeart, IconInfoCircle, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { MobileShell } from "@/components/layout/customer";
 import { RestaurantMenuSection } from "@/features/restaurants/components/restaurant-menu-section";
@@ -27,6 +27,12 @@ export function RestaurantDetailsScreen({
   const t = useTranslations("RestaurantDetails");
   const router = useRouter();
   const availabilityT = useTranslations("RestaurantAvailability");
+  const discoveryT = useTranslations("RestaurantDiscovery");
+  // Tags are free text from the API ("Special deal"); translate the ones that match a known benefit.
+  const tagLabel = (tag: string) => {
+    const key = `benefits.${tag.trim().toLowerCase().replace(/\s+/g, "_")}`;
+    return discoveryT.has(key) ? discoveryT(key) : tag;
+  };
   const [galleryOpened, gallery] = useDisclosure(false);
   const saved = useSavedRestaurants();
   const isSaved = saved.isSaved(restaurant.slug);
@@ -147,8 +153,10 @@ export function RestaurantDetailsScreen({
 
       <Stack gap="sm">
         <Group gap="xs">
-          <Badge variant="light" color="warmCoral" radius="xl">
-            {restaurant.cuisineLabel}
+          <Badge variant="light" color="warmCoral" radius="xl" tt="none">
+            {discoveryT.has(`cuisine.${restaurant.cuisineKey}`)
+              ? discoveryT(`cuisine.${restaurant.cuisineKey}`)
+              : restaurant.cuisineLabel}
           </Badge>
           <Group gap={4} wrap="nowrap">
             <IconMapPin size={14} color={uiColors.textSecondary} />
@@ -167,9 +175,10 @@ export function RestaurantDetailsScreen({
               color="gray"
               radius="xl"
               size="md"
+              tt="none"
               styles={{ label: { color: uiColors.textPrimary } }}
             >
-              {tag}
+              {tagLabel(tag)}
             </Badge>
           ))}
         </Group>
@@ -245,12 +254,45 @@ export function RestaurantDetailsScreen({
           <ThemeIcon radius="xl" size={38} variant="light" style={{ background: "rgba(255,255,255,0.72)", color: uiColors.brandPrimary, flexShrink: 0 }}>
             <IconCalendarTime size={18} />
           </ThemeIcon>
-          <Stack gap={2}>
+          <Stack gap="xs" style={{ flex: 1 }}>
             <Text fw={700} c={uiColors.brandPrimary}>{availabilityLabel}</Text>
+            {availability && availability.slots.length > 0 ? (
+              <Group gap="xs">
+                {availability.slots.slice(0, 4).map((time) => (
+                  <Button
+                    key={time}
+                    component={Link}
+                    href={`/reservation?${new URLSearchParams({
+                      restaurant: restaurant.slug,
+                      date: availability.date,
+                      time,
+                      guests: String(availability.partySize),
+                    }).toString()}`}
+                    aria-label={t("bookSlot", { time })}
+                    variant="default"
+                    radius="md"
+                    size="sm"
+                  >
+                    {time}
+                  </Button>
+                ))}
+              </Group>
+            ) : null}
             <Text size="sm" c={uiColors.textSecondary}>{t("availabilityHint")}</Text>
           </Stack>
         </Group>
       </Card>
+
+      {restaurant.preOrderEnabled ? (
+        <Group gap="xs" wrap="nowrap">
+          <IconToolsKitchen2 size={18} color={uiColors.brandPrimary} style={{ flexShrink: 0 }} />
+          <Text size="sm" fw={600} c={uiColors.textPrimary}>
+            {restaurant.preOrderMinSubtotal
+              ? t("preOrderFrom", { amount: restaurant.preOrderMinSubtotal })
+              : t("preOrder")}
+          </Text>
+        </Group>
+      ) : null}
 
       <Card
         radius="lg"

@@ -11,18 +11,21 @@ import { BookingRestaurantSummary } from "@/features/reservations/components/boo
 import { BookingTimeSelector } from "@/features/reservations/components/booking-time-selector";
 import { ReservationRequestSuccessModal } from "@/features/reservations/components/reservation-request-success-modal";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
+import type { BookingPrefillParams } from "@/features/reservations/domain/booking-prefill";
 import { useReservationBooking } from "@/features/reservations/hooks/use-reservation-booking";
 import { restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
 
 type ReservationBookingScreenProps = {
   restaurant: RestaurantRecord;
   changeReservationId?: string;
+  prefill?: BookingPrefillParams;
 };
 
 /** Composes booking controls for the restaurant resolved by the server route. */
 export function ReservationBookingScreen({
   restaurant,
   changeReservationId,
+  prefill,
 }: ReservationBookingScreenProps) {
   const format = useFormatter();
   const t = useTranslations("CustomerBooking");
@@ -30,6 +33,7 @@ export function ReservationBookingScreen({
   const booking = useReservationBooking({
     restaurant,
     changeReservationId,
+    prefill,
   });
   const selectedDateLabel = booking.selectedDate
     ? format.dateTime(toRestaurantDate(booking.selectedDate), {
