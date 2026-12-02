@@ -354,7 +354,14 @@ function HomeContent() {
 
       <Group justify="space-between" align="flex-end">
         <SectionTitle title={homeT("sections.exploreCity")} />
-        <Text size="sm" c={uiColors.textSecondary} mb={4}>
+        <Text
+          component={Link}
+          href={`/restaurants?${restaurantParams({}).toString()}`}
+          size="sm"
+          fw={600}
+          c={uiColors.brandPrimary}
+          mb={4}
+        >
           {homeT("sections.viewAll")}
         </Text>
       </Group>

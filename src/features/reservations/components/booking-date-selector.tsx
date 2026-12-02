@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import "dayjs/locale/ko";
 import "dayjs/locale/vi";
-import { Card, Stack, Text } from "@mantine/core";
+import { Card, Group, Stack, Text } from "@mantine/core";
 import { DatePicker } from "@mantine/dates";
 import { useLocale, useTranslations } from "next-intl";
 import { uiColors } from "@/theme";
@@ -27,9 +27,15 @@ export function BookingDateSelector({
 
   return (
     <Stack gap="sm">
-      <Text fw={700} size="lg">
-        {t("title")}
-      </Text>
+      {/* Selected date sits beside the title instead of in a nested card under the calendar. */}
+      <Group justify="space-between" align="baseline" wrap="nowrap">
+        <Text fw={700} size="lg">
+          {t("title")}
+        </Text>
+        <Text size="sm" fw={600} c={uiColors.textPrimary} aria-live="polite">
+          {label}
+        </Text>
+      </Group>
       <Card
         radius="lg"
         p="sm"
@@ -76,22 +82,6 @@ export function BookingDateSelector({
               },
             }}
           />
-
-          <Card
-            radius="lg"
-            p="sm"
-            style={{
-              background: uiColors.surfaceAlt,
-              border: `1px solid ${uiColors.border}`,
-            }}
-          >
-            <Text size="xs" c={uiColors.textSecondary}>
-              {t("selected")}
-            </Text>
-            <Text fw={700} c={uiColors.textPrimary}>
-              {label}
-            </Text>
-          </Card>
         </Stack>
       </Card>
     </Stack>

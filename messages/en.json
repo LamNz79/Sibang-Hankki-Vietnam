@@ -124,7 +124,6 @@
     "searchPlaceholder": "Search restaurant or area",
     "availabilityContext": "Open times for 2 guests · today. Change date and party size when booking.",
     "all": "All",
-    "available": "Available",
     "filters": "Filters",
     "reset": "Reset",
     "sort": {
@@ -183,7 +182,6 @@
     "photosTitle": "{name} photos",
     "openHours": "Opening hours",
     "priceRange": "Price range",
-    "address": "Address",
     "openInGoogleMaps": "Open in Google Maps",
     "directions": "Get directions to {name}",
     "about": "About this restaurant",
@@ -320,7 +318,6 @@
     },
     "date": {
       "title": "Date",
-      "selected": "Selected date",
       "none": "No date selected"
     },
     "guests": {

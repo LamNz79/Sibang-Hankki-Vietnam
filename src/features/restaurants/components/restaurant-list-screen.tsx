@@ -142,7 +142,7 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
 
         <Group gap="xs" wrap="nowrap" style={{ overflowX: "auto" }} className="hide-scrollbar">
           <Chip radius="xl" size="sm" checked={Boolean(selectedCategory)} readOnly styles={{ label: { borderRadius: 10, background: uiColors.brandPrimarySoft, border: `1px solid ${uiColors.border}`, minHeight: 30, paddingInline: 10, color: uiColors.brandPrimary, fontWeight: 600 }, iconWrapper: { display: "none" } }}>{selectedCategory?.label ?? t("all")}</Chip>
-          {[searchScope, t("available")].map((item) => <Chip key={item} radius="xl" size="sm" checked readOnly styles={{ label: { borderRadius: 10, background: uiColors.surfaceMuted, border: `1px solid ${uiColors.border}`, minHeight: 30, paddingInline: 10, color: uiColors.textPrimary, fontWeight: 600 }, iconWrapper: { display: "none" } }}>{item}</Chip>)}
+          {[searchScope].map((item) => <Chip key={item} radius="xl" size="sm" checked readOnly styles={{ label: { borderRadius: 10, background: uiColors.surfaceMuted, border: `1px solid ${uiColors.border}`, minHeight: 30, paddingInline: 10, color: uiColors.textPrimary, fontWeight: 600 }, iconWrapper: { display: "none" } }}>{item}</Chip>)}
         </Group>
 
         <Box style={{ position: "sticky", top: 0, zIndex: 30, marginInline: -16, marginTop: -6, paddingInline: 16, paddingTop: 10, paddingBottom: 12, background: uiColors.surfaceOverlay, backdropFilter: "blur(16px)", borderTop: `1px solid ${uiColors.surface}`, borderBottom: `1px solid ${uiColors.border}`, boxShadow: `0 10px 24px ${uiColors.shadowSoft}` }}>

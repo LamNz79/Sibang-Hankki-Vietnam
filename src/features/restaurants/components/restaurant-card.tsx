@@ -6,6 +6,7 @@ import { IconClock, IconMapPin } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { RestaurantSummary } from "@/features/restaurants/data/types";
 import { getLiveAvailabilityState } from "@/features/restaurants/domain/live-availability";
+import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import type { RestaurantAvailability } from "@/features/reservations/data/availability";
 import { uiColors } from "@/theme";
 
@@ -26,6 +27,7 @@ export function RestaurantCard({
 }) {
   const t = useTranslations("RestaurantDiscovery");
   const availabilityT = useTranslations("RestaurantAvailability");
+  const cuisineLabel = useCuisineLabel();
   const state = getLiveAvailabilityState(availability);
   const availabilityLabel = state.kind === "available"
     ? availabilityT(state.confirmationRequired ? "availableConfirmation" : "available", { time: state.time })
@@ -63,7 +65,7 @@ export function RestaurantCard({
           </Box>
           <Stack gap={6} p="md" style={{ flex: 1 }}>
             <Title order={3} size="h4" fw={700} c={uiColors.textPrimary}>{restaurant.name}</Title>
-            <Text size="sm" c={uiColors.textSecondary}>{restaurant.cuisineLabel}</Text>
+            <Text size="sm" c={uiColors.textSecondary}>{cuisineLabel(restaurant)}</Text>
             <Group gap={6}>
               <IconMapPin size={14} color={uiColors.textSecondary} />
               <Text size="sm" c={uiColors.textSecondary}>{restaurant.area}</Text>

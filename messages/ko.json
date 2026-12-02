@@ -124,7 +124,6 @@
     "searchPlaceholder": "레스토랑 또는 지역 검색",
     "availabilityContext": "오늘 · 2명 기준 예약 가능 시간입니다. 날짜와 인원은 예약 단계에서 변경하세요.",
     "all": "전체",
-    "available": "예약 가능",
     "filters": "필터",
     "reset": "초기화",
     "sort": {
@@ -183,7 +182,6 @@
     "photosTitle": "{name} 사진",
     "openHours": "영업시간",
     "priceRange": "가격대",
-    "address": "주소",
     "openInGoogleMaps": "Google 지도에서 열기",
     "directions": "{name} 길찾기",
     "about": "레스토랑 소개",
@@ -320,7 +318,6 @@
     },
     "date": {
       "title": "날짜",
-      "selected": "선택한 날짜",
       "none": "날짜를 선택하지 않았습니다"
     },
     "guests": {

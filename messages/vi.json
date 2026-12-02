@@ -124,7 +124,6 @@
     "searchPlaceholder": "Tìm nhà hàng hoặc khu vực",
     "availabilityContext": "Giờ trống cho 2 khách · hôm nay. Đổi ngày và số khách ở bước đặt bàn.",
     "all": "Tất cả",
-    "available": "Còn bàn",
     "filters": "Bộ lọc",
     "reset": "Đặt lại",
     "sort": {
@@ -183,7 +182,6 @@
     "photosTitle": "Ảnh của {name}",
     "openHours": "Giờ mở cửa",
     "priceRange": "Khoảng giá",
-    "address": "Địa chỉ",
     "openInGoogleMaps": "Mở trong Google Maps",
     "directions": "Chỉ đường đến {name}",
     "about": "Giới thiệu nhà hàng",
@@ -320,7 +318,6 @@
     },
     "date": {
       "title": "Ngày",
-      "selected": "Ngày đã chọn",
       "none": "Chưa chọn ngày"
     },
     "guests": {

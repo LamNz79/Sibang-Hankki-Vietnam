@@ -1,5 +1,6 @@
 import { Box, Card, Group, Stack, Text } from "@mantine/core";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
+import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
 import { uiColors } from "@/theme";
 
 type BookingRestaurantSummaryProps = {
@@ -10,6 +11,7 @@ type BookingRestaurantSummaryProps = {
 export function BookingRestaurantSummary({
   restaurant,
 }: BookingRestaurantSummaryProps) {
+  const cuisineLabel = useCuisineLabel();
   return (
     <Card
       radius="lg"
@@ -33,7 +35,7 @@ export function BookingRestaurantSummary({
             {restaurant.name}
           </Text>
           <Text size="sm" c={uiColors.textSecondary}>
-            {restaurant.district} · {restaurant.cuisineLabel}
+            {restaurant.district} · {cuisineLabel(restaurant)}
           </Text>
         </Stack>
       </Group>
