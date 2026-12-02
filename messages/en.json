@@ -720,8 +720,7 @@
     },
     "confirmation": {
       "title": "Guest confirmation",
-      "description": "Send the confirmed booking in the app. Call only when the guest needs urgent or special follow-up.",
-      "notify": "Notify guest",
+      "description": "The guest sees the confirmation in the app. Call only when they need urgent or special follow-up.",
       "call": "Call guest"
     },
     "summary": {
@@ -847,6 +846,7 @@
     "noMatch": "No matching reservation found",
     "manualError": "Could not check in this guest. Refresh and try again.",
     "searchTitle": "Search for a reservation",
+    "todayArrivals": "Expected today ({count})",
     "searchHelp": "Enter a booking reference, guest name, or phone number.",
     "guidance": "Confirm the reservation details before checking in the guest. Camera access requires a supported browser and a secure connection.",
     "reservationMeta": "{time} · {count, plural, one {# guest} other {# guests}} · Ref. {reference}",

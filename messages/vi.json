@@ -720,8 +720,7 @@
     },
     "confirmation": {
       "title": "Xác nhận với khách",
-      "description": "Gửi xác nhận đặt bàn trong ứng dụng. Chỉ gọi khi khách cần được hỗ trợ gấp hoặc đặc biệt.",
-      "notify": "Thông báo khách",
+      "description": "Khách thấy xác nhận trong ứng dụng. Chỉ gọi khi khách cần được hỗ trợ gấp hoặc đặc biệt.",
       "call": "Gọi khách"
     },
     "summary": {
@@ -847,6 +846,7 @@
     "noMatch": "Không tìm thấy đặt bàn phù hợp",
     "manualError": "Không thể check-in khách này. Hãy tải lại và thử lại.",
     "searchTitle": "Tìm đặt bàn",
+    "todayArrivals": "Khách dự kiến đến hôm nay ({count})",
     "searchHelp": "Nhập mã đặt bàn, tên khách hoặc số điện thoại.",
     "guidance": "Kiểm tra thông tin đặt bàn trước khi nhận khách. Camera cần trình duyệt được hỗ trợ và kết nối an toàn.",
     "reservationMeta": "{time} · {count} khách · Mã {reference}",

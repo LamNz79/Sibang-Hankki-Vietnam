@@ -120,6 +120,19 @@ export function canOwnerReservationCheckIn(
   );
 }
 
+/** Guests still expected on the given restaurant day, earliest first. */
+export function selectOwnerArrivalsForDay(
+  reservations: OwnerReservation[],
+  dateKey: string,
+) {
+  return reservations
+    .filter(
+      (reservation) =>
+        reservation.date === dateKey && canOwnerReservationCheckIn(reservation),
+    )
+    .sort((a, b) => a.time.localeCompare(b.time));
+}
+
 /** Places pending requests first, then keeps each status group chronological. */
 export function sortOwnerReservationsPendingFirst(
   reservations: OwnerReservation[],
