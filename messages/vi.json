@@ -58,9 +58,12 @@
       "title": "Ưu đãi ẩm thực hôm nay",
       "description": "Khám phá các ưu đãi hiện có từ nhà hàng."
     },
+    "availableToday": {
+      "title": "Còn bàn hôm nay",
+      "viewAll": "Xem tất cả"
+    },
     "sections": {
       "specialCategories": "Danh mục nổi bật",
-      "upToFive": "Tối đa 5",
       "exploreCity": "Khám phá theo thành phố",
       "viewAll": "Xem tất cả",
       "sortBy": "Sắp xếp",

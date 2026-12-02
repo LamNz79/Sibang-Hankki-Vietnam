@@ -58,9 +58,12 @@
       "title": "오늘의 다이닝 혜택",
       "description": "현재 이용 가능한 레스토랑 혜택을 확인하세요."
     },
+    "availableToday": {
+      "title": "오늘 예약 가능",
+      "viewAll": "전체 보기"
+    },
     "sections": {
       "specialCategories": "추천 카테고리",
-      "upToFive": "최대 5개",
       "exploreCity": "도시별 탐색",
       "viewAll": "전체 보기",
       "sortBy": "정렬",

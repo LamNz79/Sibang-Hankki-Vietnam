@@ -58,9 +58,12 @@
       "title": "Today's dining benefits",
       "description": "Discover current restaurant offers."
     },
+    "availableToday": {
+      "title": "Tables left today",
+      "viewAll": "View all"
+    },
     "sections": {
       "specialCategories": "Special categories",
-      "upToFive": "Up to 5",
       "exploreCity": "Explore by city",
       "viewAll": "View all",
       "sortBy": "Sort by",

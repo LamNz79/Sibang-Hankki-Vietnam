@@ -23,6 +23,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { SectionTitle } from "@/components/ui";
+import { AvailableTodayStrip } from "@/features/home/components/available-today-strip";
 import { HomeHeader } from "@/features/home/components/home-header";
 import {
   ChipRow,
@@ -324,12 +325,13 @@ function HomeContent() {
 
       <HeroBanner content={homeContent.data?.heroBanner} />
 
-      <Group justify="space-between" align="flex-end">
-        <SectionTitle title={homeT("sections.specialCategories")} />
-        <Text size="sm" c={uiColors.textMuted} mb={4}>
-          {homeT("sections.upToFive")}
-        </Text>
-      </Group>
+      <AvailableTodayStrip
+        provinceCode={location.provinceCode}
+        wardCode={location.wardCode}
+        viewAllHref={`/restaurants?${restaurantParams({}).toString()}`}
+      />
+
+      <SectionTitle title={homeT("sections.specialCategories")} />
 
       <SimpleGrid cols={5} spacing="sm" verticalSpacing="sm">
         {categories.map((item) => {
