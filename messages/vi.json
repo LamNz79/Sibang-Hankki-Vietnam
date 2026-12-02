@@ -363,6 +363,8 @@
       },
       "preOrder": "Ghi chú thêm cho món đặt trước (không bắt buộc)",
       "preOrderDescription": "Ghi chú sẽ được gửi cho nhà hàng cùng với các món bạn đã chọn.",
+      "preOrderNoteOnly": "Ghi chú về món ăn (không bắt buộc)",
+      "preOrderNoteOnlyDescription": "Cho nhà hàng biết món bạn muốn chuẩn bị trước hoặc lưu ý về khẩu vị.",
       "preOrderPlaceholder": "Ví dụ: không đậu phộng hoặc để riêng nước sốt",
       "preOrderBelowMinimum": "Nhà hàng nhận đặt món trước từ {amount, number} VND. Hãy chọn thêm món hoặc bỏ chọn tất cả."
     },

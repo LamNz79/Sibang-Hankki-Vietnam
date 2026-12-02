@@ -18,8 +18,8 @@ export function PreOrderSummary({ preOrder }: { preOrder: ReservationPreOrder })
 
   return (
     <Stack gap={6}>
-      <Group justify="space-between" wrap="nowrap">
-        <Badge color={statusColors[preOrder.status]} variant="light">
+      <Group justify="space-between" gap="xs">
+        <Badge color={statusColors[preOrder.status]} variant="light" maw="100%">
           {t(`status.${preOrder.status}`)}
         </Badge>
         <Text size="xs" c={uiColors.textSecondary}>
@@ -28,8 +28,9 @@ export function PreOrderSummary({ preOrder }: { preOrder: ReservationPreOrder })
       </Group>
       {preOrder.items.map((item, index) => (
         <Group key={`${item.menuId ?? item.name}-${index}`} justify="space-between" wrap="nowrap">
+          {/* Quantity first so a long dish name truncates without hiding it. */}
           <Text size="sm" lineClamp={1}>
-            {item.name} ×{item.quantity}
+            {item.quantity} × {item.name}
           </Text>
           <Text size="sm" c={uiColors.textSecondary} style={{ whiteSpace: "nowrap" }}>
             <NumberFormatter value={item.lineTotal} thousandSeparator suffix={` ${preOrder.currency}`} />

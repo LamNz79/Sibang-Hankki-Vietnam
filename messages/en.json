@@ -363,6 +363,8 @@
       },
       "preOrder": "Additional pre-order note (optional)",
       "preOrderDescription": "Your note is shared with the restaurant together with any dishes you selected.",
+      "preOrderNoteOnly": "Food note (optional)",
+      "preOrderNoteOnlyDescription": "Tell the restaurant about dishes to prepare or dietary preferences.",
       "preOrderPlaceholder": "For example: no peanuts or separate the sauce",
       "preOrderBelowMinimum": "Pre-orders at this restaurant start from {amount, number} VND. Add more dishes or clear your selection."
     },

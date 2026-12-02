@@ -152,8 +152,12 @@ export function ReservationBookingScreen({
               />
             ) : null}
             <Textarea
-              label={t("requests.preOrder")}
-              description={t("requests.preOrderDescription")}
+              label={t(booking.preOrderEnabled ? "requests.preOrder" : "requests.preOrderNoteOnly")}
+              description={t(
+                booking.preOrderEnabled
+                  ? "requests.preOrderDescription"
+                  : "requests.preOrderNoteOnlyDescription",
+              )}
               placeholder={t("requests.preOrderPlaceholder")}
               value={booking.preOrderNote}
               onChange={(event) => booking.setPreOrderNote(event.currentTarget.value)}

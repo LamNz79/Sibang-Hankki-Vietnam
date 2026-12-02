@@ -1,4 +1,4 @@
-import { createTheme, Switch } from "@mantine/core";
+import { createTheme } from "@mantine/core";
 import {
   brandPalettes,
   uiRadii,
@@ -16,8 +16,10 @@ export const appTheme = createTheme({
   },
   colors: brandPalettes,
   components: {
-    Switch: Switch.extend({
+    // Plain object, not Switch.extend(): server components import "@/theme",
+    // where Mantine components are client references without .extend.
+    Switch: {
       classNames: { track: switchClasses.track, thumb: switchClasses.thumb },
-    }),
+    },
   },
 });

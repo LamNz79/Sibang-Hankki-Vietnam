@@ -363,6 +363,8 @@
       },
       "preOrder": "추가 사전 주문 메모 (선택)",
       "preOrderDescription": "메모는 선택한 메뉴와 함께 레스토랑에 전달됩니다.",
+      "preOrderNoteOnly": "음식 메모 (선택)",
+      "preOrderNoteOnlyDescription": "미리 준비할 메뉴나 식이 선호를 레스토랑에 알려 주세요.",
       "preOrderPlaceholder": "예: 땅콩 제외 또는 소스 별도",
       "preOrderBelowMinimum": "이 레스토랑의 사전 주문은 {amount, number} VND부터 가능합니다. 메뉴를 추가하거나 선택을 모두 해제해 주세요."
     },
