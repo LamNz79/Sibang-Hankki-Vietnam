@@ -358,18 +358,27 @@
         "close": "Đóng phần chọn món",
         "add": "Thêm {item}",
         "remove": "Giảm một phần {item}",
-        "quantity": "{item}: đã chọn {quantity}"
+        "quantity": "{item}: đã chọn {quantity}",
+        "payAtRestaurant": "Thanh toán tại nhà hàng. Không thu tiền trực tuyến; nhà hàng sẽ xem xét các món bạn chọn."
       },
       "preOrder": "Ghi chú thêm cho món đặt trước (không bắt buộc)",
-      "preOrderDescription": "Các món đã chọn và ghi chú này là yêu cầu gửi nhà hàng, chưa phải đơn món ăn đã được xác nhận.",
+      "preOrderDescription": "Ghi chú sẽ được gửi cho nhà hàng cùng với các món bạn đã chọn.",
+      "preOrderNoteOnly": "Ghi chú về món ăn (không bắt buộc)",
+      "preOrderNoteOnlyDescription": "Cho nhà hàng biết món bạn muốn chuẩn bị trước hoặc lưu ý về khẩu vị.",
       "preOrderPlaceholder": "Ví dụ: không đậu phộng hoặc để riêng nước sốt",
-      "preOrderTooLong": "Danh sách món và ghi chú quá dài. Hãy bớt món hoặc rút gọn ghi chú."
+      "preOrderBelowMinimum": "Nhà hàng nhận đặt món trước từ {amount, number} VND. Hãy chọn thêm món hoặc bỏ chọn tất cả."
     },
     "errors": {
       "changeTitle": "Không thể đổi đặt bàn này",
       "changeDescription": "Một yêu cầu đổi giờ đang chờ nhà hàng xử lý.",
       "submissionTitle": "Không thể gửi yêu cầu đặt bàn",
-      "submissionDescription": "Hãy kiểm tra thông tin và thử lại."
+      "submissionDescription": "Hãy kiểm tra thông tin và thử lại.",
+      "preOrder": {
+        "disabled": "Nhà hàng không còn nhận đặt món trước. Hãy bỏ các món đã chọn và thử lại.",
+        "menuChanged": "Một số món đã chọn không còn phục vụ. Hãy tải lại trang và chọn lại món.",
+        "belowMinimum": "Đơn món chưa đạt mức tối thiểu của nhà hàng. Hãy chọn thêm món hoặc bỏ chọn tất cả.",
+        "invalidSelection": "Không thể nhận danh sách món đã chọn. Hãy kiểm tra số lượng và thử lại."
+      }
     },
     "availability": {
       "loading": "Đang kiểm tra giờ còn trống...",
@@ -698,7 +707,8 @@
       "table": "Bàn",
       "notAssigned": "Chưa xếp bàn",
       "preOrder": "Đặt món trước",
-      "noPreOrder": "Chưa đặt món trước"
+      "noPreOrder": "Chưa đặt món trước",
+      "seePreOrder": "Xem các món đặt trước bên dưới"
     },
     "confirmation": {
       "title": "Xác nhận với khách",
@@ -787,6 +797,18 @@
         "closed": "Nhà hàng đã đóng cửa",
         "other": "Lý do khác"
       }
+    },
+    "preOrder": {
+      "title": "Đặt món trước",
+      "decisionHint": "Chấp nhận hoặc từ chối toàn bộ đơn món. Từ chối không hủy đặt bàn.",
+      "accept": "Chấp nhận",
+      "decline": "Từ chối",
+      "declineTitle": "Từ chối đơn món?",
+      "declineDescription": "Khách vẫn giữ đặt bàn và sẽ thấy lý do của bạn.",
+      "reason": "Lý do",
+      "error": "Không thể cập nhật đơn món. Hãy tải lại và thử lại.",
+      "keep": "Giữ lại",
+      "confirmDecline": "Từ chối đơn món"
     }
   },
   "OwnerCheckIn": {
@@ -1655,7 +1677,8 @@
         "booking": "Cài đặt đặt bàn",
         "hours": "Giờ hoạt động",
         "menu": "Thực đơn",
-        "media": "Hình ảnh"
+        "media": "Hình ảnh",
+        "services": "Dịch vụ"
       },
       "statuses": {
         "DRAFT": "Bản nháp",
@@ -1694,6 +1717,16 @@
         "hoursError": "Không thể lưu giờ hoạt động.",
         "slotsGenerated": "Đã tạo {count} khung giờ.",
         "regenerateError": "Không thể tạo lại khung giờ."
+      },
+      "services": {
+        "title": "Dịch vụ của nhà hàng",
+        "description": "Bật dịch vụ cho nhà hàng này. Dịch vụ chỉ hoạt động khi đã đủ điều kiện.",
+        "preOrder": "Đặt món trước (thanh toán tại nhà hàng)",
+        "preOrderDescription": "Khách chọn món khi đặt bàn; không thu tiền trực tuyến.",
+        "saved": "Đã lưu cài đặt dịch vụ.",
+        "saveError": "Không thể lưu cài đặt dịch vụ.",
+        "gateBlocked": "Cần có ít nhất một món đang bán trước khi bật đặt món trước.",
+        "loadError": "Không thể tải cài đặt dịch vụ."
       }
     },
     "reservations": {
@@ -2011,6 +2044,19 @@
           "saturday": "Thứ Bảy",
           "sunday": "Chủ Nhật"
         }
+      },
+      "preOrder": {
+        "title": "Đặt món trước",
+        "enabled": "Đang bật",
+        "disabled": "Đang tắt",
+        "enabledDescription": "Khách có thể đặt món khi đặt bàn và thanh toán tại nhà hàng.",
+        "disabledDescription": "Nhà hàng chưa bật đặt món trước. Liên hệ Sibang Hankki để bật.",
+        "minSubtotal": "Tạm tính tối thiểu cho đơn món",
+        "minSubtotalDescription": "Để trống nếu không yêu cầu tối thiểu.",
+        "save": "Lưu cài đặt đặt món",
+        "saved": "Đã lưu cài đặt đặt món.",
+        "saveError": "Không thể lưu cài đặt đặt món.",
+        "loadError": "Không thể tải cài đặt đặt món."
       }
     },
     "bookingSlotsModal": {
@@ -2160,5 +2206,16 @@
       "expired": "Hết hạn"
     },
     "loadError": "Không tải được coupon. Vui lòng thử lại."
+  },
+  "PreOrder": {
+    "payAtRestaurant": "Thanh toán tại nhà hàng",
+    "subtotal": "Tạm tính món",
+    "declineReason": "Lý do: {reason}",
+    "status": {
+      "SUBMITTED": "Chờ nhà hàng xác nhận",
+      "ACCEPTED": "Đã chấp nhận",
+      "DECLINED": "Đã từ chối",
+      "CANCELLED": "Đã hủy"
+    }
   }
 }

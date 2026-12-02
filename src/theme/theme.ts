@@ -4,6 +4,7 @@ import {
   uiRadii,
   uiTypography,
 } from "@/theme/tokens";
+import switchClasses from "@/theme/switch.module.css";
 
 export const appTheme = createTheme({
   primaryColor: "warmCoral",
@@ -14,4 +15,11 @@ export const appTheme = createTheme({
     fontFamily: uiTypography.fontFamily,
   },
   colors: brandPalettes,
+  components: {
+    // Plain object, not Switch.extend(): server components import "@/theme",
+    // where Mantine components are client references without .extend.
+    Switch: {
+      classNames: { track: switchClasses.track, thumb: switchClasses.thumb },
+    },
+  },
 });

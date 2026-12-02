@@ -144,7 +144,7 @@ export function ReservationBookingScreen({
               autosize
               minRows={2}
             />
-            {restaurant.menuCategories.length > 0 ? (
+            {booking.preOrderEnabled ? (
               <BookingMenuSelector
                 categories={restaurant.menuCategories}
                 quantities={booking.preOrderQuantities}
@@ -152,8 +152,12 @@ export function ReservationBookingScreen({
               />
             ) : null}
             <Textarea
-              label={t("requests.preOrder")}
-              description={t("requests.preOrderDescription")}
+              label={t(booking.preOrderEnabled ? "requests.preOrder" : "requests.preOrderNoteOnly")}
+              description={t(
+                booking.preOrderEnabled
+                  ? "requests.preOrderDescription"
+                  : "requests.preOrderNoteOnlyDescription",
+              )}
               placeholder={t("requests.preOrderPlaceholder")}
               value={booking.preOrderNote}
               onChange={(event) => booking.setPreOrderNote(event.currentTarget.value)}
@@ -161,8 +165,12 @@ export function ReservationBookingScreen({
               autosize
               minRows={2}
             />
-            {booking.preOrderTooLong ? (
-              <Alert color="red">{t("requests.preOrderTooLong")}</Alert>
+            {booking.preOrderBelowMinimum ? (
+              <Alert color="red">
+                {t("requests.preOrderBelowMinimum", {
+                  amount: booking.preOrderMinSubtotal ?? 0,
+                })}
+              </Alert>
             ) : null}
           </Stack>
         </>
@@ -176,7 +184,9 @@ export function ReservationBookingScreen({
 
       {booking.submissionError ? (
         <Alert color="red" title={t("errors.submissionTitle")} role="alert">
-          {t("errors.submissionDescription")}
+          {booking.preOrderErrorKind
+            ? t(`errors.preOrder.${booking.preOrderErrorKind}`)
+            : t("errors.submissionDescription")}
         </Alert>
       ) : null}
 

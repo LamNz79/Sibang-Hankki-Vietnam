@@ -1,16 +1,23 @@
 import type { RestaurantMenuCategory } from "@/features/restaurants/data/types";
 
-export function buildPreOrderNote(
+/** Selected dishes in menu order, as sent to the API. The server re-prices them. */
+export function buildPreOrderItems(
   categories: RestaurantMenuCategory[],
   quantities: Record<string, number>,
-  note: string,
 ) {
-  const items = categories.flatMap((category) =>
+  return categories.flatMap((category) =>
     category.items
       .filter((item) => (quantities[item.id] ?? 0) > 0)
-      .map((item) => `${item.name} x${quantities[item.id]}`),
+      .map((item) => ({ menuId: item.id, quantity: quantities[item.id] })),
   );
-  const trimmedNote = note.trim();
+}
 
-  return [...items, ...(trimmedNote ? [trimmedNote] : [])].join("; ");
+/** Display-only subtotal; the server's snapshot is authoritative. */
+export function preOrderSubtotal(
+  categories: RestaurantMenuCategory[],
+  quantities: Record<string, number>,
+) {
+  return categories
+    .flatMap((category) => category.items)
+    .reduce((total, item) => total + item.price * (quantities[item.id] ?? 0), 0);
 }

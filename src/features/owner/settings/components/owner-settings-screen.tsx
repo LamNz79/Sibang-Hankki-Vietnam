@@ -43,6 +43,7 @@ import {
 import { useOwnerSettings } from "@/features/owner/settings/hooks/use-owner-settings";
 import { useBusinessHours } from "@/features/owner/settings/hooks/use-business-hours";
 import type { BusinessHour } from "@/features/owner/settings/data/business-hours";
+import { OwnerPreOrderSettingsCard } from "./owner-pre-order-settings-card";
 import { PrimaryActionButton, WorkspaceSwitcher } from "@/components/ui";
 import { uiColors } from "@/theme";
 
@@ -279,6 +280,8 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
               {pageT("policy.regenerate")}
             </Button>
           </SectionCard>
+
+          <OwnerPreOrderSettingsCard />
 
           <SectionCard
             title={pageT("hours.title")}

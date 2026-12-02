@@ -7,7 +7,9 @@ import {
   IconToolsKitchen3,
   IconUsers,
 } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { PreOrderSummary } from "@/features/reservations/components/pre-order-summary";
 import type { CustomerReservation } from "@/features/reservations/types";
 import { restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
 import { uiColors } from "@/theme";
@@ -15,9 +17,10 @@ import { uiColors } from "@/theme";
 type DetailRowProps = {
   icon: typeof IconCalendarEvent;
   label: string;
-  value: string;
+  value?: string;
   iconBackground: string;
   iconColor: string;
+  children?: ReactNode;
 };
 
 type ReservationInformationCardProps = {
@@ -31,6 +34,7 @@ function DetailRow({
   value,
   iconBackground,
   iconColor,
+  children,
 }: DetailRowProps) {
   return (
     <Group gap="sm" wrap="nowrap" py="sm">
@@ -50,9 +54,12 @@ function DetailRow({
         <Text size="xs" c={uiColors.textSecondary}>
           {label}
         </Text>
-        <Text size="sm" fw={700} c={uiColors.textPrimary}>
-          {value}
-        </Text>
+        {value ? (
+          <Text size="sm" fw={700} c={uiColors.textPrimary}>
+            {value}
+          </Text>
+        ) : null}
+        {children}
       </Stack>
     </Group>
   );
@@ -100,10 +107,14 @@ export function ReservationInformationCard({
       <DetailRow
         icon={IconToolsKitchen3}
         label={t("preOrder")}
-        value={reservation.preOrder ?? t("noPreOrder")}
+        value={reservation.preOrder ?? (reservation.menuPreOrder ? undefined : t("noPreOrder"))}
         iconBackground={uiColors.detailPreOrderSurface}
         iconColor={uiColors.detailPreOrderText}
-      />
+      >
+        {reservation.menuPreOrder ? (
+          <PreOrderSummary preOrder={reservation.menuPreOrder} />
+        ) : null}
+      </DetailRow>
       <Divider color={uiColors.border} />
       <DetailRow
         icon={IconMessage}

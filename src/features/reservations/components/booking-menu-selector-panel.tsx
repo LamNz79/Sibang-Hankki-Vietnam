@@ -121,6 +121,8 @@ export function BookingMenuSelector({
             </Stack>
           ) : null}
 
+          <Text size="xs" c={uiColors.textSecondary}>{t("payAtRestaurant")}</Text>
+
           <Button
             fullWidth
             variant={selectedCount > 0 ? "light" : "filled"}

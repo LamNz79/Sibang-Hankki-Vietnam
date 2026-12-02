@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createReservation } from "./create-reservation";
+import { createReservation, PreOrderRequestError } from "./create-reservation";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -35,6 +35,7 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
         specialRequest: "Window seat",
         preOrderNote: "Sharing set for two",
+        preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
       }),
     ).resolves.toEqual(response);
 
@@ -54,6 +55,7 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
         specialRequest: "Window seat",
         preOrderNote: "Sharing set for two",
+        preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
       }),
     });
   });
@@ -75,5 +77,28 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
       }),
     ).rejects.toThrow("no longer available");
+  });
+
+  it("maps a backend pre-order code instead of the capacity message", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(Response.json(
+        { status: 409, code: "PRE_ORDER_MENU_ITEM_UNAVAILABLE" },
+        { status: 409 },
+      )),
+    );
+
+    await expect(
+      createReservation({
+        idempotencyKey: "request-1",
+        restaurantSlug: "anan-saigon",
+        date: "2026-10-05",
+        time: "18:30",
+        partySize: 2,
+        customerName: "Minh Lam",
+        customerPhone: "0900000000",
+        preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
+      }),
+    ).rejects.toEqual(new PreOrderRequestError("menuChanged"));
   });
 });

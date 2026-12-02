@@ -1,6 +1,7 @@
 import {
   ReservationStatus,
   VisitStatus,
+  type ReservationPreOrder,
 } from "@/features/reservations/types";
 
 /** Loyalty segment assigned to an owner-side guest profile. */
@@ -56,7 +57,9 @@ export type OwnerReservation = {
   visitStatus: VisitStatus;
   tier?: GuestTier;
   preOrder?: boolean;
+  /** Guest pre-order note (free text). */
   preOrderName?: string;
+  menuPreOrder?: ReservationPreOrder;
   note?: string;
   phone?: string;
   email?: string;

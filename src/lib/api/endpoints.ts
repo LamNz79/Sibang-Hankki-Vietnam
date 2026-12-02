@@ -56,6 +56,7 @@ export const apiEndpoints = {
   ownerReservationsPaged: "/api/owner/reservations/paged",
   ownerSettings: "/api/owner/settings",
   ownerBusinessHours: "/api/owner/settings/business-hours",
+  ownerServiceSettings: "/api/owner/settings/services",
   regenerateOwnerSlots: "/api/owner/settings/regenerate-slots",
   ownerMenu: "/api/owner/menu",
   ownerMenuCategories: "/api/owner/menu/categories",
@@ -79,6 +80,10 @@ export const apiEndpoints = {
     `/api/owner/reservations/${seg(id)}/decline`,
   cancelOwnerReservation: (id: string) =>
     `/api/owner/reservations/${seg(id)}/cancel`,
+  acceptOwnerPreOrder: (id: string) =>
+    `/api/owner/reservations/${seg(id)}/pre-order/accept`,
+  declineOwnerPreOrder: (id: string) =>
+    `/api/owner/reservations/${seg(id)}/pre-order/decline`,
   markNoShowOwnerReservation: (id: string) =>
     `/api/owner/reservations/${seg(id)}/no-show`,
   checkInOwnerReservation: (id: string) =>
@@ -100,6 +105,8 @@ export const apiEndpoints = {
     `/api/admin/restaurants/${seg(id)}`,
   systemAdminRestaurantBookingSettings: (id: string) =>
     `/api/admin/restaurants/${seg(id)}/booking-settings`,
+  systemAdminRestaurantServiceSettings: (id: string) =>
+    `/api/admin/restaurants/${seg(id)}/service-settings`,
   systemAdminRestaurantBusinessHours: (id: string) =>
     `/api/admin/restaurants/${seg(id)}/business-hours`,
   regenerateSystemAdminRestaurantSlots: (id: string) =>

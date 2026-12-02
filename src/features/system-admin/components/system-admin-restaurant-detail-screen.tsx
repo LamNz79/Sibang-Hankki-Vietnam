@@ -30,6 +30,7 @@ import {
   IconRefresh,
   IconTrash,
   IconToolsKitchen2,
+  IconToggleRight,
 } from "@tabler/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -54,6 +55,7 @@ import {
 import { ApiError } from "@/lib/api/client";
 import { uiColors } from "@/theme";
 import { useAccountPreferences, accountAccentColor } from "./account-preferences-context";
+import { SystemAdminRestaurantServicesPanel } from "./system-admin-restaurant-services-panel";
 
 const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
 const numberValue = (value: string | number) => typeof value === "number" ? value : 0;
@@ -223,6 +225,9 @@ export function SystemAdminRestaurantDetailScreen({ id }: { id: string }) {
           </Tabs.Tab>
           <Tabs.Tab value="media" leftSection={<IconPhoto size={16} />}>
             {t("tabs.media")}
+          </Tabs.Tab>
+          <Tabs.Tab value="services" leftSection={<IconToggleRight size={16} />}>
+            {t("tabs.services")}
           </Tabs.Tab>
         </Tabs.List>
 
@@ -399,6 +404,10 @@ export function SystemAdminRestaurantDetailScreen({ id }: { id: string }) {
 
         <Tabs.Panel value="menu" pt="lg">
           <AdminMenuScreen restaurantId={id} embedded />
+        </Tabs.Panel>
+
+        <Tabs.Panel value="services" pt="lg">
+          <SystemAdminRestaurantServicesPanel id={id} />
         </Tabs.Panel>
 
         <Tabs.Panel value="media" pt="lg">

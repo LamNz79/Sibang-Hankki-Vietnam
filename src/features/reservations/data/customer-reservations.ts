@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
-import type { CustomerReservation } from "@/features/reservations/types";
+import type { CustomerReservation, ReservationPreOrder } from "@/features/reservations/types";
 import { ReservationStatus, VisitStatus } from "@/features/reservations/types";
 import { getCsrfToken } from "@/features/auth/data/session";
 import type { RestaurantSummary } from "@/features/restaurants/data/api";
@@ -20,6 +20,7 @@ type CustomerReservationRecord = {
   visitStatus?: keyof typeof visitStatuses | null;
   specialRequest?: string | null;
   preOrderNote?: string | null;
+  preOrder?: ReservationPreOrder | null;
   createdAt: string;
   updatedAt: string;
   restaurantSlug?: string;
@@ -74,6 +75,7 @@ export function mergeCustomerReservation(
       : undefined,
     specialRequest: record.specialRequest ?? undefined,
     preOrder: record.preOrderNote ?? undefined,
+    menuPreOrder: record.preOrder ?? undefined,
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
     alternativeProposal:

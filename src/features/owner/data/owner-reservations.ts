@@ -6,6 +6,7 @@ import type { OwnerReservation } from "@/features/owner/types";
 import {
   ReservationStatus,
   VisitStatus,
+  type ReservationPreOrder,
 } from "@/features/reservations/types";
 import { apiFetch } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
@@ -26,6 +27,7 @@ type OwnerReservationRecord = {
   visitStatus: keyof typeof visitStatuses | null;
   specialRequest?: string | null;
   preOrderNote?: string | null;
+  preOrder?: ReservationPreOrder | null;
   createdAt: string;
   updatedAt: string;
   alternativeProposal?: {
@@ -172,8 +174,9 @@ export function toOwnerReservation(record: OwnerReservationRecord): OwnerReserva
     visitStatus: record.visitStatus
       ? visitStatuses[record.visitStatus]
       : VisitStatus.Expected,
-    preOrder: Boolean(record.preOrderNote),
+    preOrder: Boolean(record.preOrder || record.preOrderNote),
     preOrderName: record.preOrderNote ?? undefined,
+    menuPreOrder: record.preOrder ?? undefined,
     note: record.specialRequest ?? undefined,
     phone: record.customerPhone,
     email: record.customerEmail ?? undefined,
@@ -281,6 +284,14 @@ export function declineOwnerReservation(id: string, reason: string) {
 
 export function cancelOwnerReservation(id: string, reason: string) {
   return postOwnerReservation(apiEndpoints.cancelOwnerReservation(id), { reason });
+}
+
+export function acceptOwnerPreOrder(id: string) {
+  return postOwnerReservation(apiEndpoints.acceptOwnerPreOrder(id));
+}
+
+export function declineOwnerPreOrder(id: string, reason: string) {
+  return postOwnerReservation(apiEndpoints.declineOwnerPreOrder(id), { reason });
 }
 
 export function markNoShowOwnerReservation(id: string) {

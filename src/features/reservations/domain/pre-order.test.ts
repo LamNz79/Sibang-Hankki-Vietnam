@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RestaurantMenuCategory } from "@/features/restaurants/data/types";
-import { buildPreOrderNote } from "./pre-order";
+import { buildPreOrderItems, preOrderSubtotal } from "./pre-order";
 
 const categories: RestaurantMenuCategory[] = [
   {
@@ -28,14 +28,21 @@ const categories: RestaurantMenuCategory[] = [
   },
 ];
 
-describe("buildPreOrderNote", () => {
-  it("serializes selected dishes in menu order and appends the guest note", () => {
-    expect(
-      buildPreOrderNote(categories, { rice: 1, pho: 2 }, "No peanuts"),
-    ).toBe("Beef pho x2; Chicken rice x1; No peanuts");
+describe("buildPreOrderItems", () => {
+  it("returns selected dishes in menu order without prices", () => {
+    expect(buildPreOrderItems(categories, { rice: 1, pho: 2 })).toEqual([
+      { menuId: "pho", quantity: 2 },
+      { menuId: "rice", quantity: 1 },
+    ]);
   });
 
-  it("returns an empty value when no dish or note is provided", () => {
-    expect(buildPreOrderNote(categories, {}, "  ")).toBe("");
+  it("ignores zero quantities and unknown dishes", () => {
+    expect(buildPreOrderItems(categories, { pho: 0, ghost: 3 })).toEqual([]);
+  });
+});
+
+describe("preOrderSubtotal", () => {
+  it("sums price times quantity", () => {
+    expect(preOrderSubtotal(categories, { rice: 1, pho: 2 })).toBe(330_000);
   });
 });
