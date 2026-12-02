@@ -370,7 +370,13 @@
       "changeTitle": "Unable to change this reservation",
       "changeDescription": "A time-change request is already waiting for the restaurant.",
       "submissionTitle": "Unable to send reservation",
-      "submissionDescription": "Check your information and try again."
+      "submissionDescription": "Check your information and try again.",
+      "preOrder": {
+        "disabled": "This restaurant no longer accepts pre-orders. Remove your selected dishes and try again.",
+        "menuChanged": "Some selected dishes are no longer available. Refresh the page and review your selection.",
+        "belowMinimum": "Your pre-order is below the restaurant's minimum. Add more dishes or clear your selection.",
+        "invalidSelection": "Your dish selection could not be accepted. Check the quantities and try again."
+      }
     },
     "availability": {
       "loading": "Checking available times...",

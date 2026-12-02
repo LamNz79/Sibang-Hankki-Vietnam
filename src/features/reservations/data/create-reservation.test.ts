@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createReservation } from "./create-reservation";
+import { createReservation, PreOrderRequestError } from "./create-reservation";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -79,10 +79,13 @@ describe("create reservation API", () => {
     ).rejects.toThrow("no longer available");
   });
 
-  it("explains a rejected pre-order", async () => {
+  it("maps a backend pre-order code instead of the capacity message", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(new Response(null, { status: 422 })),
+      vi.fn().mockResolvedValue(Response.json(
+        { status: 409, code: "PRE_ORDER_MENU_ITEM_UNAVAILABLE" },
+        { status: 409 },
+      )),
     );
 
     await expect(
@@ -96,6 +99,6 @@ describe("create reservation API", () => {
         customerPhone: "0900000000",
         preOrderItems: [{ menuId: "menu-1", quantity: 2 }],
       }),
-    ).rejects.toThrow("pre-order");
+    ).rejects.toEqual(new PreOrderRequestError("menuChanged"));
   });
 });

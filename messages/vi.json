@@ -370,7 +370,13 @@
       "changeTitle": "Không thể đổi đặt bàn này",
       "changeDescription": "Một yêu cầu đổi giờ đang chờ nhà hàng xử lý.",
       "submissionTitle": "Không thể gửi yêu cầu đặt bàn",
-      "submissionDescription": "Hãy kiểm tra thông tin và thử lại."
+      "submissionDescription": "Hãy kiểm tra thông tin và thử lại.",
+      "preOrder": {
+        "disabled": "Nhà hàng không còn nhận đặt món trước. Hãy bỏ các món đã chọn và thử lại.",
+        "menuChanged": "Một số món đã chọn không còn phục vụ. Hãy tải lại trang và chọn lại món.",
+        "belowMinimum": "Đơn món chưa đạt mức tối thiểu của nhà hàng. Hãy chọn thêm món hoặc bỏ chọn tất cả.",
+        "invalidSelection": "Không thể nhận danh sách món đã chọn. Hãy kiểm tra số lượng và thử lại."
+      }
     },
     "availability": {
       "loading": "Đang kiểm tra giờ còn trống...",

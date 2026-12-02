@@ -180,7 +180,9 @@ export function ReservationBookingScreen({
 
       {booking.submissionError ? (
         <Alert color="red" title={t("errors.submissionTitle")} role="alert">
-          {t("errors.submissionDescription")}
+          {booking.preOrderErrorKind
+            ? t(`errors.preOrder.${booking.preOrderErrorKind}`)
+            : t("errors.submissionDescription")}
         </Alert>
       ) : null}
 

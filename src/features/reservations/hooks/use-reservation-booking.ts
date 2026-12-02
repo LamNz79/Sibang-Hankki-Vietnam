@@ -14,7 +14,10 @@ import {
 } from "@/features/reservations/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { getAvailability } from "@/features/reservations/data/availability";
-import { createReservation } from "@/features/reservations/data/create-reservation";
+import {
+  createReservation,
+  PreOrderRequestError,
+} from "@/features/reservations/data/create-reservation";
 import {
   buildPreOrderItems,
   preOrderSubtotal,
@@ -302,6 +305,10 @@ export function useReservationBooking({
       createMutation.error?.message ??
       changeMutation.error?.message ??
       directChangeMutation.error?.message,
+    preOrderErrorKind:
+      createMutation.error instanceof PreOrderRequestError
+        ? createMutation.error.kind
+        : null,
     changeReservationUnavailable: Boolean(
       changeReservationId && changingReservation && !canSubmitChange &&
       changingReservation.changeRequest?.status === "PENDING",
