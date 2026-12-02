@@ -596,7 +596,7 @@
         "guests": "{count, plural, one {# guest} other {# guests}}",
         "preOrders": "{count, plural, one {# pre-order} other {# pre-orders}}",
         "vipGuests": "{count} VIP",
-        "pendingPreOrders": "{count} awaiting menu review"
+        "pendingPreOrders": "{count} menu to review"
       },
       "attention": {
         "title": "Needs attention",

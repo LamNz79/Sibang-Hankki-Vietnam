@@ -42,10 +42,13 @@ export function OwnerDashboardOverview({
       <Text size="sm" fw={600} c={uiColors.textSecondary}>
         {summaryParts.join(" · ")}
         {summary.pendingPreOrders > 0 ? (
-          <Text span size="sm" fw={700} c={uiColors.statusWarningTextStrong}>
+          <>
             {" · "}
-            {t("summary.pendingPreOrders", { count: summary.pendingPreOrders })}
-          </Text>
+            {/* nowrap: the pending count wraps as one phrase, never mid-phrase */}
+            <Text span size="sm" fw={700} c={uiColors.statusWarningTextStrong} style={{ whiteSpace: "nowrap" }}>
+              {t("summary.pendingPreOrders", { count: summary.pendingPreOrders })}
+            </Text>
+          </>
         ) : null}
       </Text>
 

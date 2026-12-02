@@ -28,11 +28,16 @@ export function BookingTimeSelector({
             return (
               <Card
                 key={time}
+                component="button"
+                type="button"
+                aria-pressed={active}
                 p="md"
                 radius="md"
                 onClick={() => onChange(time)}
                 style={{
                   cursor: "pointer",
+                  width: "100%",
+                  font: "inherit",
                   border: active
                     ? `1px solid ${uiColors.brandPrimary}`
                     : `1px solid ${uiColors.border}`,
