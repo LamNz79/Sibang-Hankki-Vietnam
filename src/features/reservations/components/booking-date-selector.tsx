@@ -73,7 +73,10 @@ export function BookingDateSelector({
               },
               day: {
                 borderRadius: 999,
-                width: "100%",
+                // Fixed round cells: wide desktop columns otherwise stretch them into tall ovals.
+                width: 44,
+                height: 44,
+                margin: "0 auto",
                 fontWeight: 500,
               },
               weekday: {

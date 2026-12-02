@@ -112,6 +112,8 @@ export function OwnerShell({
 }: OwnerShellProps) {
   const pathname = usePathname();
   const t = useTranslations("Navigation.owner");
+  // Both sides match so the title stays centred; only reserve room for a header action when there is one.
+  const sideWidth = headerAction ? 88 : 44;
   const session = useQuery({
     queryKey: ["auth-session"],
     queryFn: ({ signal }) => getSessionUser(signal),
@@ -146,7 +148,7 @@ export function OwnerShell({
           }}
         >
           <Group h={48} gap="sm" wrap="nowrap">
-            <Box w={88} miw={88}>
+            <Box w={sideWidth} miw={sideWidth}>
               {backHref ? (
                 <Link
                   href={backHref}
@@ -185,7 +187,7 @@ export function OwnerShell({
               </Title>
             </Stack>
 
-            <Box w={88} miw={88}>
+            <Box w={sideWidth} miw={sideWidth}>
               <Group gap={4} justify="flex-end" wrap="nowrap">
                 {headerAction}
                 <LogoutButton compact />
