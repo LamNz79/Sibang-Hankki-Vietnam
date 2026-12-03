@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import QrScanner from "qr-scanner";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   Suspense,
   useCallback,
@@ -41,6 +41,7 @@ import { GuestContextBadges } from "@/features/owner/reservations";
 import {
   canOwnerReservationCheckIn,
   matchesOwnerReservationSearch,
+  selectOwnerArrivalsForDay,
 } from "@/features/owner/selectors/owner-reservation-selectors";
 import { OwnerShell } from "@/features/owner/shared";
 import type { OwnerReservation } from "@/features/owner/types";
@@ -48,6 +49,11 @@ import {
   ReservationStatus,
   VisitStatus,
 } from "@/features/reservations/types";
+import {
+  getRestaurantDateKey,
+  restaurantTimeZone,
+  toRestaurantDate,
+} from "@/lib/date-time";
 import { uiColors } from "@/theme";
 import { cameraErrorIssue, cameraSupportIssue, requestCameraStream, type CameraIssue } from "../camera";
 
@@ -72,7 +78,15 @@ function ReservationLookupCard({
   checkInPending?: boolean;
 }) {
   const t = useTranslations("OwnerCheckIn");
+  const format = useFormatter();
   const canCheckIn = canOwnerReservationCheckIn(reservation);
+  // A name search can match another day's booking; show the day so staff check in the right one.
+  const day = format.dateTime(toRestaurantDate(reservation.date), {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: restaurantTimeZone,
+  });
   const isConfirmed =
     reservation.reservationStatus === ReservationStatus.Confirmed;
   const hasCheckedIn = reservation.visitStatus !== VisitStatus.Expected;
@@ -98,7 +112,7 @@ function ReservationLookupCard({
           <Text fw={750}>{reservation.guestName}</Text>
           <Text size="xs" c={uiColors.textSecondary}>
             {t("reservationMeta", {
-              time: reservation.time,
+              time: `${day} · ${reservation.time}`,
               count: reservation.partySize,
               reference: reservation.reference,
             })}
@@ -121,18 +135,18 @@ function ReservationLookupCard({
             {t("checkIn")}
           </Button>
         ) : (
-          <Link
+          <Button
+            component={Link}
             href={
               isConfirmed
                 ? `/owner/reservations/${reservation.id}/arrival`
                 : `/owner/reservations/${reservation.id}`
             }
-            style={{ textDecoration: "none" }}
+            size="sm"
+            radius="md"
           >
-            <Button size="sm" radius="md">
-              {isConfirmed ? t("view") : t("review")}
-            </Button>
-          </Link>
+            {isConfirmed ? t("view") : t("review")}
+          </Button>
         )}
       </Group>
     </Card>
@@ -163,13 +177,14 @@ function OwnerCheckInContent() {
   const qrReservation =
     scannedReservation ??
     (scannerStatus !== "not-found" ? linkedReservation : undefined);
+  const showingToday = !query.trim() && !linkedReservation;
   const manualResults = query.trim()
     ? ownerReservations.filter((reservation) =>
         matchesOwnerReservationSearch(reservation, query),
       )
     : linkedReservation
       ? [linkedReservation]
-      : [];
+      : selectOwnerArrivalsForDay(ownerReservations, getRestaurantDateKey());
 
   const stopCamera = useCallback(() => {
     cameraAttemptRef.current += 1;
@@ -422,6 +437,11 @@ function OwnerCheckInContent() {
 
             {manualResults.length > 0 ? (
               <Stack gap="sm">
+                {showingToday ? (
+                  <Text fw={750} size="sm">
+                    {t("todayArrivals", { count: manualResults.length })}
+                  </Text>
+                ) : null}
                 {manualResults.map((reservation) => (
                   <ReservationLookupCard
                     key={reservation.id}

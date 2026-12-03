@@ -3,6 +3,7 @@
 import Link from "next/link";
 import dayjs from "dayjs";
 import {
+  Box,
   Button,
   Alert,
   Card,
@@ -16,7 +17,6 @@ import {
 import { notifications } from "@mantine/notifications";
 import {
   IconArrowRight,
-  IconCalendarClock,
   IconCheck,
   IconClock,
   IconX,
@@ -41,10 +41,10 @@ function TimeOption({
   suggested?: boolean;
 }) {
   return (
-    <Card
-      radius="md"
+    <Box
       p="sm"
       style={{
+        borderRadius: 8,
         minHeight: 98,
         background: suggested ? uiColors.brandPrimarySoft : uiColors.surfaceMuted,
         border: suggested
@@ -72,7 +72,7 @@ function TimeOption({
           {time}
         </Text>
       </Stack>
-    </Card>
+    </Box>
   );
 }
 
@@ -156,25 +156,14 @@ export function CustomerAlternativeProposalCard({
         }}
       >
         <Stack gap="md">
-          <Group gap="sm" wrap="nowrap" align="flex-start">
-            <ThemeIcon
-              size={42}
-              radius="xl"
-              color="warmCoral"
-              variant="light"
-              style={{ flexShrink: 0 }}
-            >
-              <IconCalendarClock size={21} />
-            </ThemeIcon>
-            <Stack gap={2} style={{ flex: 1 }}>
-              <Text fw={800} c={uiColors.textPrimary}>
-                {t("title")}
-              </Text>
-              <Text size="sm" c={uiColors.textSecondary}>
-                {t("description")}
-              </Text>
-            </Stack>
-          </Group>
+          <Stack gap={2}>
+            <Text fw={800} c={uiColors.textPrimary}>
+              {t("title")}
+            </Text>
+            <Text size="sm" c={uiColors.textSecondary}>
+              {t("description")}
+            </Text>
+          </Stack>
 
           <Group
             gap="xs"
@@ -211,10 +200,10 @@ export function CustomerAlternativeProposalCard({
           </Group>
 
           {proposal.message ? (
-            <Card
-              radius="md"
+            <Box
               p="sm"
               style={{
+                borderRadius: 8,
                 background: uiColors.statusInfoSurface,
                 border: `1px solid ${uiColors.border}`,
               }}
@@ -225,7 +214,7 @@ export function CustomerAlternativeProposalCard({
               <Text size="sm" fw={650} c={uiColors.textPrimary}>
                 {proposal.message}
               </Text>
-            </Card>
+            </Box>
           ) : null}
 
           {respondByLabel ? (

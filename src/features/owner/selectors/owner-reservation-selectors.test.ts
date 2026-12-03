@@ -8,6 +8,7 @@ import {
   isOwnerReservationActive,
   matchesOwnerReservationGuestFilters,
   matchesOwnerReservationSearch,
+  selectOwnerArrivalsForDay,
   sortOwnerReservationsPendingFirst,
 } from "@/features/owner/selectors/owner-reservation-selectors";
 import type { OwnerReservation } from "@/features/owner/types";
@@ -37,6 +38,19 @@ function createFixture(
 }
 
 describe("owner reservation selectors", () => {
+  it("lists only that day's guests who can still check in, earliest first", () => {
+    const late = createFixture({ id: "late", time: "19:30" });
+    const early = createFixture({ id: "early", time: "11:00" });
+    const arrived = createFixture({ id: "arrived", visitStatus: VisitStatus.Arrived });
+    const pending = createFixture({ id: "pending", reservationStatus: ReservationStatus.Pending });
+    const tomorrow = createFixture({ id: "tomorrow", date: "2026-08-11" });
+
+    expect(
+      selectOwnerArrivalsForDay([late, arrived, pending, tomorrow, early], "2026-08-10")
+        .map((reservation) => reservation.id),
+    ).toEqual(["early", "late"]);
+  });
+
   it("uses visit status after a guest has arrived", () => {
     const reservation = createFixture({ visitStatus: VisitStatus.Seated });
     expect(getOwnerReservationDisplayStatus(reservation)).toBe(

@@ -1,12 +1,6 @@
 "use client";
 
-import { Alert, Button, Card, Group, Stack, Text, ThemeIcon } from "@mantine/core";
-import {
-  IconCalendarClock,
-  IconCircleCheck,
-  IconMessageCircle,
-  IconX,
-} from "@tabler/icons-react";
+import { Alert, Button, Card, Group, Stack, Text } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import type {
   OwnerCustomerResponse,
@@ -35,11 +29,7 @@ function useResponseContent(
       description: t("acceptedDescription", {
         date: formatDate(reservation.date),
         time: reservation.time,
-      }),
-      color: "teal",
-      background: uiColors.statusSuccessSurface,
-      icon: IconCircleCheck,
-    };
+      }),      background: uiColors.statusSuccessSurface,    };
   }
 
   if (response.kind === "declined-alternative") {
@@ -50,11 +40,7 @@ function useResponseContent(
 
     return {
       title: t("declinedTitle"),
-      description: t("declinedDescription", { slot: declinedSlot }),
-      color: "red",
-      background: uiColors.statusErrorSurface,
-      icon: IconX,
-    };
+      description: t("declinedDescription", { slot: declinedSlot }),      background: uiColors.statusErrorSurface,    };
   }
 
   if (response.kind === "requested-another-time") {
@@ -63,11 +49,7 @@ function useResponseContent(
       description: t("requestedDescription", {
         date: formatDate(reservation.date),
         time: reservation.time,
-      }),
-      color: "warmCoral",
-      background: uiColors.statusWarningSurface,
-      icon: IconCalendarClock,
-    };
+      }),      background: uiColors.statusWarningSurface,    };
   }
 
   if (response.kind === "change-request") {
@@ -76,11 +58,7 @@ function useResponseContent(
       description: t("changeDescription", {
         date: formatDate(response.requestedDate),
         time: response.requestedTime,
-      }),
-      color: "blue",
-      background: uiColors.statusInfoSurface,
-      icon: IconCalendarClock,
-    };
+      }),      background: uiColors.statusInfoSurface,    };
   }
 
   return {
@@ -88,11 +66,7 @@ function useResponseContent(
     description: t("waitingDescription", {
       date: formatDate(response.proposedDate),
       time: response.proposedTime,
-    }),
-    color: "warmCoral",
-    background: uiColors.statusInfoSurface,
-    icon: IconMessageCircle,
-  };
+    }),    background: uiColors.statusInfoSurface,  };
 }
 
 function OwnerCustomerResponseContent({
@@ -111,9 +85,7 @@ function OwnerCustomerResponseContent({
   error?: boolean;
 }) {
   const content = useResponseContent(response, reservation);
-  const t = useTranslations("OwnerReservationDetails.customerResponse");
-  const ResponseIcon = content.icon;
-
+  const t = useTranslations("OwnerReservationDetails.customerResponse");
   return (
     <Card
       radius="lg"
@@ -123,17 +95,7 @@ function OwnerCustomerResponseContent({
         border: `1px solid ${uiColors.border}`,
       }}
     >
-      <Group gap="sm" wrap="nowrap" align="flex-start">
-        <ThemeIcon
-          color={content.color}
-          variant="light"
-          radius="xl"
-          size={38}
-          style={{ flexShrink: 0 }}
-        >
-          <ResponseIcon size={19} />
-        </ThemeIcon>
-        <Stack gap={3} style={{ flex: 1 }}>
+      <Stack gap={3}>
           <Text fw={800} size="sm" c={uiColors.textPrimary}>
             {content.title}
           </Text>
@@ -162,8 +124,7 @@ function OwnerCustomerResponseContent({
               </Group>
             </>
           ) : null}
-        </Stack>
-      </Group>
+      </Stack>
     </Card>
   );
 }

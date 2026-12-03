@@ -1,12 +1,6 @@
 "use client";
 
-import { Card, Group, Stack, Text, ThemeIcon } from "@mantine/core";
-import {
-  IconCalendarClock,
-  IconCheck,
-  IconClock,
-  IconX,
-} from "@tabler/icons-react";
+import { Card, Stack, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/components/ui";
 import {
@@ -71,33 +65,7 @@ export function ReservationStatusSummary({
         border: `1px solid ${borderColor}`,
       }}
     >
-      <Group gap="sm" wrap="nowrap">
-        <ThemeIcon
-          size={44}
-          radius="xl"
-          variant="light"
-          color={
-            isPending
-              ? "sand"
-              : isAlternative
-                ? "warmCoral"
-                : isClosed
-                  ? "red"
-                  : "teal"
-          }
-          style={{ flexShrink: 0 }}
-        >
-          {isPending ? (
-            <IconClock size={22} />
-          ) : isAlternative ? (
-            <IconCalendarClock size={22} />
-          ) : isClosed ? (
-            <IconX size={22} />
-          ) : (
-            <IconCheck size={22} />
-          )}
-        </ThemeIcon>
-        <Stack gap={2}>
+      <Stack gap={2}>
           <StatusBadge
             tone={
               isPending
@@ -152,8 +120,7 @@ export function ReservationStatusSummary({
                     : t("declined.restaurantDescription")
                   : t("confirmed.description")}
           </Text>
-        </Stack>
-      </Group>
+      </Stack>
     </Card>
   );
 }

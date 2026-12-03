@@ -428,6 +428,7 @@ describe("customer reservation API", () => {
         id: stored.id,
         district: "Diên Hồng",
         cuisineLabel: "Chinese",
+        cuisineKey: "chinese",
         restaurantImageUrl: "https://example.com/royal-pavilion.jpg",
         restaurantImageAlt: "Royal Pavilion dining room",
       }),

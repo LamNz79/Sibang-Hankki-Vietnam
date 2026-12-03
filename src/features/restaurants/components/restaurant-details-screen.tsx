@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ActionIcon, Badge, Box, Button, Card, Group, Image, Modal, SimpleGrid, Stack, Text, ThemeIcon, Title, Tooltip } from "@mantine/core";
+import { ActionIcon, Badge, Box, Button, Card, Group, Image, Modal, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { IconCalendarTime, IconCash, IconClock, IconExternalLink, IconHeart, IconInfoCircle, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
+import { IconCash, IconClock, IconExternalLink, IconHeart, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { MobileShell } from "@/components/layout/customer";
 import { RestaurantMenuSection } from "@/features/restaurants/components/restaurant-menu-section";
@@ -222,11 +222,7 @@ export function RestaurantDetailsScreen({
       </Card>
 
       <Card radius="lg" p="lg" style={{ border: `1px solid ${uiColors.border}`, background: uiColors.brandPrimarySoft }}>
-        <Group gap="sm" wrap="nowrap" align="flex-start">
-          <ThemeIcon radius="xl" size={38} variant="light" style={{ background: "rgba(255,255,255,0.72)", color: uiColors.brandPrimary, flexShrink: 0 }}>
-            <IconCalendarTime size={18} />
-          </ThemeIcon>
-          <Stack gap="xs" style={{ flex: 1 }}>
+          <Stack gap="xs">
             <Text fw={700} c={uiColors.brandPrimary}>{availabilityLabel}</Text>
             {availability && slotLinks.length > 0 ? (
               <Group gap="xs">
@@ -252,7 +248,6 @@ export function RestaurantDetailsScreen({
             ) : null}
             <Text size="sm" c={uiColors.textSecondary}>{t("availabilityHint")}</Text>
           </Stack>
-        </Group>
       </Card>
 
       {restaurant.preOrderEnabled ? (
@@ -271,20 +266,9 @@ export function RestaurantDetailsScreen({
         p="lg"
         style={{
           border: `1px solid ${uiColors.border}`,
-          borderLeft: `4px solid ${uiColors.brandPrimary}`,
-          background: `linear-gradient(135deg, ${uiColors.brandPrimarySoft}, ${uiColors.surface})`,
+          background: uiColors.surface,
         }}
       >
-        <Group gap="md" wrap="nowrap" align="flex-start">
-          <ThemeIcon
-            radius="xl"
-            size={40}
-            variant="light"
-            color="warmCoral"
-            style={{ flexShrink: 0 }}
-          >
-            <IconInfoCircle size={20} />
-          </ThemeIcon>
           <Stack gap={6}>
             <Text fw={800} c={uiColors.textPrimary}>{t("about")}</Text>
             <Text
@@ -295,7 +279,6 @@ export function RestaurantDetailsScreen({
               {restaurant.summary}
             </Text>
           </Stack>
-        </Group>
       </Card>
 
       <RestaurantMenuSection

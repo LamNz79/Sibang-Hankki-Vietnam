@@ -41,14 +41,20 @@ export function getLiveAvailabilityState(
   };
 }
 
-/** "Recommended" order: restaurants with a bookable slot today first, then by name. */
+/**
+ * "Recommended" order: a bookable slot today first, then full today but open on a
+ * later day, then the rest; by name within each group.
+ */
 export function sortByRecommended<T extends { slug: string; name: string }>(
   restaurants: T[],
   availability: Record<string, RestaurantAvailability | null | undefined>,
 ) {
-  const hasSlot = (slug: string) => (getFirstLiveTime(availability[slug]) ? 0 : 1);
+  const rank = (slug: string) => {
+    const kind = getLiveAvailabilityState(availability[slug]).kind;
+    return kind === "available" ? 0 : kind === "next" ? 1 : 2;
+  };
   return [...restaurants].sort(
-    (a, b) => hasSlot(a.slug) - hasSlot(b.slug) || a.name.localeCompare(b.name),
+    (a, b) => rank(a.slug) - rank(b.slug) || a.name.localeCompare(b.name),
   );
 }
 

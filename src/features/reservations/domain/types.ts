@@ -74,6 +74,8 @@ export interface CustomerReservation {
   restaurantName: string;
   district: string;
   cuisineLabel: string;
+  /** Joined from the restaurant list so the cuisine can be translated. */
+  cuisineKey?: string;
   restaurantImageUrl?: string;
   restaurantImageAlt?: string;
   date: string;

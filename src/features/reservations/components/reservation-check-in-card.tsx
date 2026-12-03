@@ -1,7 +1,6 @@
 "use client";
 
-import { Button, Card, Center, Group, Loader, Stack, Text, ThemeIcon } from "@mantine/core";
-import { IconClock, IconQrcode } from "@tabler/icons-react";
+import { Button, Card, Center, Loader, Stack, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
 import { getReservationStatusFlags } from "@/features/reservations/domain/selectors";
@@ -26,8 +25,6 @@ export function ReservationCheckInCard({
     isConfirmed &&
     reservation.visitStatus !== undefined &&
     reservation.visitStatus !== VisitStatus.Expected;
-  const isAwaitingConfirmation =
-    isPending || isAlternative || isDeclined || isCancelled;
 
   if (isConfirmed && !hasCheckedIn) {
     return (
@@ -40,19 +37,14 @@ export function ReservationCheckInCard({
         }}
       >
         <Stack gap="md" align="center">
-          <Group gap="sm" wrap="nowrap" align="flex-start" w="100%">
-            <ThemeIcon radius="md" size={38} variant="light" color="warmCoral">
-              <IconQrcode size={19} />
-            </ThemeIcon>
-            <Stack gap={2}>
-              <Text fw={750} size="sm" c={uiColors.textPrimary}>
-                {t("detail.readyTitle")}
-              </Text>
-              <Text size="xs" c={uiColors.textSecondary}>
-                {t("detail.readyDescription")}
-              </Text>
-            </Stack>
-          </Group>
+          <Stack gap={2} w="100%">
+            <Text fw={750} size="sm" c={uiColors.textPrimary}>
+              {t("detail.readyTitle")}
+            </Text>
+            <Text size="xs" c={uiColors.textSecondary}>
+              {t("detail.readyDescription")}
+            </Text>
+          </Stack>
           {checkInToken.isPending ? (
             <Center mih={184}><Loader size="sm" /></Center>
           ) : checkInToken.isError ? (
@@ -96,21 +88,7 @@ export function ReservationCheckInCard({
             : uiColors.surfaceAlt,
       }}
     >
-      <Group gap="sm" wrap="nowrap" align="flex-start">
-        <ThemeIcon
-          radius="md"
-          size={38}
-          variant="light"
-          color={isAwaitingConfirmation ? "gray" : "warmCoral"}
-          style={{ flexShrink: 0 }}
-        >
-          {isAwaitingConfirmation ? (
-            <IconClock size={19} />
-          ) : (
-            <IconQrcode size={19} />
-          )}
-        </ThemeIcon>
-        <Stack gap={2}>
+      <Stack gap={2}>
           <Text fw={750} size="sm" c={uiColors.textPrimary}>
             {hasCheckedIn
               ? t("detail.checkedInTitle")
@@ -133,8 +111,7 @@ export function ReservationCheckInCard({
                   ? t("detail.declinedDescription")
                   : t("detail.fallbackDescription")}
           </Text>
-        </Stack>
-      </Group>
+      </Stack>
     </Card>
   );
 }

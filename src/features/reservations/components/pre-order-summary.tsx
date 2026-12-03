@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge, Group, NumberFormatter, Stack, Text } from "@mantine/core";
-import { useTranslations } from "next-intl";
+import { Badge, Group, Stack, Text } from "@mantine/core";
+import { useFormatter, useTranslations } from "next-intl";
 import type { ReservationPreOrder } from "@/features/reservations/types";
 import { uiColors } from "@/theme";
 
@@ -14,7 +14,10 @@ const statusColors: Record<ReservationPreOrder["status"], string> = {
 
 /** Snapshotted dishes, subtotal and status of a pay-at-restaurant pre-order. */
 export function PreOrderSummary({ preOrder }: { preOrder: ReservationPreOrder }) {
+  const format = useFormatter();
   const t = useTranslations("PreOrder");
+  // Locale separators: 504.000 in vi, 504,000 in en/ko.
+  const money = (value: number) => `${format.number(value)} ${preOrder.currency}`;
 
   return (
     <Stack gap={6}>
@@ -33,14 +36,14 @@ export function PreOrderSummary({ preOrder }: { preOrder: ReservationPreOrder })
             {item.quantity} × {item.name}
           </Text>
           <Text size="sm" c={uiColors.textSecondary} style={{ whiteSpace: "nowrap" }}>
-            <NumberFormatter value={item.lineTotal} thousandSeparator suffix={` ${preOrder.currency}`} />
+            {money(item.lineTotal)}
           </Text>
         </Group>
       ))}
       <Group justify="space-between" wrap="nowrap" pt={4} style={{ borderTop: `1px solid ${uiColors.border}` }}>
         <Text size="sm" fw={700}>{t("subtotal")}</Text>
         <Text size="sm" fw={800} c={uiColors.brandPrimary} style={{ whiteSpace: "nowrap" }}>
-          <NumberFormatter value={preOrder.subtotal} thousandSeparator suffix={` ${preOrder.currency}`} />
+          {money(preOrder.subtotal)}
         </Text>
       </Group>
       {preOrder.status === "DECLINED" && preOrder.declineReason ? (
