@@ -6,6 +6,7 @@ import {
   Alert,
   Button,
   Card,
+  Center,
   Group,
   Image,
   Loader,
@@ -132,7 +133,9 @@ export function AdminMenuScreen({
                   {menuItem.imageUrl ? (
                     <Image src={menuItem.imageUrl} alt="" w={56} h={56} radius="sm" fit="cover" />
                   ) : (
-                    <Card p="sm" radius="sm"><IconPhoto size={28} color={uiColors.textSecondary} /></Card>
+                    <Center w={56} h={56} bg={uiColors.surfaceMuted} style={{ flexShrink: 0, borderRadius: 4 }}>
+                      <IconPhoto size={28} color={uiColors.textSecondary} />
+                    </Center>
                   )}
                   <Stack gap={2} style={{ flex: 1 }}>
                     <Group gap="xs"><Text fw={750}>{menuItem.name}</Text><Text size="xs" c={menuItem.available ? "green" : "gray"}>{t(menuItem.available ? "available" : "unavailable")}</Text></Group>
