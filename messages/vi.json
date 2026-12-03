@@ -272,7 +272,7 @@
     "savedCount": "Đã lưu {count}",
     "diningMap": "Bản đồ ẩm thực",
     "visitHistory": "Lịch sử ghé thăm",
-    "pastCount": "{count} trước đây",
+    "pastCount": "{count} lượt đã qua",
     "comingSoon": "Sắp ra mắt",
     "recentVisit": "Lần ghé gần đây",
     "completed": "Đã hoàn tất",
@@ -2147,7 +2147,6 @@
   "Coupons": {
     "wallet": {
       "title": "Coupon của tôi",
-      "heading": "Một chút ưu đãi dành cho bạn",
       "available": "Dùng được {count}",
       "used": "Đã dùng",
       "expired": "Hết hạn",
@@ -2168,7 +2167,6 @@
     },
     "validUntil": "Hạn dùng đến {date}",
     "validRange": "Hạn dùng {from} - {until}",
-    "viewDetails": "Xem chi tiết",
     "howToUse": {
       "restaurant": "Chọn coupon này cho lượt đặt bàn đủ điều kiện. Nhân viên sẽ xác nhận khi bạn đến quán.",
       "shop": "Áp dụng coupon này khi thanh toán ở Shop."

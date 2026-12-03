@@ -2147,7 +2147,6 @@
   "Coupons": {
     "wallet": {
       "title": "내 쿠폰",
-      "heading": "당신을 위한 작은 혜택",
       "available": "사용 가능 {count}",
       "used": "사용 완료",
       "expired": "기간 만료",
@@ -2160,7 +2159,7 @@
     },
     "scope": {
       "shop": "샵 구매 전용",
-      "dineIn": "일부 매장 식사 레스토랑"
+      "dineIn": "지정 레스토랑 매장 식사"
     },
     "condition": {
       "minSpend": "{amount} 이상 결제 시",
@@ -2168,7 +2167,6 @@
     },
     "validUntil": "{date}까지 사용 가능",
     "validRange": "{from} - {until} 사용 가능",
-    "viewDetails": "자세히 보기",
     "howToUse": {
       "restaurant": "사용 가능한 예약에서 이 쿠폰을 선택하세요. 방문 시 직원이 사용을 확인합니다.",
       "shop": "샵 결제 시 이 쿠폰을 적용하세요."

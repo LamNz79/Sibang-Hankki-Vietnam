@@ -2147,7 +2147,6 @@
   "Coupons": {
     "wallet": {
       "title": "My coupons",
-      "heading": "A little extra, for you",
       "available": "Available {count}",
       "used": "Used",
       "expired": "Expired",
@@ -2168,7 +2167,6 @@
     },
     "validUntil": "Valid until {date}",
     "validRange": "Valid {from} - {until}",
-    "viewDetails": "View details",
     "howToUse": {
       "restaurant": "Select this coupon for an eligible reservation. Staff will confirm its use when you visit.",
       "shop": "Apply this coupon at Shop checkout."

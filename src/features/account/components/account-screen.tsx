@@ -15,7 +15,6 @@ import {
   Stack,
   Text,
   TextInput,
-  ThemeIcon,
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
@@ -61,40 +60,29 @@ import { getRestaurantDateTimeKey } from "@/lib/date-time";
 type AccountMenuItemProps = {
   href?: string;
   icon: Icon;
-  iconBackground: string;
-  iconColor: string;
   label: string;
   meta?: string;
 };
 
-/** Renders a linked or disabled account action with consistent visual treatment. */
+/** A linked account row; without href it is a not-yet-available row (no chevron, not focusable). */
 function AccountMenuItem({
   href,
   icon: MenuIcon,
-  iconBackground,
-  iconColor,
   label,
   meta,
 }: AccountMenuItemProps) {
   const content = (
-    <Group gap="sm" wrap="nowrap" py="sm">
-      <ThemeIcon
-        size={36}
-        radius="md"
-        variant="filled"
-        style={{
-          flexShrink: 0,
-          background: iconBackground,
-          color: iconColor,
-        }}
-      >
-        <MenuIcon size={18} />
-      </ThemeIcon>
+    <Group gap="sm" wrap="nowrap" mih={52} py="xs">
+      <MenuIcon
+        size={20}
+        color={href ? uiColors.textSecondary : uiColors.textMuted}
+        style={{ flexShrink: 0 }}
+      />
 
       <Text
         size="sm"
         fw={700}
-        c={uiColors.textPrimary}
+        c={href ? uiColors.textPrimary : uiColors.textSecondary}
         style={{ flex: 1 }}
       >
         {label}
@@ -105,21 +93,12 @@ function AccountMenuItem({
           {meta}
         </Text>
       ) : null}
-      <IconChevronRight size={16} color={uiColors.textMuted} />
+      {href ? <IconChevronRight size={16} color={uiColors.textMuted} /> : null}
     </Group>
   );
 
   if (!href) {
-    return (
-      <UnstyledButton
-        w="100%"
-        disabled
-        title={`${label} will be available in a later prototype`}
-        style={{ opacity: 1, cursor: "default" }}
-      >
-        {content}
-      </UnstyledButton>
-    );
+    return content;
   }
 
   return (
@@ -288,42 +267,32 @@ export function AccountScreen() {
         <AccountMenuItem
           href="/reservations"
           icon={IconCalendarEvent}
-          iconBackground={uiColors.detailDateSurface}
-          iconColor={uiColors.detailDateText}
           label={t("reservations")}
           meta={t("upcomingCount", { count: upcoming.length })}
         />
-        <Box h={1} ml={48} bg={uiColors.border} />
+        <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem
           href="/saved-restaurants"
           icon={IconHeart}
-          iconBackground={uiColors.accentVipSurface}
-          iconColor={uiColors.accentVipText}
           label={t("savedRestaurants")}
           meta={t("savedCount", { count: savedRestaurants.slugs.length })}
         />
-        <Box h={1} ml={48} bg={uiColors.border} />
+        <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem
           href="/my/coupons"
           icon={IconTicket}
-          iconBackground={uiColors.brandPrimarySubtle}
-          iconColor={uiColors.brandPrimary}
           label={t("coupons")}
         />
-        <Box h={1} ml={48} bg={uiColors.border} />
+        <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem
           icon={IconMap2}
-          iconBackground={uiColors.detailRequestSurface}
-          iconColor={uiColors.detailRequestText}
           label={t("diningMap")}
           meta={t("comingSoon")}
         />
-        <Box h={1} ml={48} bg={uiColors.border} />
+        <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem
           href="/reservations"
           icon={IconHistory}
-          iconBackground={uiColors.detailPreOrderSurface}
-          iconColor={uiColors.detailPreOrderText}
           label={t("visitHistory")}
           meta={t("pastCount", { count: past.length })}
         />
@@ -359,15 +328,6 @@ export function AccountScreen() {
           >
             <SurfaceCard p="sm">
               <Group gap="sm" wrap="nowrap">
-                <Box
-                  w={68}
-                  h={58}
-                  style={{
-                    flexShrink: 0,
-                    borderRadius: 12,
-                    background: `repeating-linear-gradient(135deg, ${uiColors.brandPrimarySoft} 0 8px, #ffffff 8px 16px)`,
-                  }}
-                />
                 <Stack gap={3} style={{ flex: 1, minWidth: 0 }}>
                   <Text fw={750} size="sm" c={uiColors.textPrimary}>
                     {latestCompletedVisit.restaurantName}
