@@ -27,6 +27,12 @@ a {
   color: inherit;
 }
 
+/* Mantine's Paper (Card) sets outline: 0, which hid the focus ring on cards rendered as links. */
+a.mantine-Paper-root:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
