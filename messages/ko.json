@@ -411,8 +411,6 @@
   "CustomerReservations": {
     "title": "내 예약",
     "subtitle": "예정된 식사 일정을 확인하세요.",
-    "heading": "예약",
-    "description": "예정된 일정과 지난 방문 내역을 확인하세요.",
     "scope": {
       "upcoming": "예정 ({count})",
       "history": "이력 ({count})",

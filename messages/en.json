@@ -411,8 +411,6 @@
   "CustomerReservations": {
     "title": "My reservations",
     "subtitle": "Your upcoming dining plans.",
-    "heading": "Reservations",
-    "description": "Track upcoming plans and review your dining history.",
     "scope": {
       "upcoming": "Upcoming ({count})",
       "history": "History ({count})",

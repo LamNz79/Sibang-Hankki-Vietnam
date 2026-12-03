@@ -411,8 +411,6 @@
   "CustomerReservations": {
     "title": "Đặt bàn của tôi",
     "subtitle": "Các kế hoạch dùng bữa sắp tới.",
-    "heading": "Danh sách đặt bàn",
-    "description": "Theo dõi kế hoạch sắp tới và xem lại lịch sử dùng bữa.",
     "scope": {
       "upcoming": "Sắp tới ({count})",
       "history": "Lịch sử ({count})",
