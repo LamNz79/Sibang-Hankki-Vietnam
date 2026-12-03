@@ -1981,7 +1981,7 @@
     },
     "searchPlaceholder": "Search name, phone, or email",
     "searchLabel": "Search guests",
-    "history": "{reservations} bookings · {visits} visits · {noShows} no-shows",
+    "history": "{reservations, plural, one {# booking} other {# bookings}} · {visits, plural, one {# visit} other {# visits}} · {noShows, plural, one {# no-show} other {# no-shows}}",
     "lastReservation": "Last reservation",
     "empty": "No guests match this search.",
     "loadError": "Unable to load guests"
