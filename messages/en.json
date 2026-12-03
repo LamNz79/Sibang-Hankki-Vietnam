@@ -794,6 +794,8 @@
         "title": "Unable to accommodate",
         "description": "Choose a clear reason. It will be stored with the reservation decision.",
         "notify": "Decline request",
+        "declineError": "Unable to decline the request",
+        "declineErrorHint": "Refresh the reservation and try again.",
         "notifiedTitle": "Request declined",
         "notifiedMessage": "The request was declined because: {reason}."
       },
@@ -867,9 +869,9 @@
         "completed": "Completed"
       },
       "guestHistory": "Guest history",
-      "lastVisit": "Last visit",
+      "bookings": "Bookings",
       "visits": "Visits",
-      "points": "Points"
+      "noShows": "No-shows"
     },
     "cameraIssues": {
       "insecure": "This page is using HTTP, so the browser cannot request camera permission. Open the HTTPS address in Safari/Chrome, or take/choose a QR photo below.",

@@ -794,6 +794,8 @@
         "title": "예약 불가",
         "description": "명확한 이유를 선택하세요. 예약 처리 기록에 함께 저장됩니다.",
         "notify": "요청 거절",
+        "declineError": "요청을 거절할 수 없습니다",
+        "declineErrorHint": "예약을 새로고침한 후 다시 시도해 주세요.",
         "notifiedTitle": "요청 거절됨",
         "notifiedMessage": "다음 이유로 요청이 거절되었습니다: {reason}."
       },
@@ -867,9 +869,9 @@
         "completed": "완료"
       },
       "guestHistory": "고객 이력",
-      "lastVisit": "최근 방문",
+      "bookings": "예약 횟수",
       "visits": "방문 횟수",
-      "points": "포인트"
+      "noShows": "노쇼"
     },
     "cameraIssues": {
       "insecure": "HTTP 페이지에서는 브라우저가 카메라 권한을 요청할 수 없습니다. Safari/Chrome에서 HTTPS 주소를 열거나 아래에서 QR 사진을 촬영/선택하세요.",

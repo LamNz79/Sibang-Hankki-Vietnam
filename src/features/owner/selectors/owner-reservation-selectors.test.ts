@@ -3,6 +3,7 @@ import {
   canOwnerReservationCheckIn,
   countOwnerReservationGuestFilter,
   findOwnerReservationByCheckInToken,
+  getAlternativeSearchDates,
   getOwnerReservationDisplayStatus,
   isOwnerReservationActionRequired,
   isOwnerReservationActive,
@@ -145,5 +146,16 @@ describe("owner reservation selectors", () => {
       "confirmed-early",
       "confirmed-late",
     ]);
+  });
+});
+
+describe("getAlternativeSearchDates", () => {
+  it("searches the requested day and the next while it is upcoming", () => {
+    expect(getAlternativeSearchDates("2026-12-05", "2026-12-03")).toEqual(["2026-12-05", "2026-12-06"]);
+    expect(getAlternativeSearchDates("2026-12-03", "2026-12-03")).toEqual(["2026-12-03", "2026-12-04"]);
+  });
+
+  it("starts at today once the requested day has passed, across a month end", () => {
+    expect(getAlternativeSearchDates("2026-10-19", "2026-12-31")).toEqual(["2026-12-31", "2027-01-01"]);
   });
 });

@@ -13,14 +13,27 @@ export type OwnerGuestSummary = {
   lastReservation: string;
 };
 
+// shortcut: phone groups guest bookings until the backend exposes restaurant guest profiles.
+function ownerGuestKey(reservation: Pick<OwnerReservation, "phone" | "email">) {
+  return reservation.phone?.replace(/\D/g, "") || reservation.email?.toLowerCase();
+}
+
+/** The guest a reservation belongs to, built from the restaurant's own bookings. */
+export function findOwnerGuest(
+  reservations: OwnerReservation[],
+  reservation: Pick<OwnerReservation, "phone" | "email">,
+) {
+  const key = ownerGuestKey(reservation);
+  return key ? buildOwnerGuests(reservations).find((guest) => guest.id === key) : undefined;
+}
+
 export function buildOwnerGuests(
   reservations: OwnerReservation[],
 ): OwnerGuestSummary[] {
-  // shortcut: phone groups guest bookings until the backend exposes restaurant guest profiles.
   const guests = new Map<string, OwnerGuestSummary>();
 
   for (const reservation of reservations) {
-    const id = reservation.phone?.replace(/\D/g, "") || reservation.email?.toLowerCase();
+    const id = ownerGuestKey(reservation);
     if (!id) continue;
     const existing = guests.get(id);
     const visited = [

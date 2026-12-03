@@ -794,6 +794,8 @@
         "title": "Không thể phục vụ",
         "description": "Chọn lý do rõ ràng để lưu cùng quyết định xử lý đặt bàn.",
         "notify": "Từ chối yêu cầu",
+        "declineError": "Không thể từ chối yêu cầu",
+        "declineErrorHint": "Hãy tải lại đặt bàn rồi thử lại.",
         "notifiedTitle": "Đã từ chối yêu cầu",
         "notifiedMessage": "Yêu cầu bị từ chối vì: {reason}."
       },
@@ -867,9 +869,9 @@
         "completed": "Hoàn tất"
       },
       "guestHistory": "Lịch sử khách",
-      "lastVisit": "Lần gần nhất",
+      "bookings": "Lượt đặt",
       "visits": "Số lần đến",
-      "points": "Điểm"
+      "noShows": "No-show"
     },
     "cameraIssues": {
       "insecure": "Trang đang dùng HTTP nên trình duyệt không thể xin quyền camera. Hãy mở địa chỉ HTTPS bằng Safari/Chrome, hoặc chụp/chọn ảnh QR bên dưới.",

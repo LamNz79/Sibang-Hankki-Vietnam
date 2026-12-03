@@ -145,3 +145,14 @@ export function sortOwnerReservationsPendingFirst(
     return pendingDifference || first.time.localeCompare(second.time);
   });
 }
+
+/**
+ * Days to look for another time: the requested day and the next, or today and
+ * tomorrow once the requested day has passed (a past date has no availability).
+ */
+export function getAlternativeSearchDates(requestedDate: string, today: string) {
+  const start = requestedDate < today ? today : requestedDate;
+  const next = new Date(`${start}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return [start, next.toISOString().slice(0, 10)];
+}
