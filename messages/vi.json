@@ -1946,6 +1946,8 @@
     "loadError": "Không tải được hàng chờ. Vui lòng thử lại."
   },
   "Navigation": {
+    "back": "Quay lại",
+    "close": "Đóng",
     "customer": {
       "home": "Trang chủ",
       "reservations": "Đặt bàn",

@@ -112,6 +112,7 @@ export function OwnerShell({
 }: OwnerShellProps) {
   const pathname = usePathname();
   const t = useTranslations("Navigation.owner");
+  const tNav = useTranslations("Navigation");
   // Both sides match so the title stays centred; only reserve room for a header action when there is one.
   const sideWidth = headerAction ? 88 : 44;
   const session = useQuery({
@@ -152,7 +153,7 @@ export function OwnerShell({
               {backHref ? (
                 <Link
                   href={backHref}
-                  aria-label="Go back"
+                  aria-label={tNav("back")}
                   style={{
                     width: 40,
                     height: 40,

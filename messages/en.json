@@ -1946,6 +1946,8 @@
     "loadError": "Could not load the waitlist. Please try again."
   },
   "Navigation": {
+    "back": "Go back",
+    "close": "Close",
     "customer": {
       "home": "Home",
       "reservations": "Reservations",

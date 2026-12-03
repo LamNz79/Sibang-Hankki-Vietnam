@@ -16,22 +16,36 @@ export function ChoiceButton({
   selected = false,
   radius = uiRadii.control,
   style,
+  disabled,
   ...props
 }: ChoiceButtonProps) {
+  // Inline styles beat Mantine's disabled CSS, so a disabled option needs its own muted look.
+  const muted = disabled && !selected;
   return (
     <Button
       variant="default"
       radius={radius}
+      disabled={disabled}
       style={[
         {
           height: 54,
           border: `1px solid ${
-            selected ? uiColors.brandPrimary : uiColors.borderStrong
+            selected
+              ? uiColors.brandPrimary
+              : muted
+                ? uiColors.border
+                : uiColors.borderStrong
           }`,
           background: selected
             ? uiColors.brandPrimarySoft
-            : uiColors.surface,
-          color: selected ? uiColors.brandPrimary : uiColors.textPrimary,
+            : muted
+              ? uiColors.surfaceMuted
+              : uiColors.surface,
+          color: selected
+            ? uiColors.brandPrimary
+            : muted
+              ? uiColors.textMuted
+              : uiColors.textPrimary,
           boxShadow: "none",
         },
         style,
