@@ -272,7 +272,7 @@
     "savedCount": "Đã lưu {count}",
     "diningMap": "Bản đồ ẩm thực",
     "visitHistory": "Lịch sử ghé thăm",
-    "pastCount": "{count} trước đây",
+    "pastCount": "{count} lượt đã qua",
     "comingSoon": "Sắp ra mắt",
     "recentVisit": "Lần ghé gần đây",
     "completed": "Đã hoàn tất",
@@ -411,8 +411,6 @@
   "CustomerReservations": {
     "title": "Đặt bàn của tôi",
     "subtitle": "Các kế hoạch dùng bữa sắp tới.",
-    "heading": "Danh sách đặt bàn",
-    "description": "Theo dõi kế hoạch sắp tới và xem lại lịch sử dùng bữa.",
     "scope": {
       "upcoming": "Sắp tới ({count})",
       "history": "Lịch sử ({count})",
@@ -796,6 +794,8 @@
         "title": "Không thể phục vụ",
         "description": "Chọn lý do rõ ràng để lưu cùng quyết định xử lý đặt bàn.",
         "notify": "Từ chối yêu cầu",
+        "declineError": "Không thể từ chối yêu cầu",
+        "declineErrorHint": "Hãy tải lại đặt bàn rồi thử lại.",
         "notifiedTitle": "Đã từ chối yêu cầu",
         "notifiedMessage": "Yêu cầu bị từ chối vì: {reason}."
       },
@@ -869,9 +869,9 @@
         "completed": "Hoàn tất"
       },
       "guestHistory": "Lịch sử khách",
-      "lastVisit": "Lần gần nhất",
+      "bookings": "Lượt đặt",
       "visits": "Số lần đến",
-      "points": "Điểm"
+      "noShows": "No-show"
     },
     "cameraIssues": {
       "insecure": "Trang đang dùng HTTP nên trình duyệt không thể xin quyền camera. Hãy mở địa chỉ HTTPS bằng Safari/Chrome, hoặc chụp/chọn ảnh QR bên dưới.",
@@ -1948,6 +1948,8 @@
     "loadError": "Không tải được hàng chờ. Vui lòng thử lại."
   },
   "Navigation": {
+    "back": "Quay lại",
+    "close": "Đóng",
     "customer": {
       "home": "Trang chủ",
       "reservations": "Đặt bàn",
@@ -2145,7 +2147,6 @@
   "Coupons": {
     "wallet": {
       "title": "Coupon của tôi",
-      "heading": "Một chút ưu đãi dành cho bạn",
       "available": "Dùng được {count}",
       "used": "Đã dùng",
       "expired": "Hết hạn",
@@ -2166,7 +2167,6 @@
     },
     "validUntil": "Hạn dùng đến {date}",
     "validRange": "Hạn dùng {from} - {until}",
-    "viewDetails": "Xem chi tiết",
     "howToUse": {
       "restaurant": "Chọn coupon này cho lượt đặt bàn đủ điều kiện. Nhân viên sẽ xác nhận khi bạn đến quán.",
       "shop": "Áp dụng coupon này khi thanh toán ở Shop."

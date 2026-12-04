@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ReservationStatus, VisitStatus } from "@/features/reservations/types";
 import type { OwnerReservation } from "@/features/owner/types";
-import { buildOwnerGuests, getOwnerGuestStats } from "./owner-guests";
+import { buildOwnerGuests, findOwnerGuest, getOwnerGuestStats } from "./owner-guests";
 
 const reservation: OwnerReservation = {
   id: "reservation-1",
@@ -61,5 +61,18 @@ describe("owner guest summaries", () => {
       repeatGuests: 1,
       returnRate: 50,
     });
+  });
+
+  it("finds a reservation's guest by phone, ignoring formatting", () => {
+    const others = [
+      reservation,
+      { ...reservation, id: "reservation-2", phone: "0901234567", date: "2026-10-12" },
+      { ...reservation, id: "reservation-3", phone: "0987654321" },
+    ];
+
+    expect(findOwnerGuest(others, { phone: "090-123-4567" })).toEqual(
+      expect.objectContaining({ reservations: 2, visits: 2, lastReservation: "2026-10-12" }),
+    );
+    expect(findOwnerGuest(others, { phone: undefined, email: undefined })).toBeUndefined();
   });
 });

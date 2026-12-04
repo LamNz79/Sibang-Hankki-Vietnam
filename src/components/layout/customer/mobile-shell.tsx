@@ -7,6 +7,7 @@ import {
 } from "@mantine/core";
 import { IconChevronLeft } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { uiColors } from "@/theme";
 
 type MobileShellProps = {
@@ -35,6 +36,7 @@ export function MobileShell({
   withHeaderBorder = true,
   wideOnDesktop = false,
 }: MobileShellProps) {
+  const t = useTranslations("Navigation");
   return (
     <Box
       mih="100dvh"
@@ -82,7 +84,7 @@ export function MobileShell({
                 {backHref ? (
                   <a
                     href={backHref}
-                    aria-label="Go back"
+                    aria-label={t("back")}
                     style={{
                       width: 40,
                       height: 40,

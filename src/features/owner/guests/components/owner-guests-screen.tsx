@@ -14,7 +14,8 @@ import {
   Title,
 } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
+import { restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
 import {
   buildOwnerGuests,
   getOwnerGuestStats,
@@ -25,6 +26,7 @@ import { uiColors } from "@/theme";
 
 export function OwnerGuestsScreen() {
   const t = useTranslations("OwnerGuests");
+  const format = useFormatter();
   const [query, setQuery] = useState("");
   const { reservations, isPending, isError } = useOwnerReservations();
   const allGuests = useMemo(() => buildOwnerGuests(reservations), [reservations]);
@@ -101,9 +103,9 @@ export function OwnerGuestsScreen() {
                 <Avatar radius="xl" color="warmCoral" variant="light">
                   {guest.initials}
                 </Avatar>
-                <Stack gap={3} style={{ flex: 1 }}>
+                <Stack gap={3} style={{ flex: 1, minWidth: 0 }}>
                   <Text fw={750}>{guest.name}</Text>
-                  <Text size="xs" c={uiColors.textSecondary}>
+                  <Text size="xs" c={uiColors.textSecondary} style={{ overflowWrap: "anywhere" }}>
                     {guest.phone}{guest.email ? ` · ${guest.email}` : ""}
                   </Text>
                   <Text size="xs" c={uiColors.textSecondary}>
@@ -113,11 +115,16 @@ export function OwnerGuestsScreen() {
                       noShows: guest.noShows,
                     })}
                   </Text>
+                  <Text size="xs" c={uiColors.textMuted}>
+                    {t("lastReservation")}:{" "}
+                    {format.dateTime(toRestaurantDate(guest.lastReservation), {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                      timeZone: restaurantTimeZone,
+                    })}
+                  </Text>
                 </Stack>
-                <Text size="xs" c={uiColors.textMuted} ta="right">
-                  {t("lastReservation")}<br />
-                  {guest.lastReservation.split("-").reverse().join("/")}
-                </Text>
               </Group>
             )) : (
               <Text py="xl" ta="center" c={uiColors.textSecondary}>

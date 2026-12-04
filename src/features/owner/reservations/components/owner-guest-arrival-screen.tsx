@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Alert, Card, SimpleGrid, Stack, Text } from "@mantine/core";
@@ -10,9 +11,11 @@ import {
   IconUserCheck,
 } from "@tabler/icons-react";
 import { ChoiceButton } from "@/components/ui";
+import { findOwnerGuest } from "@/features/owner/data/owner-guests";
 import {
   useOwnerReservation,
   useOwnerReservationActions,
+  useOwnerReservations,
 } from "@/features/owner/hooks/use-owner-reservations";
 import { OwnerShell } from "@/features/owner/shared";
 import { VisitStatus } from "@/features/reservations/types";
@@ -32,15 +35,21 @@ const arrivalStatuses: Array<{
 
 export function OwnerGuestArrivalScreen() {
   const t = useTranslations("OwnerCheckIn.arrival");
+  const tDetails = useTranslations("OwnerReservationDetails");
   const params = useParams<{ id: string }>();
   const { reservation, isPending } = useOwnerReservation(params.id);
   const actions = useOwnerReservationActions(params.id);
+  const history = useOwnerReservations();
+  const guest = useMemo(
+    () => (reservation ? findOwnerGuest(history.reservations, reservation) : undefined),
+    [history.reservations, reservation],
+  );
 
   if (isPending) {
     return (
       <OwnerShell title={t("title")} backHref="/owner">
         <Card p="xl">
-          <Text fw={700}>Loading reservation...</Text>
+          <Text fw={700}>{tDetails("loading")}</Text>
         </Card>
       </OwnerShell>
     );
@@ -106,33 +115,36 @@ export function OwnerGuestArrivalScreen() {
           ) : null}
         </Stack>
 
-        <Stack gap="sm">
-          <Text fw={800}>{t("guestHistory")}</Text>
-          <SimpleGrid cols={3} spacing={0}>
-            {[
-              [t("lastVisit"), reservation.lastVisit ?? "—"],
-              [t("visits"), String(reservation.visits)],
-              [t("points"), String(reservation.points)],
-            ].map(([label, value]) => (
-              <Card
-                key={label}
-                radius={0}
-                p="md"
-                style={{
-                  background: uiColors.surface,
-                  border: `1px solid ${uiColors.border}`,
-                }}
-              >
-                <Stack gap={3} align="center">
-                  <Text size="xs" c={uiColors.textSecondary}>
-                    {label}
-                  </Text>
-                  <Text fw={800}>{value}</Text>
-                </Stack>
-              </Card>
-            ))}
-          </SimpleGrid>
-        </Stack>
+        {/* Counted from this restaurant's own bookings; hidden until they load rather than showing zeros. */}
+        {guest ? (
+          <Stack gap="sm">
+            <Text fw={800}>{t("guestHistory")}</Text>
+            <SimpleGrid cols={3} spacing={0}>
+              {[
+                [t("bookings"), String(guest.reservations)],
+                [t("visits"), String(guest.visits)],
+                [t("noShows"), String(guest.noShows)],
+              ].map(([label, value]) => (
+                <Card
+                  key={label}
+                  radius={0}
+                  p="md"
+                  style={{
+                    background: uiColors.surface,
+                    border: `1px solid ${uiColors.border}`,
+                  }}
+                >
+                  <Stack gap={3} align="center">
+                    <Text size="xs" c={uiColors.textSecondary} ta="center">
+                      {label}
+                    </Text>
+                    <Text fw={800}>{value}</Text>
+                  </Stack>
+                </Card>
+              ))}
+            </SimpleGrid>
+          </Stack>
+        ) : null}
       </Stack>
     </OwnerShell>
   );

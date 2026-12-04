@@ -1,6 +1,5 @@
 "use client";
 
-import dayjs from "dayjs";
 import {
   Alert,
   Box,
@@ -8,16 +7,15 @@ import {
   Card,
   Drawer,
   Group,
+  Radio,
   SimpleGrid,
   Stack,
   Text,
   Textarea,
-  UnstyledButton,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconCalendarClock,
-  IconCheck,
   IconCircleX,
   IconPhone,
   IconSend,
@@ -27,6 +25,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { StatusBadge } from "@/components/ui";
 import { getOwnerRestaurantContext } from "@/features/owner/data/owner-restaurant-context";
+import { getAlternativeSearchDates } from "@/features/owner/selectors/owner-reservation-selectors";
+import { getRestaurantLocalDate } from "@/features/restaurants/domain/live-availability";
 import type {
   OwnerRequestResponse,
   OwnerReservation,
@@ -72,40 +72,17 @@ const mobileDrawerStyles = {
   },
 };
 
-function OptionButton({
-  active,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  label: string;
-  onClick: () => void;
-}) {
+/** One choice in a single-choice list; must sit inside a Radio.Group. */
+function OptionCard({ value, label }: { value: string; label: string }) {
   return (
-    <UnstyledButton
-      onClick={onClick}
-      aria-pressed={active}
-      style={{ width: "100%" }}
-    >
-      <Card
-        radius="md"
-        p="sm"
-        style={{
-          width: "100%",
-          background: active ? uiColors.brandPrimarySoft : uiColors.surface,
-          border: active
-            ? `1px solid ${uiColors.brandPrimary}`
-            : `1px solid ${uiColors.borderStrong}`,
-        }}
-      >
-        <Group justify="space-between" gap="xs" wrap="nowrap">
-          <Text fw={active ? 750 : 600} c={uiColors.textPrimary}>
-            {label}
-          </Text>
-          {active ? <IconCheck size={17} color={uiColors.brandPrimary} /> : null}
-        </Group>
-      </Card>
-    </UnstyledButton>
+    <Radio.Card value={value} radius="md" p="sm">
+      <Group gap="xs" wrap="nowrap">
+        <Radio.Indicator />
+        <Text fw={600} c={uiColors.textPrimary}>
+          {label}
+        </Text>
+      </Group>
+    </Radio.Card>
   );
 }
 
@@ -122,6 +99,7 @@ export function OwnerReservationResponsePanel({
 }: OwnerReservationResponsePanelProps) {
   const format = useFormatter();
   const t = useTranslations("OwnerReservationDetails.response");
+  const tNav = useTranslations("Navigation");
   const [alternativeOpened, setAlternativeOpened] = useState(false);
   const [unavailableOpened, setUnavailableOpened] = useState(false);
   const [selectedAlternative, setSelectedAlternative] = useState("");
@@ -144,10 +122,10 @@ export function OwnerReservationResponsePanel({
     return option ? t(`reasons.${option.key}`) : reason;
   };
 
-  const alternativeDates = [
+  const alternativeDates = getAlternativeSearchDates(
     reservation.date,
-    dayjs(reservation.date).add(1, "day").format("YYYY-MM-DD"),
-  ];
+    getRestaurantLocalDate(),
+  );
   const availabilityQueries = useQueries({
     queries: alternativeDates.map((date) => ({
       queryKey: [
@@ -269,13 +247,13 @@ export function OwnerReservationResponsePanel({
             </Text>
           </Stack>
 
-          {response.kind !== "unavailable" ? (
+          {/* Read-only (already answered): only Call is useful, so the rest is hidden, not disabled. */}
+          {response.kind !== "unavailable" && !readOnly ? (
             <Button
               variant="outline"
               color="warmCoral"
               fullWidth
               leftSection={<IconCalendarClock size={18} />}
-              disabled={readOnly}
               onClick={openAlternative}
             >
               {response.kind === "alternative-sent"
@@ -294,9 +272,9 @@ export function OwnerReservationResponsePanel({
             >
               {t("call")}
             </Button>
-            {response.kind !== "unavailable" ? (
+            {response.kind !== "unavailable" && !readOnly ? (
               <Button
-                variant="subtle"
+                variant="light"
                 color="red"
                 leftSection={<IconCircleX size={17} />}
                 disabled={!onDecline || declinePending}
@@ -318,6 +296,7 @@ export function OwnerReservationResponsePanel({
         radius="24px 24px 0 0"
         padding="md"
         title={<Text fw={800}>{t("alternativeDrawer.title")}</Text>}
+        closeButtonProps={{ "aria-label": tNav("close") }}
         styles={mobileDrawerStyles}
         classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }}
       >
@@ -369,28 +348,31 @@ export function OwnerReservationResponsePanel({
                 {t("alternativeDrawer.noSlots")}
               </Text>
             ) : null}
-            {alternativeDates.map((date) => {
-              const slots = alternativeSlots.filter((slot) => slot.date === date);
-              if (slots.length === 0) return null;
+            <Radio.Group
+              value={selectedAlternative}
+              onChange={setSelectedAlternative}
+              aria-label={t("alternativeDrawer.availableTimes")}
+            >
+              <Stack gap="md">
+                {alternativeDates.map((date) => {
+                  const slots = alternativeSlots.filter((slot) => slot.date === date);
+                  if (slots.length === 0) return null;
 
-              return (
-                <Stack key={date} gap="xs">
-                  <Text size="sm" fw={700} c={uiColors.textSecondary}>
-                    {formatDate(date)}
-                  </Text>
-                  <SimpleGrid cols={3} spacing="xs">
-                    {slots.map((slot) => (
-                      <OptionButton
-                        key={slot.id}
-                        active={selectedAlternative === slot.id}
-                        label={slot.time}
-                        onClick={() => setSelectedAlternative(slot.id)}
-                      />
-                    ))}
-                  </SimpleGrid>
-                </Stack>
-              );
-            })}
+                  return (
+                    <Stack key={date} gap="xs">
+                      <Text size="sm" fw={700} c={uiColors.textSecondary}>
+                        {formatDate(date)}
+                      </Text>
+                      <SimpleGrid cols={3} spacing="xs">
+                        {slots.map((slot) => (
+                          <OptionCard key={slot.id} value={slot.id} label={slot.time} />
+                        ))}
+                      </SimpleGrid>
+                    </Stack>
+                  );
+                })}
+              </Stack>
+            </Radio.Group>
           </Stack>
 
           <Box
@@ -443,6 +425,7 @@ export function OwnerReservationResponsePanel({
         radius="24px 24px 0 0"
         padding="md"
         title={<Text fw={800}>{t("unavailableDrawer.title")}</Text>}
+        closeButtonProps={{ "aria-label": tNav("close") }}
         styles={mobileDrawerStyles}
         classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }}
       >
@@ -451,20 +434,25 @@ export function OwnerReservationResponsePanel({
             {t("unavailableDrawer.description")}
           </Text>
 
-          <Stack gap="sm">
-            {unavailableReasons.map((reason) => (
-              <OptionButton
-                key={reason.value}
-                active={selectedReason === reason.value}
-                label={t(`reasons.${reason.key}`)}
-                onClick={() => setSelectedReason(reason.value)}
-              />
-            ))}
-          </Stack>
+          <Radio.Group
+            value={selectedReason}
+            onChange={setSelectedReason}
+            aria-label={t("unavailableDrawer.title")}
+          >
+            <Stack gap="sm">
+              {unavailableReasons.map((reason) => (
+                <OptionCard
+                  key={reason.value}
+                  value={reason.value}
+                  label={t(`reasons.${reason.key}`)}
+                />
+              ))}
+            </Stack>
+          </Radio.Group>
 
           {declineError ? (
-            <Alert color="red" title="Unable to decline reservation" role="alert">
-              Refresh the reservation and try again.
+            <Alert color="red" title={t("unavailableDrawer.declineError")} role="alert">
+              {t("unavailableDrawer.declineErrorHint")}
             </Alert>
           ) : null}
 

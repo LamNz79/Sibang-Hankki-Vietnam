@@ -69,7 +69,6 @@ export function CouponWalletScreen() {
 
   return (
     <MobileShell title={t("wallet.title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
-      <Title order={2}>{t("wallet.heading")}</Title>
       <SegmentedControl
         fullWidth
         color="warmCoral"
@@ -110,10 +109,7 @@ export function CouponWalletScreen() {
                     {condition ? <Text size="sm" c={uiColors.textSecondary}>{condition}</Text> : null}
                     <Group justify="space-between" mt={4} wrap="nowrap">
                       <Text size="xs" c={uiColors.textMuted}>{f.validity(coupon)}</Text>
-                      <Group gap={2} wrap="nowrap">
-                        <Text size="sm" fw={700} c={uiColors.brandPrimary}>{t("viewDetails")}</Text>
-                        <IconChevronRight size={16} color={uiColors.brandPrimary} />
-                      </Group>
+                      <IconChevronRight size={18} color={uiColors.brandPrimary} style={{ flexShrink: 0 }} aria-hidden />
                     </Group>
                   </Stack>
                 </Group>

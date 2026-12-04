@@ -411,8 +411,6 @@
   "CustomerReservations": {
     "title": "My reservations",
     "subtitle": "Your upcoming dining plans.",
-    "heading": "Reservations",
-    "description": "Track upcoming plans and review your dining history.",
     "scope": {
       "upcoming": "Upcoming ({count})",
       "history": "History ({count})",
@@ -796,6 +794,8 @@
         "title": "Unable to accommodate",
         "description": "Choose a clear reason. It will be stored with the reservation decision.",
         "notify": "Decline request",
+        "declineError": "Unable to decline the request",
+        "declineErrorHint": "Refresh the reservation and try again.",
         "notifiedTitle": "Request declined",
         "notifiedMessage": "The request was declined because: {reason}."
       },
@@ -869,9 +869,9 @@
         "completed": "Completed"
       },
       "guestHistory": "Guest history",
-      "lastVisit": "Last visit",
+      "bookings": "Bookings",
       "visits": "Visits",
-      "points": "Points"
+      "noShows": "No-shows"
     },
     "cameraIssues": {
       "insecure": "This page is using HTTP, so the browser cannot request camera permission. Open the HTTPS address in Safari/Chrome, or take/choose a QR photo below.",
@@ -1948,6 +1948,8 @@
     "loadError": "Could not load the waitlist. Please try again."
   },
   "Navigation": {
+    "back": "Go back",
+    "close": "Close",
     "customer": {
       "home": "Home",
       "reservations": "Reservations",
@@ -1979,7 +1981,7 @@
     },
     "searchPlaceholder": "Search name, phone, or email",
     "searchLabel": "Search guests",
-    "history": "{reservations} bookings · {visits} visits · {noShows} no-shows",
+    "history": "{reservations, plural, one {# booking} other {# bookings}} · {visits, plural, one {# visit} other {# visits}} · {noShows, plural, one {# no-show} other {# no-shows}}",
     "lastReservation": "Last reservation",
     "empty": "No guests match this search.",
     "loadError": "Unable to load guests"
@@ -2145,7 +2147,6 @@
   "Coupons": {
     "wallet": {
       "title": "My coupons",
-      "heading": "A little extra, for you",
       "available": "Available {count}",
       "used": "Used",
       "expired": "Expired",
@@ -2166,7 +2167,6 @@
     },
     "validUntil": "Valid until {date}",
     "validRange": "Valid {from} - {until}",
-    "viewDetails": "View details",
     "howToUse": {
       "restaurant": "Select this coupon for an eligible reservation. Staff will confirm its use when you visit.",
       "shop": "Apply this coupon at Shop checkout."
