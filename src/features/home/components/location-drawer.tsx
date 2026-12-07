@@ -22,6 +22,7 @@ import { useTranslations } from "next-intl";
 import {
   getLocationProvinces,
   getLocationWards,
+  sortWardsByName,
   type LocationSelection,
 } from "@/features/locations/data/locations";
 import { uiColors } from "@/theme";
@@ -76,9 +77,9 @@ export function LocationDrawer({
     (province) => province.code === activeProvinceCode,
   );
   const normalizedWardSearch = normalizeSearch(wardSearch);
-  const wards = (wardsQuery.data ?? []).filter(
+  const wards = sortWardsByName((wardsQuery.data ?? []).filter(
     (ward) => ward.provinceCode === activeProvinceCode,
-  );
+  ));
   const filteredWards = normalizedWardSearch
     ? wards.filter((ward) =>
         normalizeSearch(ward.name).includes(normalizedWardSearch))
@@ -148,7 +149,7 @@ export function LocationDrawer({
             >
               <Group justify="space-between" align="center" gap="sm" wrap="nowrap">
                 <Stack gap={2} style={{ minWidth: 0 }}>
-                  <Text size="xs" c={uiColors.textSecondary}>{t("wards")}</Text>
+                  <Text size="xs" c={uiColors.textSecondary}>{t("provinces")}</Text>
                   <Text fw={700} truncate>{activeProvince?.name}</Text>
                 </Stack>
                 {activeProvince ? (
@@ -172,8 +173,8 @@ export function LocationDrawer({
             <TextInput
               value={wardSearch}
               onChange={(event) => setWardSearch(event.currentTarget.value)}
+              label={t("wards")}
               placeholder={t("searchWard")}
-              aria-label={t("searchWard")}
               leftSection={<IconSearch size={18} />}
               size="md"
               radius="md"
