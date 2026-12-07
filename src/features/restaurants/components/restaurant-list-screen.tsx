@@ -60,6 +60,7 @@ function filterChipStyles(active: boolean) { return active ? { label: { borderRa
 
 function RestaurantsContent({ restaurants, availability }: { restaurants: RestaurantSummary[]; availability: RestaurantAvailabilityMap }) {
   const t = useTranslations("RestaurantDiscovery");
+  const tNav = useTranslations("Navigation");
   const router = useRouter();
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get("category") ?? undefined;
@@ -204,7 +205,7 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
         ))}
       </MobileShell>
 
-      <Drawer opened={filtersOpened} onClose={() => setFiltersOpened(false)} position="right" size="78%" title={<Text fw={800}>{t("filters")}</Text>} classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }} styles={{ content: { width: "100%", maxWidth: 560, marginLeft: "auto", marginRight: "auto", right: "50%", transform: "translateX(50%)" }, body: { paddingBottom: 0, minHeight: "calc(100vh - 61px)", display: "flex", flexDirection: "column" }, header: { borderBottom: `1px solid ${uiColors.border}` } }}>
+      <Drawer opened={filtersOpened} onClose={() => setFiltersOpened(false)} closeButtonProps={{ "aria-label": tNav("close") }} position="right" size="78%" title={<Text fw={800}>{t("filters")}</Text>} classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }} styles={{ content: { width: "100%", maxWidth: 560, marginLeft: "auto", marginRight: "auto", right: "50%", transform: "translateX(50%)" }, body: { paddingBottom: 0, minHeight: "calc(100vh - 61px)", display: "flex", flexDirection: "column" }, header: { borderBottom: `1px solid ${uiColors.border}` } }}>
         <Stack gap="xl" style={{ flex: 1 }}>
           <Group justify="space-between" align="center"><Text fw={700} size="xl">{t("filters")}</Text><Button variant="subtle" color="gray" onClick={resetFilters}>{t("reset")}</Button></Group>
           <Stack gap="md"><Text fw={700} size="lg">{t("priceRange")}</Text><Group gap="sm">{priceOptions.map((item) => <Chip key={item} checked={priceFilter === item} onChange={() => setPriceFilter(item)} styles={filterChipStyles(priceFilter === item)}>{t(`priceOptions.${item}`)}</Chip>)}</Group></Stack>

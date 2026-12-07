@@ -52,6 +52,7 @@ export function LocationDrawer({
   onSelectLocation,
 }: LocationDrawerProps) {
   const t = useTranslations("Home.location");
+  const tNav = useTranslations("Navigation");
   const [activeProvinceCode, setActiveProvinceCode] = useState<number>(
     HO_CHI_MINH_CITY_CODE,
   );
@@ -92,6 +93,7 @@ export function LocationDrawer({
       radius="24px 24px 0 0"
       padding="md"
       title={<Text fw={800}>{t("title")}</Text>}
+      closeButtonProps={{ "aria-label": tNav("close") }}
       classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }}
       mx="auto"
       styles={{

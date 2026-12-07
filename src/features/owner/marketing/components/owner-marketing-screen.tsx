@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   ActionIcon,
   Button,
@@ -25,6 +26,7 @@ import { MetricCard, PrimaryActionButton } from "@/components/ui";
 import { uiColors } from "@/theme";
 
 export function OwnerMarketingScreen() {
+  const tNav = useTranslations("Navigation");
   const [campaignOpened, setCampaignOpened] = useState(false);
   const openCampaign = () => setCampaignOpened(true);
 
@@ -137,6 +139,7 @@ export function OwnerMarketingScreen() {
       <Modal
         opened={campaignOpened}
         onClose={() => setCampaignOpened(false)}
+        closeButtonProps={{ "aria-label": tNav("close") }}
         title={<Text fw={800}>Create campaign</Text>}
         centered
         radius="lg"

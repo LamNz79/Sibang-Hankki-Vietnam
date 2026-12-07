@@ -66,6 +66,7 @@ export function OwnerFilterDrawer({
   getGuestCount,
 }: OwnerFilterDrawerProps) {
   const t = useTranslations("OwnerDashboard.filters");
+  const tNav = useTranslations("Navigation");
 
   return (
     <Drawer
@@ -76,6 +77,7 @@ export function OwnerFilterDrawer({
       radius="24px 24px 0 0"
       padding="md"
       title={<Text fw={800}>{t("title")}</Text>}
+      closeButtonProps={{ "aria-label": tNav("close") }}
       classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }}
       styles={{
         content: {

@@ -49,6 +49,7 @@ import { uiColors } from "@/theme";
 function HomeContent() {
   const t = useTranslations("ReservationQr");
   const homeT = useTranslations("Home");
+  const tNav = useTranslations("Navigation");
   const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -224,6 +225,7 @@ function HomeContent() {
           <Modal
             opened={qrOpened}
             onClose={closeQr}
+            closeButtonProps={{ "aria-label": tNav("close") }}
             title={
               selectedReservation
                 ? t("home.modalTitle")

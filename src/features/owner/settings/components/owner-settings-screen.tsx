@@ -118,6 +118,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
   const businessHours = useBusinessHours();
   const t = useTranslations("OwnerSettings.bookingSlotsModal");
   const pageT = useTranslations("OwnerSettings.page");
+  const tNav = useTranslations("Navigation");
   const [draft, setDraft] = useState<OwnerSettingsUpdate | null>(null);
   const [hoursDraft, setHoursDraft] = useState<BusinessHour[] | null>(null);
   const [helpOpened, setHelpOpened] = useState(false);
@@ -370,6 +371,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
           <Modal
             opened={helpOpened}
             onClose={() => setHelpOpened(false)}
+            closeButtonProps={{ "aria-label": tNav("close") }}
             title={<Text fw={800}>{t("title")}</Text>}
             centered
             radius="lg"

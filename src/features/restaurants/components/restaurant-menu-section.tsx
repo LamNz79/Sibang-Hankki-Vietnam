@@ -71,6 +71,7 @@ export function RestaurantMenuSection({
   restaurantSlug,
 }: RestaurantMenuSectionProps) {
   const t = useTranslations("RestaurantDetails");
+  const tNav = useTranslations("Navigation");
   const [opened, menu] = useDisclosure(false);
   const visibleCategories = categories.filter((category) => category.items.length > 0);
   const previewItems = visibleCategories
@@ -159,6 +160,7 @@ export function RestaurantMenuSection({
       <Drawer
         opened={opened}
         onClose={menu.close}
+        closeButtonProps={{ "aria-label": tNav("close") }}
         position="right"
         size="100%"
         title={(
