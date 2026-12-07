@@ -1996,6 +1996,7 @@
       "title": "Store settings",
       "eyebrow": "Service configuration",
       "saveChanges": "Save changes",
+      "retry": "Try again",
       "unavailable": {
         "title": "Settings unavailable",
         "description": "Could not load this restaurant's settings. Refresh the page or sign in again."
@@ -2040,7 +2041,13 @@
         "noShowGrace": "No-show grace period (minutes)",
         "noShowGraceDescription": "Leave empty to disable no-show marking. Use 0 to allow it from the reservation start time.",
         "regenerateNotice": "Capacity and schedule timing changes apply when future booking slots are regenerated.",
-        "regenerate": "Regenerate future slots"
+        "regenerate": "Regenerate future slots",
+        "regenerateConfirm": {
+          "title": "Regenerate future slots?",
+          "description": "Future booking slots will be rebuilt from the saved settings. Existing reservations are kept.",
+          "confirm": "Regenerate",
+          "cancel": "Cancel"
+        }
       },
       "hours": {
         "title": "Business hours",
