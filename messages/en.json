@@ -195,6 +195,7 @@
     "directions": "Get directions to {name}",
     "about": "About this restaurant",
     "availabilityHint": "Availability shown for 2 guests today. Choose another date or party size in the booking step.",
+    "availabilityHintNext": "Fully booked for 2 guests today; this is the next open time. Choose another date or party size in the booking step.",
     "bookSlot": "Book at {time}",
     "preOrder": "Pre-order dishes · pay at the restaurant",
     "preOrderFrom": "Pre-order dishes · pay at the restaurant · from {amount, number} VND",
