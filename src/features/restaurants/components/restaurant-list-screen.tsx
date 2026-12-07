@@ -60,6 +60,7 @@ function filterChipStyles(active: boolean) { return active ? { label: { borderRa
 
 function RestaurantsContent({ restaurants, availability }: { restaurants: RestaurantSummary[]; availability: RestaurantAvailabilityMap }) {
   const t = useTranslations("RestaurantDiscovery");
+  const tNav = useTranslations("Navigation");
   const router = useRouter();
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get("category") ?? undefined;
@@ -204,9 +205,18 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
         ))}
       </MobileShell>
 
-      <Drawer opened={filtersOpened} onClose={() => setFiltersOpened(false)} position="right" size="78%" title={<Text fw={800}>{t("filters")}</Text>} classNames={{ content: "hide-scrollbar", body: "hide-scrollbar" }} styles={{ content: { width: "100%", maxWidth: 560, marginLeft: "auto", marginRight: "auto", right: "50%", transform: "translateX(50%)" }, body: { paddingBottom: 0, minHeight: "calc(100vh - 61px)", display: "flex", flexDirection: "column" }, header: { borderBottom: `1px solid ${uiColors.border}` } }}>
-        <Stack gap="xl" style={{ flex: 1 }}>
-          <Group justify="space-between" align="center"><Text fw={700} size="xl">{t("filters")}</Text><Button variant="subtle" color="gray" onClick={resetFilters}>{t("reset")}</Button></Group>
+      <Drawer.Root opened={filtersOpened} onClose={() => setFiltersOpened(false)} position="right" size="78%">
+        <Drawer.Overlay />
+        <Drawer.Content className="hide-scrollbar" style={{ width: "100%", maxWidth: 560, marginLeft: "auto", marginRight: "auto", right: "50%", transform: "translateX(50%)" }}>
+        <Drawer.Header style={{ borderBottom: `1px solid ${uiColors.border}` }}>
+          <Drawer.Title><Text fw={800}>{t("filters")}</Text></Drawer.Title>
+          <Group gap="xs" wrap="nowrap">
+            <Button variant="subtle" color="gray" size="compact-sm" onClick={resetFilters}>{t("reset")}</Button>
+            <Drawer.CloseButton aria-label={tNav("close")} />
+          </Group>
+        </Drawer.Header>
+        <Drawer.Body className="hide-scrollbar" style={{ paddingBottom: 0, minHeight: "calc(100vh - 61px)", display: "flex", flexDirection: "column" }}>
+        <Stack gap="xl" style={{ flex: 1 }} pt="md">
           <Stack gap="md"><Text fw={700} size="lg">{t("priceRange")}</Text><Group gap="sm">{priceOptions.map((item) => <Chip key={item} checked={priceFilter === item} onChange={() => setPriceFilter(item)} styles={filterChipStyles(priceFilter === item)}>{t(`priceOptions.${item}`)}</Chip>)}</Group></Stack>
           <Box style={{ borderTop: `1px solid ${uiColors.border}`, paddingTop: 24 }}><Stack gap="md"><Text fw={700} size="lg">{t("cuisineTitle")}</Text><Group gap="sm">{cuisineOptions.filter((item) => item !== "all").map((item) => <Chip key={item} checked={cuisineFilter === item} onChange={() => setCuisineFilter(cuisineFilter === item ? "all" : item)} styles={filterChipStyles(cuisineFilter === item)}>{t(`cuisine.${item}`)}</Chip>)}</Group></Stack></Box>
           <Box style={{ borderTop: `1px solid ${uiColors.border}`, paddingTop: 24 }}><Stack gap="md"><Text fw={700} size="lg">{t("benefitsTitle")}</Text><Group gap="sm">{benefitOptions.map((item) => { const active = selectedBenefits.includes(item); return <Chip key={item} checked={active} onChange={() => setSelectedBenefits((current) => active ? current.filter((value) => value !== item) : [...current, item])} styles={filterChipStyles(active)}>{t(`benefits.${item}`)}</Chip>; })}</Group></Stack></Box>
@@ -214,7 +224,9 @@ function RestaurantsContent({ restaurants, availability }: { restaurants: Restau
         <Box style={{ position: "sticky", bottom: 0, marginTop: "auto", paddingTop: 16, paddingBottom: 16, background: uiColors.surfaceOverlay, borderTop: `1px solid ${uiColors.border}` }}>
           <Button radius="md" fullWidth size="lg" color="warmCoral" onClick={() => setFiltersOpened(false)}>{t("showResults", { count: filteredRestaurants.length })}</Button>
         </Box>
-      </Drawer>
+        </Drawer.Body>
+        </Drawer.Content>
+      </Drawer.Root>
     </>
   );
 }

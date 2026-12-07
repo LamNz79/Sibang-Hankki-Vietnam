@@ -246,7 +246,7 @@ export function RestaurantDetailsScreen({
                 ))}
               </Group>
             ) : null}
-            <Text size="sm" c={uiColors.textSecondary}>{t("availabilityHint")}</Text>
+            <Text size="sm" c={uiColors.textSecondary}>{t(availabilityState.kind === "next" ? "availabilityHintNext" : "availabilityHint")}</Text>
           </Stack>
       </Card>
 

@@ -60,7 +60,9 @@
     },
     "availableToday": {
       "title": "Còn bàn hôm nay",
-      "viewAll": "Xem tất cả"
+      "viewAll": "Xem tất cả",
+      "empty": "Khu vực này hôm nay đã hết bàn trống.",
+      "error": "Không thể tải tình trạng bàn hôm nay."
     },
     "sections": {
       "specialCategories": "Danh mục nổi bật",
@@ -87,6 +89,11 @@
       "chinese": "Trung Hoa",
       "vietnamese": "Việt Nam",
       "japanese": "Nhật Bản"
+    },
+    "cities": {
+      "ho-chi-minh": "TP. Hồ Chí Minh",
+      "hanoi": "Hà Nội",
+      "da-nang": "Đà Nẵng"
     },
     "prices": {
       "under150": "Dưới 150K",
@@ -188,6 +195,7 @@
     "directions": "Chỉ đường đến {name}",
     "about": "Giới thiệu nhà hàng",
     "availabilityHint": "Tình trạng bàn hiển thị cho 2 khách hôm nay. Chọn ngày hoặc số khách khác ở bước đặt bàn.",
+    "availabilityHintNext": "Hôm nay đã hết bàn cho 2 khách, đây là giờ trống gần nhất. Chọn ngày hoặc số khách khác ở bước đặt bàn.",
     "bookSlot": "Đặt bàn lúc {time}",
     "preOrder": "Đặt món trước · thanh toán tại nhà hàng",
     "preOrderFrom": "Đặt món trước · thanh toán tại nhà hàng · từ {amount, number} VND",
@@ -1991,6 +1999,7 @@
       "title": "Cài đặt nhà hàng",
       "eyebrow": "Cấu hình dịch vụ",
       "saveChanges": "Lưu thay đổi",
+      "retry": "Thử lại",
       "unavailable": {
         "title": "Không thể tải cài đặt",
         "description": "Không thể tải cài đặt của nhà hàng này. Hãy tải lại trang hoặc đăng nhập lại."
@@ -2035,7 +2044,13 @@
         "noShowGrace": "Thời gian chờ trước khi đánh dấu không đến (phút)",
         "noShowGraceDescription": "Để trống để tắt tính năng. Nhập 0 để cho phép đánh dấu từ giờ đặt bàn.",
         "regenerateNotice": "Thay đổi sức chứa và thời gian chỉ áp dụng sau khi tạo lại các khung giờ tương lai.",
-        "regenerate": "Tạo lại khung giờ tương lai"
+        "regenerate": "Tạo lại khung giờ tương lai",
+        "regenerateConfirm": {
+          "title": "Tạo lại khung giờ tương lai?",
+          "description": "Khung giờ từ nay trở đi sẽ được tạo lại theo cài đặt đã lưu. Các lượt đặt bàn hiện có được giữ nguyên.",
+          "confirm": "Tạo lại",
+          "cancel": "Hủy"
+        }
       },
       "hours": {
         "title": "Giờ hoạt động",

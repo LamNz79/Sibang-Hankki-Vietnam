@@ -118,9 +118,11 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
   const businessHours = useBusinessHours();
   const t = useTranslations("OwnerSettings.bookingSlotsModal");
   const pageT = useTranslations("OwnerSettings.page");
+  const tNav = useTranslations("Navigation");
   const [draft, setDraft] = useState<OwnerSettingsUpdate | null>(null);
   const [hoursDraft, setHoursDraft] = useState<BusinessHour[] | null>(null);
   const [helpOpened, setHelpOpened] = useState(false);
+  const [regenerateOpened, setRegenerateOpened] = useState(false);
   const form = draft ?? (query.data ? editableSettings(query.data) : null);
   const hours = hoursDraft ?? businessHours.query.data ?? [];
 
@@ -160,6 +162,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
   };
 
   const regenerate = async () => {
+    setRegenerateOpened(false);
     try {
       const result = await businessHours.regenerateMutation.mutateAsync();
       notifications.show({
@@ -180,7 +183,19 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
         <Group justify="center" py="xl"><Loader /></Group>
       ) : query.isError || !form ? (
         <Alert color="red" title={pageT("unavailable.title")}>
-          {pageT("unavailable.description")}
+          <Stack gap="sm" align="flex-start">
+            <Text size="sm">{pageT("unavailable.description")}</Text>
+            <Button
+              size="compact-sm"
+              variant="light"
+              color="red"
+              leftSection={<IconRefresh size={14} />}
+              loading={query.isFetching}
+              onClick={() => query.refetch()}
+            >
+              {pageT("retry")}
+            </Button>
+          </Stack>
         </Alert>
       ) : (
         <Stack gap="md">
@@ -197,14 +212,14 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
               value={form.description ?? ""}
               onChange={(event) => set("description", event.currentTarget.value || null)}
             />
-            <SimpleGrid cols={2}>
+            <SimpleGrid cols={{ base: 1, xs: 2 }}>
               <TextInput label={pageT("profile.cuisine")} value={form.cuisineLabel ?? ""} onChange={(event) => set("cuisineLabel", event.currentTarget.value || null)} />
               <TextInput label={pageT("profile.priceRange")} placeholder="$$$" value={form.priceRange ?? ""} onChange={(event) => set("priceRange", event.currentTarget.value || null)} />
               <TextInput label={pageT("profile.area")} value={form.area ?? ""} onChange={(event) => set("area", event.currentTarget.value || null)} />
               <TextInput label={pageT("profile.district")} value={form.district ?? ""} onChange={(event) => set("district", event.currentTarget.value || null)} />
             </SimpleGrid>
             <Textarea label={pageT("profile.address")} minRows={2} value={form.address ?? ""} onChange={(event) => set("address", event.currentTarget.value || null)} />
-            <SimpleGrid cols={2}>
+            <SimpleGrid cols={{ base: 1, xs: 2 }}>
               <TextInput label={pageT("profile.phone")} value={form.phone ?? ""} onChange={(event) => set("phone", event.currentTarget.value || null)} />
               <TextInput label={pageT("profile.email")} type="email" value={form.email ?? ""} onChange={(event) => set("email", event.currentTarget.value || null)} />
             </SimpleGrid>
@@ -238,7 +253,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
                 onChange={(value) => set("manualConfirmationMinPartySize", numberValue(value))}
               />
             ) : null}
-            <SimpleGrid cols={2}>
+            <SimpleGrid cols={{ base: 1, xs: 2 }}>
               <NumberInput label={pageT("policy.guestCapacity")} min={1} value={form.guestCapacity} onChange={(value) => set("guestCapacity", numberValue(value))} />
               <NumberInput label={pageT("policy.bookingWindow")} min={1} value={form.bookingWindowDays} onChange={(value) => set("bookingWindowDays", numberValue(value))} />
               <NumberInput label={pageT("policy.slotInterval")} min={1} value={form.bookingIntervalMinutes} onChange={(value) => set("bookingIntervalMinutes", numberValue(value))} />
@@ -275,7 +290,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
               color="warmCoral"
               leftSection={<IconRefresh size={16} />}
               loading={businessHours.regenerateMutation.isPending}
-              onClick={regenerate}
+              onClick={() => setRegenerateOpened(true)}
             >
               {pageT("policy.regenerate")}
             </Button>
@@ -328,21 +343,23 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
                       {periods.length === 0 ? (
                         <Text size="xs" c={uiColors.textMuted}>{pageT("hours.closed")}</Text>
                       ) : periods.map(({ hour, index }) => (
-                        <Group key={`${dayNumber}-${index}`} grow align="flex-end">
+                        <Group key={`${dayNumber}-${index}`} wrap="nowrap" gap="xs" align="flex-end">
                           <TextInput
+                            style={{ flex: 1, minWidth: 0 }}
                             type="time"
                             label={pageT("hours.opens")}
                             value={hour.opensAt.slice(0, 5)}
                             onChange={(event) => updateHour(index, "opensAt", event.currentTarget.value)}
                           />
                           <TextInput
+                            style={{ flex: 1, minWidth: 0 }}
                             type="time"
                             label={pageT("hours.closes")}
                             value={hour.closesAt.slice(0, 5)}
                             onChange={(event) => updateHour(index, "closesAt", event.currentTarget.value)}
                           />
                           <ActionIcon
-                            variant="light"
+                            variant="subtle"
                             color="red"
                             size={36}
                             aria-label={pageT("hours.removePeriod", { day: pageT(`hours.days.${day}`) })}
@@ -370,6 +387,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
           <Modal
             opened={helpOpened}
             onClose={() => setHelpOpened(false)}
+            closeButtonProps={{ "aria-label": tNav("close") }}
             title={<Text fw={800}>{t("title")}</Text>}
             centered
             radius="lg"
@@ -394,6 +412,27 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
                 <Text size="sm">{t.rich("regenerateNotice", renderBold)}</Text>
                 <Text size="sm">{t("existingReservationsNotice")}</Text>
               </Stack>
+            </Stack>
+          </Modal>
+
+          <Modal
+            opened={regenerateOpened}
+            onClose={() => setRegenerateOpened(false)}
+            closeButtonProps={{ "aria-label": tNav("close") }}
+            title={<Text fw={800}>{pageT("policy.regenerateConfirm.title")}</Text>}
+            centered
+            radius="lg"
+          >
+            <Stack gap="md">
+              <Text size="sm">{pageT("policy.regenerateConfirm.description")}</Text>
+              <Group justify="flex-end">
+                <Button variant="default" onClick={() => setRegenerateOpened(false)}>
+                  {pageT("policy.regenerateConfirm.cancel")}
+                </Button>
+                <Button color="warmCoral" onClick={regenerate}>
+                  {pageT("policy.regenerateConfirm.confirm")}
+                </Button>
+              </Group>
             </Stack>
           </Modal>
 
@@ -426,17 +465,17 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
           <Stack gap={3}>
             <Title order={1}>{pageT("title")}</Title>
             <Text c={uiColors.textSecondary}>
-              {query.data?.slug ?? pageT("eyebrow")}
+              {query.data?.name ?? pageT("eyebrow")}
             </Text>
           </Stack>
-          <Button
+          {query.isError ? null : <Button
             color="warmCoral"
             onClick={save}
             loading={mutation.isPending}
             disabled={!form || query.isLoading}
           >
             {pageT("saveChanges")}
-          </Button>
+          </Button>}
         </Group>
         {content}
       </Stack>
@@ -446,10 +485,10 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
   return (
     <OwnerShell
       title={pageT("title")}
-      eyebrow={query.data?.slug ?? pageT("eyebrow")}
+      eyebrow={query.data?.name ?? pageT("eyebrow")}
       backHref="/owner"
       hideMobileNavigation
-      footerAction={
+      footerAction={query.isError ? undefined : (
         <PrimaryActionButton
           onClick={save}
           loading={mutation.isPending}
@@ -457,7 +496,7 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
         >
           {pageT("saveChanges")}
         </PrimaryActionButton>
-      }
+      )}
     >
       {content}
     </OwnerShell>

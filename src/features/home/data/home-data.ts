@@ -15,19 +15,16 @@ export const categories = [
 
 export const cityTiles = [
   {
-    label: "Ho Chi Minh City",
     slug: "ho-chi-minh",
     badge: undefined,
     background: "url('/images/sample/cities/ho-chi-minh-city.jpg') center / cover",
   },
   {
-    label: "Hanoi",
     slug: "hanoi",
     badge: undefined,
     background: "url('/images/sample/cities/hanoi.jpg') center / cover",
   },
   {
-    label: "Da Nang",
     slug: "da-nang",
     badge: undefined,
     background: "url('/images/sample/cities/da-nang.jpg') center / cover",

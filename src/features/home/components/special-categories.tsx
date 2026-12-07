@@ -54,6 +54,7 @@ export function SpecialCategories(specialCategoryProps: SpecialCategoryProps) {
           alignItems: "center",
           justifyContent: "center",
           textShadow: "0 1px 4px rgba(0, 0, 0, 0.75)",
+          wordBreak: "keep-all",
         }}
       >
         {item.label}

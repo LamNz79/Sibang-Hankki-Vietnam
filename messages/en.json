@@ -60,7 +60,9 @@
     },
     "availableToday": {
       "title": "Tables left today",
-      "viewAll": "View all"
+      "viewAll": "View all",
+      "empty": "No tables left in this area today.",
+      "error": "Could not load today's tables."
     },
     "sections": {
       "specialCategories": "Special categories",
@@ -87,6 +89,11 @@
       "chinese": "Chinese",
       "vietnamese": "Vietnamese",
       "japanese": "Japanese"
+    },
+    "cities": {
+      "ho-chi-minh": "Ho Chi Minh City",
+      "hanoi": "Hanoi",
+      "da-nang": "Da Nang"
     },
     "prices": {
       "under150": "Under 150K",
@@ -188,6 +195,7 @@
     "directions": "Get directions to {name}",
     "about": "About this restaurant",
     "availabilityHint": "Availability shown for 2 guests today. Choose another date or party size in the booking step.",
+    "availabilityHintNext": "Fully booked for 2 guests today; this is the next open time. Choose another date or party size in the booking step.",
     "bookSlot": "Book at {time}",
     "preOrder": "Pre-order dishes · pay at the restaurant",
     "preOrderFrom": "Pre-order dishes · pay at the restaurant · from {amount, number} VND",
@@ -1991,6 +1999,7 @@
       "title": "Store settings",
       "eyebrow": "Service configuration",
       "saveChanges": "Save changes",
+      "retry": "Try again",
       "unavailable": {
         "title": "Settings unavailable",
         "description": "Could not load this restaurant's settings. Refresh the page or sign in again."
@@ -2035,7 +2044,13 @@
         "noShowGrace": "No-show grace period (minutes)",
         "noShowGraceDescription": "Leave empty to disable no-show marking. Use 0 to allow it from the reservation start time.",
         "regenerateNotice": "Capacity and schedule timing changes apply when future booking slots are regenerated.",
-        "regenerate": "Regenerate future slots"
+        "regenerate": "Regenerate future slots",
+        "regenerateConfirm": {
+          "title": "Regenerate future slots?",
+          "description": "Future booking slots will be rebuilt from the saved settings. Existing reservations are kept.",
+          "confirm": "Regenerate",
+          "cancel": "Cancel"
+        }
       },
       "hours": {
         "title": "Business hours",
