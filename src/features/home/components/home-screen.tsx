@@ -106,16 +106,18 @@ function HomeContent() {
     [homeT("prices.under300")]: "under300",
     [homeT("prices.over300")]: "over300",
   };
+  const cityLabel = (slug: string) =>
+    homeT.has(`cities.${slug}`) ? homeT(`cities.${slug}`) : undefined;
   const managedCityTiles = homeContent.data
     ? homeContent.data.cityImages.map((city) => ({
-        label: cityTiles.find((item) => item.slug === city.citySlug)?.label
+        label: cityLabel(city.citySlug)
           ?? city.imageAlt
           ?? city.citySlug.replaceAll("-", " "),
         slug: city.citySlug,
         badge: undefined,
         background: `url('${city.imageUrl}') center / cover`,
       }))
-    : cityTiles;
+    : cityTiles.map((city) => ({ ...city, label: homeT(`cities.${city.slug}`) }));
 
   const openQr = () => {
     setPickedQrId(

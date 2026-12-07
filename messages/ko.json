@@ -54,7 +54,7 @@
       "searchLabel": "레스토랑 또는 도시 검색"
     },
     "banner": {
-      "eyebrow": "메인 배너",
+      "eyebrow": "추천",
       "title": "오늘의 다이닝 혜택",
       "description": "현재 이용 가능한 레스토랑 혜택을 확인하세요."
     },
@@ -87,6 +87,11 @@
       "chinese": "중식",
       "vietnamese": "베트남 요리",
       "japanese": "일식"
+    },
+    "cities": {
+      "ho-chi-minh": "호찌민",
+      "hanoi": "하노이",
+      "da-nang": "다낭"
     },
     "prices": {
       "under150": "150K 미만",

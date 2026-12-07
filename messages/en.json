@@ -88,6 +88,11 @@
       "vietnamese": "Vietnamese",
       "japanese": "Japanese"
     },
+    "cities": {
+      "ho-chi-minh": "Ho Chi Minh City",
+      "hanoi": "Hanoi",
+      "da-nang": "Da Nang"
+    },
     "prices": {
       "under150": "Under 150K",
       "under300": "150K–300K",
