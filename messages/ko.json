@@ -60,7 +60,9 @@
     },
     "availableToday": {
       "title": "오늘 예약 가능",
-      "viewAll": "전체 보기"
+      "viewAll": "전체 보기",
+      "empty": "이 지역은 오늘 예약 가능한 자리가 없습니다.",
+      "error": "오늘 예약 현황을 불러올 수 없습니다."
     },
     "sections": {
       "specialCategories": "추천 카테고리",

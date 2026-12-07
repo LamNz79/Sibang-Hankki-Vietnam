@@ -16,7 +16,7 @@ import { uiColors } from "@/theme";
 
 const STRIP_SIZE = 5;
 
-/** Up to five restaurants in the chosen area with a slot left today; hidden when none. */
+/** Up to five restaurants in the chosen area with a slot left today; a one-line note when none or on error. */
 export function AvailableTodayStrip({
   provinceCode,
   wardCode,
@@ -44,7 +44,8 @@ export function AvailableTodayStrip({
     staleTime: 60_000,
   });
 
-  if (!query.data || query.data.open.length === 0) return null;
+  if (query.isPending) return null;
+  const open = query.data?.open ?? [];
 
   return (
     <Stack gap="sm">
@@ -61,11 +62,15 @@ export function AvailableTodayStrip({
           {t("viewAll")}
         </Text>
       </Group>
-      {query.data.open.map((restaurant) => (
+      {query.isError || open.length === 0 ? (
+        <Text size="sm" c={uiColors.textSecondary}>
+          {t(query.isError ? "error" : "empty")}
+        </Text>
+      ) : open.map((restaurant) => (
         <RestaurantCard
           key={restaurant.slug}
           restaurant={restaurant}
-          availability={query.data.availability[restaurant.slug]}
+          availability={query.data?.availability[restaurant.slug]}
         />
       ))}
     </Stack>

@@ -60,7 +60,9 @@
     },
     "availableToday": {
       "title": "Còn bàn hôm nay",
-      "viewAll": "Xem tất cả"
+      "viewAll": "Xem tất cả",
+      "empty": "Khu vực này hôm nay đã hết bàn trống.",
+      "error": "Không thể tải tình trạng bàn hôm nay."
     },
     "sections": {
       "specialCategories": "Danh mục nổi bật",

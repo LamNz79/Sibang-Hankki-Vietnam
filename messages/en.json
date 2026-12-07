@@ -60,7 +60,9 @@
     },
     "availableToday": {
       "title": "Tables left today",
-      "viewAll": "View all"
+      "viewAll": "View all",
+      "empty": "No tables left in this area today.",
+      "error": "Could not load today's tables."
     },
     "sections": {
       "specialCategories": "Special categories",
