@@ -1,6 +1,5 @@
 "use client";
 
-import dayjs from "dayjs";
 import {
   Box,
   Button,
@@ -19,7 +18,7 @@ import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { SectionTitle } from "@/components/ui";
@@ -43,13 +42,25 @@ import {
   useCustomerCheckInToken,
   useCustomerReservations,
 } from "@/features/reservations/hooks/use-customer-reservations";
-import { getRestaurantDateTimeKey } from "@/lib/date-time";
+import {
+  getRestaurantDateTimeKey,
+  restaurantTimeZone,
+  toRestaurantDate,
+} from "@/lib/date-time";
 import { uiColors } from "@/theme";
 
 function HomeContent() {
   const t = useTranslations("ReservationQr");
   const homeT = useTranslations("Home");
   const tNav = useTranslations("Navigation");
+  const format = useFormatter();
+  const formatDate = (date: string, weekday?: "long" | "short") =>
+    format.dateTime(toRestaurantDate(date), {
+      weekday,
+      day: "numeric",
+      month: "short",
+      timeZone: restaurantTimeZone,
+    });
   const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -203,7 +214,7 @@ function HomeContent() {
                   </Text>
                   <Text size="xs" c={uiColors.textSecondary}>
                     {confirmedReservations.length === 1
-                      ? `${nextConfirmedReservation.restaurantName} · ${dayjs(nextConfirmedReservation.date).format("MMM D")} · ${nextConfirmedReservation.time}`
+                      ? `${nextConfirmedReservation.restaurantName} · ${formatDate(nextConfirmedReservation.date)} · ${nextConfirmedReservation.time}`
                       : t("home.chooseReservation")}
                   </Text>
                 </Stack>
@@ -268,7 +279,7 @@ function HomeContent() {
                 <Stack gap={2} align="center">
                   <Text fw={800}>{selectedReservation.restaurantName}</Text>
                   <Text size="sm" c={uiColors.textSecondary}>
-                    {dayjs(selectedReservation.date).format("dddd, MMM D")} ·{" "}
+                    {formatDate(selectedReservation.date, "long")} ·{" "}
                     {selectedReservation.time} ·{" "}
                     {t("guestCount", {
                       count: selectedReservation.guests,
@@ -303,7 +314,7 @@ function HomeContent() {
                           {reservation.restaurantName}
                         </Text>
                         <Text size="xs" c={uiColors.textSecondary}>
-                          {dayjs(reservation.date).format("ddd, MMM D")} ·{" "}
+                          {formatDate(reservation.date, "short")} ·{" "}
                           {reservation.time} ·{" "}
                           {t("guestCount", { count: reservation.guests })}
                         </Text>
