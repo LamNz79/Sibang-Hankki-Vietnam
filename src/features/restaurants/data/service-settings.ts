@@ -6,7 +6,18 @@ import { apiEndpoints } from "@/lib/api/endpoints";
 export type RestaurantServiceSettings = {
   preOrderMode: "DISABLED" | "PAY_AT_RESTAURANT";
   preOrderMinSubtotal: number | null;
+  /** Admin-only switch; on only for an ACTIVE restaurant with business hours (server gate). */
+  waitlistEnabled: boolean;
+  /** 1-4 uppercase letters, e.g. "A" -> A-018 */
+  waitlistQueuePrefix: string;
+  /** 1-10; one more call is rejected and staff mark the ticket no-show */
+  waitlistMaxCalls: number;
 };
+
+export type OwnerServiceSettingsUpdate = Pick<
+  RestaurantServiceSettings,
+  "preOrderMinSubtotal" | "waitlistQueuePrefix" | "waitlistMaxCalls"
+>;
 
 async function put<T>(path: string, body: unknown) {
   const csrf = await getCsrfToken();
@@ -39,9 +50,10 @@ export function getOwnerServiceSettings(signal?: AbortSignal) {
   });
 }
 
-/** Owners may only change the minimum subtotal; enabling stays with System Admin. */
-export function updateOwnerServiceSettings(preOrderMinSubtotal: number | null) {
-  return put<RestaurantServiceSettings>(apiEndpoints.ownerServiceSettings, {
-    preOrderMinSubtotal,
-  });
+/**
+ * Owners change the minimum subtotal and the waitlist prefix / max calls; enabling stays with System Admin.
+ * Always send every field: a null preOrderMinSubtotal clears the minimum on the server.
+ */
+export function updateOwnerServiceSettings(settings: OwnerServiceSettingsUpdate) {
+  return put<RestaurantServiceSettings>(apiEndpoints.ownerServiceSettings, settings);
 }

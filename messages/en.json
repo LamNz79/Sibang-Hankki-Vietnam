@@ -284,7 +284,8 @@
     "comingSoon": "Coming soon",
     "recentVisit": "Recent visit",
     "completed": "Completed",
-    "coupons": "My coupons"
+    "coupons": "My coupons",
+    "waitlist": "Waitlist"
   },
   "ReservationQr": {
     "home": {
@@ -1743,7 +1744,10 @@
         "saved": "Service settings saved.",
         "saveError": "Unable to save service settings.",
         "gateBlocked": "Add at least one available menu item before enabling pre-order.",
-        "loadError": "Unable to load service settings."
+        "loadError": "Unable to load service settings.",
+        "waitlist": "On-site waitlist",
+        "waitlistDescription": "Guests take a number on the restaurant's tablet and are called in the app.",
+        "waitlistGateBlocked": "The restaurant must be approved and have business hours before the waitlist can be turned on."
       }
     },
     "reservations": {
@@ -1930,11 +1934,34 @@
       "changeMethod": "Change method",
       "phoneLabel": "Phone number",
       "phonePlaceholder": "Enter phone number",
-      "qrScanned": "Member QR scanned (demo)",
+      "qrScanned": "Member QR scanned",
       "partySize": "Party size",
       "confirm": "Confirm and get number",
       "startAnother": "Start another registration",
-      "registerError": "Could not register. Please try again."
+      "registerError": "Could not register. Please try again.",
+      "joinTitle": "How would you like to join?",
+      "scanAgain": "Scan again",
+      "alreadyQueued": "This guest already has an active ticket today.",
+      "tokenInvalid": "This QR code has expired. Ask the guest to open their QR again.",
+      "disabled": "The waitlist is not open right now.",
+      "invalidRequest": "Check the phone number (8-15 digits) and party size (1-20).",
+      "disabledTitle": "Waitlist is off",
+      "disabledDescription": "This restaurant's waitlist is not turned on. Contact Sibang Hankki to enable it.",
+      "scanner": {
+        "cameraLabel": "Member QR scanner camera",
+        "hint": "Open the camera and point it at the QR code in the guest's app.",
+        "scanning": "Hold the QR code inside the camera view.",
+        "start": "Open camera",
+        "retry": "Try again",
+        "issue": {
+          "insecure": "The camera needs the HTTPS address of this page.",
+          "unsupported": "This browser does not provide camera access. Open the page in Safari or Chrome.",
+          "denied": "Camera access was blocked. Allow camera access for this site, then try again.",
+          "missing": "No camera was found on this device.",
+          "busy": "The camera is busy. Close other apps using it and try again.",
+          "unavailable": "The camera could not start. Try again, or register by phone number."
+        }
+      }
     },
     "ticket": {
       "title": "Your waiting ticket",
@@ -1947,13 +1974,66 @@
       "queueNumber": "Your queue number",
       "guests": "{count, plural, one {# guest} other {# guests}}",
       "viewRestaurant": "View restaurant",
-      "mockNotice": "Demo ticket - live notifications are not connected.",
       "closed": "Finished",
       "closedTitle": "This ticket is closed",
       "closedHint": "Thank you for visiting.",
-      "notFound": "Waitlist ticket not found."
+      "notFound": "Waitlist ticket not found.",
+      "partiesAhead": "{count, plural, =0 {You are next} one {# party ahead of you} other {# parties ahead of you}}",
+      "cancel": "Cancel my ticket",
+      "cancelTitle": "Cancel this ticket?",
+      "cancelDescription": "Ticket {number} will leave the queue. You would need to register again at the restaurant.",
+      "keep": "Keep ticket",
+      "cancelConfirm": "Cancel ticket",
+      "cancelError": "Could not cancel the ticket. Please try again.",
+      "refreshNotice": "This page refreshes on its own while you wait.",
+      "venueWaitingHint": "Staff will call your number. Members also see it in the app."
     },
-    "loadError": "Could not load the waitlist. Please try again."
+    "loadError": "Could not load the waitlist. Please try again.",
+    "signIn": "Sign in to see your member QR and waiting tickets.",
+    "signInAction": "Sign in",
+    "mine": {
+      "title": "Waitlist",
+      "qrTitle": "My member QR",
+      "qrDescription": "Show this QR to the restaurant's waitlist tablet to take a number without typing your phone number.",
+      "showQr": "Show my QR",
+      "qrRefresh": "The code changes every 2 minutes for your security.",
+      "qrRetry": "Could not create the QR. Try again",
+      "activeTitle": "Active tickets",
+      "empty": "No active ticket. Register on the restaurant's tablet with your phone number or member QR."
+    },
+    "staff": {
+      "title": "Waitlist",
+      "eyebrow": "{waiting, plural, =0 {No one waiting} one {# party in queue} other {# parties in queue}}",
+      "loadError": "Could not load the waitlist. Please try again.",
+      "disabledTitle": "Waitlist is off",
+      "disabledDescription": "Guests cannot join until Sibang Hankki turns the waitlist on for this restaurant.",
+      "openTablet": "Open the guest sign-up tablet",
+      "empty": "No one is waiting right now.",
+      "closedTitle": "Done today",
+      "cancelTitle": "Cancel this ticket?",
+      "cancelDescription": "Ticket {number} will be removed from the queue.",
+      "keep": "Keep",
+      "actions": {
+        "call": "Call",
+        "callAgain": "Call again",
+        "seat": "Seat",
+        "no-show": "No-show",
+        "cancel": "Cancel ticket"
+      },
+      "maxCallsReached": "This ticket has been called the maximum number of times. Mark it as a no-show.",
+      "changedElsewhere": "This ticket was changed on another device. The list is refreshed.",
+      "actionError": "Could not update the ticket. Please try again.",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "status": {
+        "WAITING": "Waiting",
+        "CALLED": "Called",
+        "SEATED": "Seated",
+        "CANCELLED": "Cancelled",
+        "NO_SHOW": "No-show"
+      },
+      "waited": "Waiting {minutes} min",
+      "calls": "Called {count}/{max}"
+    }
   },
   "Navigation": {
     "back": "Go back",
@@ -1969,7 +2049,8 @@
       "checkIn": "Check-in",
       "guests": "Guests",
       "marketing": "Marketing",
-      "settings": "Settings"
+      "settings": "Settings",
+      "waitlist": "Waitlist"
     },
     "workspaceSwitcher": {
       "title": "Switch workspace",
@@ -2083,6 +2164,22 @@
         "saved": "Pre-order settings saved.",
         "saveError": "Unable to save pre-order settings.",
         "loadError": "Unable to load pre-order settings."
+      },
+      "waitlist": {
+        "title": "Waitlist",
+        "enabled": "On",
+        "disabled": "Off",
+        "enabledDescription": "Guests take a number on your tablet and staff call them from the Waitlist tab.",
+        "disabledDescription": "The waitlist is not enabled for this restaurant. Contact Sibang Hankki to turn it on.",
+        "prefix": "Queue number prefix",
+        "prefixDescription": "1-4 letters. Numbers look like {example} and restart every day.",
+        "prefixError": "Use 1-4 letters A-Z.",
+        "maxCalls": "Maximum calls per ticket",
+        "maxCallsDescription": "After this many calls, staff mark the ticket as a no-show.",
+        "save": "Save waitlist settings",
+        "saved": "Waitlist settings saved.",
+        "saveError": "Unable to save waitlist settings.",
+        "loadError": "Unable to load waitlist settings."
       }
     },
     "bookingSlotsModal": {

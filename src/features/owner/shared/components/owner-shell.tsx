@@ -14,6 +14,7 @@ import {
 import {
   IconChevronLeft,
   IconHomeStats,
+  IconListNumbers,
   IconQrcode,
   IconSettings,
   IconUsers,
@@ -40,6 +41,12 @@ const navigation = [
     href: "/owner/check-in",
     labelKey: "checkIn",
     icon: IconQrcode,
+    ownerOnly: false,
+  },
+  {
+    href: "/owner/waitlist",
+    labelKey: "waitlist",
+    icon: IconListNumbers,
     ownerOnly: false,
   },
   {

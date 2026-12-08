@@ -9,7 +9,7 @@ const statuses: Record<WaitlistStatusCode, WaitlistStatus> = {
   NO_SHOW: "closed",
 };
 
-/** API record -> UI domain model. The only place that knows the wire format. */
+/** API record -> customer ticket. */
 export function mapWaitlistEntryRecord(record: WaitlistEntryRecord): WaitlistTicket {
   return {
     id: record.id,
@@ -18,5 +18,6 @@ export function mapWaitlistEntryRecord(record: WaitlistEntryRecord): WaitlistTic
     restaurantName: record.restaurant.name,
     restaurantSlug: record.restaurant.slug,
     status: statuses[record.status],
+    partiesAhead: record.partiesAhead,
   };
 }
