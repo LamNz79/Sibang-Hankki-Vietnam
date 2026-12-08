@@ -29,9 +29,12 @@ export function SystemAdminRestaurantServicesPanel({ id }: { id: string }) {
       notifications.show({ color: "teal", message: t("saved") });
     },
   });
-  // 409/422 from the activation gate: the restaurant has no available menu yet.
-  const gateBlocked = mutation.error instanceof ApiError
-    && (mutation.error.status === 409 || mutation.error.status === 422);
+  // 409 from an activation gate; the body code says which service was blocked.
+  const errorBody = mutation.error instanceof ApiError ? mutation.error.body : undefined;
+  const errorCode = typeof errorBody === "object" && errorBody !== null && "code" in errorBody ? errorBody.code : null;
+  const errorKey = errorCode === "WAITLIST_ACTIVATION_GATE"
+    ? "waitlistGateBlocked"
+    : errorCode === "PRE_ORDER_NO_AVAILABLE_MENU" ? "gateBlocked" : "saveError";
 
   if (query.isPending) return <Group justify="center"><Loader /></Group>;
   if (query.isError) return <Alert color="red" title={t("loadError")} />;
@@ -55,8 +58,15 @@ export function SystemAdminRestaurantServicesPanel({ id }: { id: string }) {
             preOrderMode: event.currentTarget.checked ? "PAY_AT_RESTAURANT" : "DISABLED",
           })}
         />
+        <Switch
+          label={t("waitlist")}
+          description={t("waitlistDescription")}
+          checked={settings.waitlistEnabled}
+          disabled={mutation.isPending}
+          onChange={(event) => mutation.mutate({ ...settings, waitlistEnabled: event.currentTarget.checked })}
+        />
         {mutation.isError ? (
-          <Alert color="red">{gateBlocked ? t("gateBlocked") : t("saveError")}</Alert>
+          <Alert color="red">{t(errorKey)}</Alert>
         ) : null}
       </Stack>
     </Card>

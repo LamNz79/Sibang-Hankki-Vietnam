@@ -1,27 +1,54 @@
 import { describe, expect, it } from "vitest";
-import { demoWaitlistApi } from "../data/demo-waitlist-api";
+import { ApiError } from "@/lib/api/client";
+import type { WaitlistEntryRecord } from "../data/contract";
+import { waitlistErrorCode } from "../data/waitlist-api";
 import { mapWaitlistEntryRecord } from "../data/waitlist-records";
-import { formatQueueNumber } from "./waitlist";
+import { staffActions } from "./waitlist";
 
-describe("formatQueueNumber", () => {
-  it("formats queue numbers like A-018", () => {
-    expect(formatQueueNumber(18)).toBe("A-018");
-    expect(formatQueueNumber(1234)).toBe("A-1234");
+const record: WaitlistEntryRecord = {
+  id: "e1",
+  restaurant: { id: "r1", slug: "anan-saigon", name: "Anan Saigon" },
+  queueNumber: "A-018",
+  partySize: 2,
+  registrationMethod: "MEMBER_QR",
+  status: "CALLED",
+  createdAt: "2026-12-08T11:40:00Z",
+  calledAt: "2026-12-08T12:02:00Z",
+  partiesAhead: 0,
+};
+
+describe("waitlist records", () => {
+  it("maps wire statuses, closing seated/cancelled/no-show tickets", () => {
+    expect(mapWaitlistEntryRecord(record)).toMatchObject({ status: "called", queueNumber: "A-018", restaurantSlug: "anan-saigon" });
+    expect(mapWaitlistEntryRecord({ ...record, status: "WAITING", partiesAhead: 3 })).toMatchObject({ status: "waiting", partiesAhead: 3 });
+    for (const status of ["SEATED", "CANCELLED", "NO_SHOW"] as const) {
+      expect(mapWaitlistEntryRecord({ ...record, status }).status).toBe("closed");
+    }
   });
 });
 
-describe("waitlist records", () => {
-  it("maps wire statuses, closing seated/cancelled/no-show tickets", async () => {
-    const record = (await demoWaitlistApi.getMyEntry("demo-called"))!;
-    expect(mapWaitlistEntryRecord(record)).toMatchObject({ status: "called", queueNumber: "A-018", restaurantSlug: "anan-saigon" });
-    expect(mapWaitlistEntryRecord({ ...record, status: "NO_SHOW" }).status).toBe("closed");
+describe("staffActions", () => {
+  it("offers call, seat and cancel while waiting, and no-show only after a call", () => {
+    expect(staffActions("WAITING", 0, 3)).toEqual(["call", "seat", "cancel"]);
+    expect(staffActions("CALLED", 1, 3)).toEqual(["call", "seat", "no-show", "cancel"]);
   });
 
-  it("demo registration issues increasing queue numbers", async () => {
-    const first = await demoWaitlistApi.register("anan-saigon", { idempotencyKey: "k1", partySize: 2, method: "PHONE", phone: "0901234567" });
-    const second = await demoWaitlistApi.register("anan-saigon", { idempotencyKey: "k2", partySize: 3, method: "MEMBER_QR", memberToken: "t" });
-    expect(first.queueNumber).toBe("A-018");
-    expect(second.queueNumber).toBe("A-019");
-    expect(await demoWaitlistApi.getMyEntry("k2")).toMatchObject({ status: "WAITING", partySize: 3 });
+  it("drops call once the restaurant's max calls is reached", () => {
+    expect(staffActions("CALLED", 3, 3)).toEqual(["seat", "no-show", "cancel"]);
+  });
+
+  it("offers nothing on closed entries", () => {
+    expect(staffActions("SEATED", 1, 3)).toEqual([]);
+    expect(staffActions("NO_SHOW", 3, 3)).toEqual([]);
+    expect(staffActions("CANCELLED", 0, 3)).toEqual([]);
+  });
+});
+
+describe("waitlistErrorCode", () => {
+  it("reads WAITLIST_* codes from an ApiError body and ignores everything else", () => {
+    expect(waitlistErrorCode(new ApiError(409, "409", { code: "WAITLIST_ALREADY_QUEUED" }))).toBe("WAITLIST_ALREADY_QUEUED");
+    expect(waitlistErrorCode(new ApiError(409, "409", { code: "PRE_ORDER_NO_AVAILABLE_MENU" }))).toBeNull();
+    expect(waitlistErrorCode(new ApiError(500, "500"))).toBeNull();
+    expect(waitlistErrorCode(new Error("offline"))).toBeNull();
   });
 });

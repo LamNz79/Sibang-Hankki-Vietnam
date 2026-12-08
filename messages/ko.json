@@ -284,7 +284,8 @@
     "comingSoon": "준비 중",
     "recentVisit": "최근 방문",
     "completed": "완료",
-    "coupons": "내 쿠폰"
+    "coupons": "내 쿠폰",
+    "waitlist": "대기"
   },
   "ReservationQr": {
     "home": {
@@ -1743,7 +1744,10 @@
         "saved": "서비스 설정이 저장되었습니다.",
         "saveError": "서비스 설정을 저장할 수 없습니다.",
         "gateBlocked": "사전 주문을 켜기 전에 판매 중인 메뉴를 하나 이상 추가하세요.",
-        "loadError": "서비스 설정을 불러올 수 없습니다."
+        "loadError": "서비스 설정을 불러올 수 없습니다.",
+        "waitlist": "현장 대기",
+        "waitlistDescription": "고객이 레스토랑 태블릿에서 번호를 받고 앱으로 호출됩니다.",
+        "waitlistGateBlocked": "레스토랑이 승인되고 영업시간이 등록되어야 대기 기능을 켤 수 있습니다."
       }
     },
     "reservations": {
@@ -1930,11 +1934,34 @@
       "changeMethod": "방법 변경",
       "phoneLabel": "전화번호",
       "phonePlaceholder": "전화번호 입력",
-      "qrScanned": "회원 QR 스캔 완료 (데모)",
+      "qrScanned": "회원 QR 스캔 완료",
       "partySize": "인원",
       "confirm": "확인하고 번호 받기",
       "startAnother": "다른 등록 시작",
-      "registerError": "등록하지 못했습니다. 다시 시도해 주세요."
+      "registerError": "등록하지 못했습니다. 다시 시도해 주세요.",
+      "joinTitle": "어떤 방법으로 등록하시겠어요?",
+      "scanAgain": "다시 스캔",
+      "alreadyQueued": "이 고객은 오늘 이미 대기표가 있습니다.",
+      "tokenInvalid": "QR 코드가 만료되었습니다. 고객에게 QR을 다시 열어 달라고 요청하세요.",
+      "disabled": "현재 대기 등록을 받지 않습니다.",
+      "invalidRequest": "전화번호(8-15자리)와 인원(1-20명)을 확인하세요.",
+      "disabledTitle": "대기 기능 꺼짐",
+      "disabledDescription": "이 레스토랑은 대기 기능이 켜져 있지 않습니다. 활성화하려면 Sibang Hankki에 문의하세요.",
+      "scanner": {
+        "cameraLabel": "회원 QR 스캐너 카메라",
+        "hint": "카메라를 열고 고객 앱의 QR 코드를 비춰 주세요.",
+        "scanning": "QR 코드를 카메라 화면 안에 맞춰 주세요.",
+        "start": "카메라 열기",
+        "retry": "다시 시도",
+        "issue": {
+          "insecure": "카메라를 사용하려면 이 페이지의 HTTPS 주소가 필요합니다.",
+          "unsupported": "이 브라우저는 카메라를 지원하지 않습니다. Safari 또는 Chrome에서 여세요.",
+          "denied": "카메라 권한이 차단되었습니다. 이 사이트의 카메라를 허용한 뒤 다시 시도하세요.",
+          "missing": "이 기기에서 카메라를 찾을 수 없습니다.",
+          "busy": "카메라가 사용 중입니다. 카메라를 쓰는 다른 앱을 닫고 다시 시도하세요.",
+          "unavailable": "카메라를 시작할 수 없습니다. 다시 시도하거나 전화번호로 등록하세요."
+        }
+      }
     },
     "ticket": {
       "title": "나의 대기표",
@@ -1947,13 +1974,66 @@
       "queueNumber": "대기 번호",
       "guests": "{count}명",
       "viewRestaurant": "레스토랑 보기",
-      "mockNotice": "데모 대기표 - 실시간 알림은 연결되지 않았습니다.",
       "closed": "종료",
       "closedTitle": "종료된 대기표입니다",
       "closedHint": "방문해 주셔서 감사합니다.",
-      "notFound": "대기표를 찾을 수 없습니다."
+      "notFound": "대기표를 찾을 수 없습니다.",
+      "partiesAhead": "{count, plural, =0 {다음 차례입니다} other {앞에 #팀 대기 중}}",
+      "cancel": "대기 취소",
+      "cancelTitle": "대기표를 취소할까요?",
+      "cancelDescription": "{number}번 대기표가 대기열에서 빠집니다. 다시 대기하려면 레스토랑에서 새로 등록해야 합니다.",
+      "keep": "유지",
+      "cancelConfirm": "대기 취소",
+      "cancelError": "대기표를 취소하지 못했습니다. 다시 시도해 주세요.",
+      "refreshNotice": "대기하는 동안 이 화면은 자동으로 새로고침됩니다.",
+      "venueWaitingHint": "직원이 번호를 호출합니다. 회원은 앱에서도 확인할 수 있습니다."
     },
-    "loadError": "대기 정보를 불러오지 못했습니다. 다시 시도해 주세요."
+    "loadError": "대기 정보를 불러오지 못했습니다. 다시 시도해 주세요.",
+    "signIn": "로그인하면 회원 QR과 대기표를 볼 수 있습니다.",
+    "signInAction": "로그인",
+    "mine": {
+      "title": "대기",
+      "qrTitle": "내 회원 QR",
+      "qrDescription": "레스토랑 대기 태블릿에 이 QR을 보여 주면 전화번호 입력 없이 번호를 받을 수 있습니다.",
+      "showQr": "내 QR 보기",
+      "qrRefresh": "보안을 위해 코드는 2분마다 바뀝니다.",
+      "qrRetry": "QR을 만들지 못했습니다. 다시 시도",
+      "activeTitle": "진행 중인 대기표",
+      "empty": "진행 중인 대기표가 없습니다. 레스토랑 태블릿에서 전화번호나 회원 QR로 등록하세요."
+    },
+    "staff": {
+      "title": "대기",
+      "eyebrow": "{waiting, plural, =0 {대기 중인 팀 없음} other {대기 중 #팀}}",
+      "loadError": "대기 정보를 불러오지 못했습니다. 다시 시도해 주세요.",
+      "disabledTitle": "대기 기능 꺼짐",
+      "disabledDescription": "Sibang Hankki가 이 레스토랑의 대기 기능을 켜야 고객이 등록할 수 있습니다.",
+      "openTablet": "고객 등록 태블릿 화면 열기",
+      "empty": "지금 대기 중인 고객이 없습니다.",
+      "closedTitle": "오늘 완료",
+      "cancelTitle": "대기표를 취소할까요?",
+      "cancelDescription": "{number}번 대기표가 대기열에서 삭제됩니다.",
+      "keep": "유지",
+      "actions": {
+        "call": "호출",
+        "callAgain": "다시 호출",
+        "seat": "착석",
+        "no-show": "노쇼",
+        "cancel": "대기 취소"
+      },
+      "maxCallsReached": "최대 호출 횟수에 도달했습니다. 노쇼로 처리하세요.",
+      "changedElsewhere": "다른 기기에서 대기표가 변경되었습니다. 목록을 새로고침했습니다.",
+      "actionError": "대기표를 업데이트하지 못했습니다. 다시 시도해 주세요.",
+      "guests": "{count}명",
+      "status": {
+        "WAITING": "대기 중",
+        "CALLED": "호출됨",
+        "SEATED": "착석",
+        "CANCELLED": "취소됨",
+        "NO_SHOW": "노쇼"
+      },
+      "waited": "{minutes}분 대기",
+      "calls": "호출 {count}/{max}"
+    }
   },
   "Navigation": {
     "back": "뒤로 가기",
@@ -1969,7 +2049,8 @@
       "checkIn": "체크인",
       "guests": "고객",
       "marketing": "마케팅",
-      "settings": "설정"
+      "settings": "설정",
+      "waitlist": "대기"
     },
     "workspaceSwitcher": {
       "title": "워크스페이스 전환",
@@ -2083,6 +2164,22 @@
         "saved": "사전 주문 설정이 저장되었습니다.",
         "saveError": "사전 주문 설정을 저장할 수 없습니다.",
         "loadError": "사전 주문 설정을 불러올 수 없습니다."
+      },
+      "waitlist": {
+        "title": "현장 대기",
+        "enabled": "사용 중",
+        "disabled": "사용 안 함",
+        "enabledDescription": "고객은 태블릿에서 번호를 받고, 직원은 대기 탭에서 고객을 호출합니다.",
+        "disabledDescription": "이 레스토랑은 대기 기능이 활성화되지 않았습니다. 활성화하려면 Sibang Hankki에 문의하세요.",
+        "prefix": "대기 번호 접두사",
+        "prefixDescription": "영문 1-4자. 번호는 {example} 형식이며 매일 새로 시작합니다.",
+        "prefixError": "A-Z 영문 1-4자를 사용하세요.",
+        "maxCalls": "대기표당 최대 호출 횟수",
+        "maxCallsDescription": "이 횟수만큼 호출한 뒤에는 직원이 노쇼로 처리합니다.",
+        "save": "대기 설정 저장",
+        "saved": "대기 설정이 저장되었습니다.",
+        "saveError": "대기 설정을 저장할 수 없습니다.",
+        "loadError": "대기 설정을 불러올 수 없습니다."
       }
     },
     "bookingSlotsModal": {

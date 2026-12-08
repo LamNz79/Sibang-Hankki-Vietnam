@@ -50,6 +50,17 @@ export const apiEndpoints = {
   customerFavorites: "/api/customer/favorites",
   customerFavorite: (slug: string) =>
     `/api/customer/favorites/${seg(slug)}`,
+  customerMemberToken: "/api/customer/member-token",
+  customerWaitlistEntries: "/api/customer/waitlist/entries",
+  customerWaitlistEntry: (id: string) => `/api/customer/waitlist/entries/${seg(id)}`,
+  cancelCustomerWaitlistEntry: (id: string) =>
+    `/api/customer/waitlist/entries/${seg(id)}/cancel`,
+  venueWaitlist: (slug: string) => `/api/venue/restaurants/${seg(slug)}/waitlist`,
+  venueWaitlistEntries: (slug: string) =>
+    `/api/venue/restaurants/${seg(slug)}/waitlist/entries`,
+  ownerWaitlist: "/api/owner/waitlist",
+  ownerWaitlistEntryAction: (id: string, action: "call" | "seat" | "no-show" | "cancel") =>
+    `/api/owner/waitlist/entries/${seg(id)}/${action}`,
   ownerReservations: "/api/owner/reservations",
   ownerRestaurantContext: "/api/owner/restaurant-context",
   ownerWalkIns: "/api/owner/reservations/walk-ins",

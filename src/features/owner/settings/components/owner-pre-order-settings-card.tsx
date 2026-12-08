@@ -25,7 +25,12 @@ export function OwnerPreOrderSettingsCard() {
     retry: false,
   });
   const mutation = useMutation({
-    mutationFn: updateOwnerServiceSettings,
+    mutationFn: (preOrderMinSubtotal: number | null) =>
+      updateOwnerServiceSettings({
+        preOrderMinSubtotal,
+        waitlistQueuePrefix: query.data!.waitlistQueuePrefix,
+        waitlistMaxCalls: query.data!.waitlistMaxCalls,
+      }),
     onSuccess: (settings) => {
       queryClient.setQueryData(queryKey, settings);
       setDraft(undefined);

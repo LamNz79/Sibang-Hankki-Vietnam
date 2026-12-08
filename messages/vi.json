@@ -284,7 +284,8 @@
     "comingSoon": "Sắp ra mắt",
     "recentVisit": "Lần ghé gần đây",
     "completed": "Đã hoàn tất",
-    "coupons": "Coupon của tôi"
+    "coupons": "Coupon của tôi",
+    "waitlist": "Hàng chờ"
   },
   "ReservationQr": {
     "home": {
@@ -1743,7 +1744,10 @@
         "saved": "Đã lưu cài đặt dịch vụ.",
         "saveError": "Không thể lưu cài đặt dịch vụ.",
         "gateBlocked": "Cần có ít nhất một món đang bán trước khi bật đặt món trước.",
-        "loadError": "Không thể tải cài đặt dịch vụ."
+        "loadError": "Không thể tải cài đặt dịch vụ.",
+        "waitlist": "Hàng chờ tại quán",
+        "waitlistDescription": "Khách lấy số trên máy tính bảng của nhà hàng và được gọi qua app.",
+        "waitlistGateBlocked": "Nhà hàng phải được duyệt và có giờ mở cửa trước khi bật hàng chờ."
       }
     },
     "reservations": {
@@ -1930,11 +1934,34 @@
       "changeMethod": "Đổi phương thức",
       "phoneLabel": "Số điện thoại",
       "phonePlaceholder": "Nhập số điện thoại",
-      "qrScanned": "Đã quét QR thành viên (demo)",
+      "qrScanned": "Đã quét QR thành viên",
       "partySize": "Số người",
       "confirm": "Xác nhận và lấy số",
       "startAnother": "Đăng ký lượt khác",
-      "registerError": "Không đăng ký được. Vui lòng thử lại."
+      "registerError": "Không đăng ký được. Vui lòng thử lại.",
+      "joinTitle": "Bạn muốn đăng ký bằng cách nào?",
+      "scanAgain": "Quét lại",
+      "alreadyQueued": "Khách này đã có phiếu chờ hôm nay.",
+      "tokenInvalid": "Mã QR đã hết hạn. Nhờ khách mở lại QR trên app.",
+      "disabled": "Hàng chờ hiện chưa mở.",
+      "invalidRequest": "Kiểm tra số điện thoại (8-15 chữ số) và số người (1-20).",
+      "disabledTitle": "Hàng chờ đang tắt",
+      "disabledDescription": "Nhà hàng chưa bật hàng chờ. Liên hệ Sibang Hankki để bật.",
+      "scanner": {
+        "cameraLabel": "Camera quét QR thành viên",
+        "hint": "Mở camera và hướng vào mã QR trên app của khách.",
+        "scanning": "Giữ mã QR trong khung camera.",
+        "start": "Mở camera",
+        "retry": "Thử lại",
+        "issue": {
+          "insecure": "Camera cần địa chỉ HTTPS của trang này.",
+          "unsupported": "Trình duyệt này không hỗ trợ camera. Mở trang bằng Safari hoặc Chrome.",
+          "denied": "Quyền camera bị chặn. Cho phép camera cho trang này rồi thử lại.",
+          "missing": "Không tìm thấy camera trên thiết bị này.",
+          "busy": "Camera đang bận. Đóng ứng dụng khác đang dùng camera rồi thử lại.",
+          "unavailable": "Không mở được camera. Thử lại hoặc đăng ký bằng số điện thoại."
+        }
+      }
     },
     "ticket": {
       "title": "Phiếu chờ của bạn",
@@ -1947,13 +1974,66 @@
       "queueNumber": "Số thứ tự của bạn",
       "guests": "{count} khách",
       "viewRestaurant": "Xem nhà hàng",
-      "mockNotice": "Phiếu demo - thông báo thật chưa được kết nối.",
       "closed": "Đã kết thúc",
       "closedTitle": "Phiếu chờ này đã đóng",
       "closedHint": "Cảm ơn bạn đã ghé quán.",
-      "notFound": "Không tìm thấy phiếu chờ."
+      "notFound": "Không tìm thấy phiếu chờ.",
+      "partiesAhead": "{count, plural, =0 {Bạn là lượt tiếp theo} other {Còn # nhóm trước bạn}}",
+      "cancel": "Hủy phiếu chờ",
+      "cancelTitle": "Hủy phiếu chờ này?",
+      "cancelDescription": "Phiếu {number} sẽ rời hàng chờ. Bạn sẽ phải đăng ký lại tại nhà hàng.",
+      "keep": "Giữ phiếu",
+      "cancelConfirm": "Hủy phiếu",
+      "cancelError": "Không hủy được phiếu. Vui lòng thử lại.",
+      "refreshNotice": "Trang tự cập nhật trong lúc bạn chờ.",
+      "venueWaitingHint": "Nhân viên sẽ gọi số của bạn. Thành viên cũng xem được trong app."
     },
-    "loadError": "Không tải được hàng chờ. Vui lòng thử lại."
+    "loadError": "Không tải được hàng chờ. Vui lòng thử lại.",
+    "signIn": "Đăng nhập để xem QR thành viên và phiếu chờ của bạn.",
+    "signInAction": "Đăng nhập",
+    "mine": {
+      "title": "Hàng chờ",
+      "qrTitle": "QR thành viên của tôi",
+      "qrDescription": "Đưa mã QR này cho máy tính bảng của nhà hàng để lấy số mà không cần nhập số điện thoại.",
+      "showQr": "Hiện QR của tôi",
+      "qrRefresh": "Mã đổi mỗi 2 phút để bảo mật.",
+      "qrRetry": "Không tạo được QR. Thử lại",
+      "activeTitle": "Phiếu đang chờ",
+      "empty": "Chưa có phiếu chờ. Đăng ký trên máy tính bảng của nhà hàng bằng số điện thoại hoặc QR thành viên."
+    },
+    "staff": {
+      "title": "Hàng chờ",
+      "eyebrow": "{waiting, plural, =0 {Không có ai chờ} other {# nhóm trong hàng chờ}}",
+      "loadError": "Không tải được hàng chờ. Vui lòng thử lại.",
+      "disabledTitle": "Hàng chờ đang tắt",
+      "disabledDescription": "Khách chưa thể đăng ký cho đến khi Sibang Hankki bật hàng chờ cho nhà hàng.",
+      "openTablet": "Mở màn đăng ký cho khách",
+      "empty": "Hiện không có ai đang chờ.",
+      "closedTitle": "Đã xong hôm nay",
+      "cancelTitle": "Hủy phiếu chờ này?",
+      "cancelDescription": "Phiếu {number} sẽ bị xóa khỏi hàng chờ.",
+      "keep": "Giữ lại",
+      "actions": {
+        "call": "Gọi",
+        "callAgain": "Gọi lại",
+        "seat": "Xếp bàn",
+        "no-show": "Vắng mặt",
+        "cancel": "Hủy phiếu"
+      },
+      "maxCallsReached": "Phiếu đã được gọi tối đa số lần. Hãy đánh dấu vắng mặt.",
+      "changedElsewhere": "Phiếu vừa được cập nhật trên thiết bị khác. Danh sách đã được làm mới.",
+      "actionError": "Không cập nhật được phiếu. Vui lòng thử lại.",
+      "guests": "{count} khách",
+      "status": {
+        "WAITING": "Đang chờ",
+        "CALLED": "Đã gọi",
+        "SEATED": "Đã xếp bàn",
+        "CANCELLED": "Đã hủy",
+        "NO_SHOW": "Vắng mặt"
+      },
+      "waited": "Đã chờ {minutes} phút",
+      "calls": "Đã gọi {count}/{max}"
+    }
   },
   "Navigation": {
     "back": "Quay lại",
@@ -1969,7 +2049,8 @@
       "checkIn": "Nhận khách",
       "guests": "Khách",
       "marketing": "Tiếp thị",
-      "settings": "Cài đặt"
+      "settings": "Cài đặt",
+      "waitlist": "Hàng chờ"
     },
     "workspaceSwitcher": {
       "title": "Chuyển khu vực",
@@ -2083,6 +2164,22 @@
         "saved": "Đã lưu cài đặt đặt món.",
         "saveError": "Không thể lưu cài đặt đặt món.",
         "loadError": "Không thể tải cài đặt đặt món."
+      },
+      "waitlist": {
+        "title": "Hàng chờ",
+        "enabled": "Đang bật",
+        "disabled": "Đang tắt",
+        "enabledDescription": "Khách lấy số trên máy tính bảng, nhân viên gọi khách ở tab Hàng chờ.",
+        "disabledDescription": "Nhà hàng chưa bật hàng chờ. Liên hệ Sibang Hankki để bật.",
+        "prefix": "Tiền tố số thứ tự",
+        "prefixDescription": "1-4 chữ cái. Số có dạng {example} và bắt đầu lại mỗi ngày.",
+        "prefixError": "Dùng 1-4 chữ cái A-Z.",
+        "maxCalls": "Số lần gọi tối đa mỗi phiếu",
+        "maxCallsDescription": "Sau số lần gọi này, nhân viên đánh dấu phiếu là vắng mặt.",
+        "save": "Lưu cài đặt hàng chờ",
+        "saved": "Đã lưu cài đặt hàng chờ.",
+        "saveError": "Không thể lưu cài đặt hàng chờ.",
+        "loadError": "Không thể tải cài đặt hàng chờ."
       }
     },
     "bookingSlotsModal": {

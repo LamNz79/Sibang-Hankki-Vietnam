@@ -30,6 +30,7 @@ import {
   IconLogout,
   IconMap2,
   IconSettings,
+  IconListNumbers,
   IconTicket,
 } from "@tabler/icons-react";
 import type { Icon } from "@tabler/icons-react";
@@ -276,6 +277,12 @@ export function AccountScreen() {
           icon={IconHeart}
           label={t("savedRestaurants")}
           meta={t("savedCount", { count: savedRestaurants.slugs.length })}
+        />
+        <Box h={1} ml={32} bg={uiColors.border} />
+        <AccountMenuItem
+          href="/waitlist"
+          icon={IconListNumbers}
+          label={t("waitlist")}
         />
         <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem

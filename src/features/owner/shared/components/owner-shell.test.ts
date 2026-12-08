@@ -6,4 +6,9 @@ describe("owner mobile navigation", () => {
     expect(getOwnerNavigation("STAFF").map(({ href }) => href)).not.toContain("/owner/settings");
     expect(getOwnerNavigation("OWNER").map(({ href }) => href)).toContain("/owner/settings");
   });
+
+  it("shows the waitlist queue to owners and staff", () => {
+    expect(getOwnerNavigation("STAFF").map(({ href }) => href)).toContain("/owner/waitlist");
+    expect(getOwnerNavigation("OWNER").map(({ href }) => href)).toContain("/owner/waitlist");
+  });
 });
