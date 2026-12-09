@@ -2459,6 +2459,12 @@
       "ACCEPTED": "Accepted",
       "DECLINED": "Declined",
       "CANCELLED": "Cancelled"
+    },
+    "coupon": {
+      "discount": "Coupon discount (estimated)",
+      "estimatedTotal": "Estimated after discount",
+      "belowMinSpend": "Coupon \"{title}\" needs a bill of at least {amount}.",
+      "note": "The final discount is calculated on the actual bill at check-in."
     }
   }
 }

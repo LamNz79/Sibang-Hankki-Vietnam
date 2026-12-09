@@ -2459,6 +2459,12 @@
       "ACCEPTED": "수락됨",
       "DECLINED": "거절됨",
       "CANCELLED": "취소됨"
+    },
+    "coupon": {
+      "discount": "쿠폰 할인 (예상)",
+      "estimatedTotal": "할인 후 예상 금액",
+      "belowMinSpend": "쿠폰 \"{title}\"은(는) {amount} 이상 결제 시 적용됩니다.",
+      "note": "최종 할인 금액은 체크인 시 실제 계산서 기준으로 계산됩니다."
     }
   }
 }

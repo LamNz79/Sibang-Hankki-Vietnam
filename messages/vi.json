@@ -2459,6 +2459,12 @@
       "ACCEPTED": "Đã chấp nhận",
       "DECLINED": "Đã từ chối",
       "CANCELLED": "Đã hủy"
+    },
+    "coupon": {
+      "discount": "Giảm từ coupon (dự kiến)",
+      "estimatedTotal": "Ước tính sau giảm",
+      "belowMinSpend": "Coupon \"{title}\" cần hóa đơn từ {amount} để áp dụng.",
+      "note": "Số tiền giảm cuối cùng được tính trên hóa đơn thực tế khi check-in."
     }
   }
 }
