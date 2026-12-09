@@ -19,6 +19,8 @@ const getBaseUrl = () =>
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${getBaseUrl()}${path}`, {
     ...init,
+    // A hung backend must not hold a server render (or a click) forever.
+    signal: init?.signal ?? AbortSignal.timeout(10_000),
     headers: {
       Accept: "application/json",
       ...(init?.body ? { "Content-Type": "application/json" } : {}),

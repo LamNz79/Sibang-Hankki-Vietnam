@@ -19,7 +19,7 @@ async function getSessionUser() {
   const cookieHeader = (await cookies()).toString();
   const response = await fetch(
     `${process.env.API_BASE_URL ?? "http://localhost:8080"}${apiEndpoints.authMe}`,
-    { cache: "no-store", headers: { cookie: cookieHeader } },
+    { cache: "no-store", headers: { cookie: cookieHeader }, signal: AbortSignal.timeout(10_000) },
   ).catch(() => null);
 
   if (!response?.ok) return null;

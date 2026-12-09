@@ -23,7 +23,7 @@ describe("customer profile API", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/customer/profile", {
       cache: "no-store",
       headers: { Accept: "application/json" },
-      signal: undefined,
+      signal: expect.any(AbortSignal),
     });
   });
 
@@ -45,6 +45,7 @@ describe("customer profile API", () => {
       "/api/customer/profile",
       {
         method: "PUT",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",

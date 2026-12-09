@@ -2466,5 +2466,13 @@
       "belowMinSpend": "Coupon \"{title}\" needs a bill of at least {amount}.",
       "note": "The final discount is calculated on the actual bill at check-in."
     }
+  },
+  "Errors": {
+    "title": "Something went wrong",
+    "description": "We could not load this page. Please try again.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This page does not exist or has moved."
   }
 }

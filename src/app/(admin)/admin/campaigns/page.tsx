@@ -1,7 +1,6 @@
-import { AdminCampaignsScreen } from "@/features/admin";
-import { requireRestaurantOwner } from "@/features/auth/data/server-session";
+import { notFound } from "next/navigation";
 
-export default async function AdminCampaignsPage() {
-  await requireRestaurantOwner();
-  return <AdminCampaignsScreen />;
+// shortcut: AdminCampaignsScreen is hard-coded demo data, so the route is closed; reopen it once a real API backs the screen.
+export default function AdminCampaignsPage() {
+  notFound();
 }
