@@ -65,6 +65,13 @@ export function SystemAdminRestaurantServicesPanel({ id }: { id: string }) {
           disabled={mutation.isPending}
           onChange={(event) => mutation.mutate({ ...settings, waitlistEnabled: event.currentTarget.checked })}
         />
+        <Switch
+          label={t("platformCoupons")}
+          description={t("platformCouponsDescription")}
+          checked={settings.platformCouponsEnabled}
+          disabled={mutation.isPending}
+          onChange={(event) => mutation.mutate({ ...settings, platformCouponsEnabled: event.currentTarget.checked })}
+        />
         {mutation.isError ? (
           <Alert color="red">{t(errorKey)}</Alert>
         ) : null}

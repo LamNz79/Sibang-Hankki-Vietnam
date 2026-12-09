@@ -1,3 +1,5 @@
+import type { ReservationCouponRecord } from "@/features/coupons/data/contract";
+
 // shortcut: owner reservation responses do not expose the restaurant threshold yet.
 export const LARGE_PARTY_THRESHOLD = 10;
 
@@ -94,6 +96,8 @@ export interface CustomerReservation {
   /** Guest note about the pre-order (free text). */
   preOrder?: string;
   menuPreOrder?: ReservationPreOrder;
+  /** Coupon attached to an account reservation (APPLIED, or CONFIRMED at check-in). */
+  coupon?: ReservationCouponRecord;
   specialRequest?: string;
   customerAction?: ReservationCustomerAction;
   createdAt: string;

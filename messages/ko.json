@@ -1397,7 +1397,8 @@
         "reservations": "예약",
         "assignments": "레스토랑 권한",
         "homeContent": "홈페이지 콘텐츠",
-        "preferences": "개인 설정"
+        "preferences": "개인 설정",
+        "coupons": "쿠폰"
       }
     },
     "dashboard": {
@@ -1747,7 +1748,9 @@
         "loadError": "서비스 설정을 불러올 수 없습니다.",
         "waitlist": "현장 대기",
         "waitlistDescription": "고객이 레스토랑 태블릿에서 번호를 받고 앱으로 호출됩니다.",
-        "waitlistGateBlocked": "레스토랑이 승인되고 영업시간이 등록되어야 대기 기능을 켤 수 있습니다."
+        "waitlistGateBlocked": "레스토랑이 승인되고 영업시간이 등록되어야 대기 기능을 켤 수 있습니다.",
+        "platformCoupons": "Sibang 쿠폰 받기",
+        "platformCouponsDescription": "레스토랑 계약에 이 조항이 있을 때만 켜세요. Sibang이 월별 정산 보고서에 따라 할인 금액을 보전합니다."
       }
     },
     "reservations": {
@@ -2180,6 +2183,11 @@
         "saved": "대기 설정이 저장되었습니다.",
         "saveError": "대기 설정을 저장할 수 없습니다.",
         "loadError": "대기 설정을 불러올 수 없습니다."
+      },
+      "coupons": {
+        "title": "쿠폰",
+        "description": "레스토랑이 할인 금액을 부담하는 쿠폰을 만드세요. 고객은 레스토랑 페이지에서 받아 예약에 사용합니다.",
+        "manage": "쿠폰 관리"
       }
     },
     "bookingSlotsModal": {
@@ -2260,71 +2268,184 @@
     "wallet": {
       "title": "내 쿠폰",
       "available": "사용 가능 {count}",
-      "used": "사용 완료",
-      "expired": "기간 만료",
-      "empty": "쿠폰이 없습니다."
+      "used": "사용함",
+      "expired": "만료",
+      "empty": "아직 쿠폰이 없습니다.",
+      "browse": "레스토랑 쿠폰 찾기"
     },
-    "kind": {
-      "restaurant": "레스토랑",
-      "birthday": "생일",
-      "shop": "샵"
+    "funder": {
+      "restaurant": "레스토랑 쿠폰",
+      "platform": "Sibang 쿠폰"
     },
     "scope": {
-      "shop": "샵 구매 전용",
-      "dineIn": "지정 레스토랑 매장 식사"
+      "platform": "Sibang 쿠폰을 받는 레스토랑"
+    },
+    "discount": {
+      "amount": "{amount} 할인",
+      "percent": "{value}% 할인"
     },
     "condition": {
       "minSpend": "{amount} 이상 결제 시",
-      "maxDiscount": "최대 할인 {amount}"
+      "maxDiscount": "최대 {amount} 할인"
     },
     "validUntil": "{date}까지 사용 가능",
-    "validRange": "{from} - {until} 사용 가능",
-    "howToUse": {
-      "restaurant": "사용 가능한 예약에서 이 쿠폰을 선택하세요. 방문 시 직원이 사용을 확인합니다.",
-      "shop": "샵 결제 시 이 쿠폰을 적용하세요."
-    },
-    "apply": {
-      "title": "쿠폰 적용",
-      "guests": "{count}명",
-      "selectedMenu": "선택한 메뉴",
-      "eligible": "사용 가능",
-      "reason": {
-        "notAvailable": "사용 불가",
-        "shopOnly": "레스토랑 예약에는 사용할 수 없습니다",
-        "otherRestaurant": "다른 레스토랑 전용",
-        "minSpend": "최소 결제 금액 미달"
-      },
-      "subtotal": "메뉴 합계",
-      "discount": "쿠폰 할인",
-      "freeItem": "디저트 증정",
-      "payAtRestaurant": "레스토랑에서 결제",
-      "note": "예약당 쿠폰 1장만 사용할 수 있습니다. 레스토랑에서 직원이 확인합니다.",
-      "submit": "쿠폰 적용",
-      "applied": "쿠폰이 적용되었습니다 (데모).",
-      "applyError": "쿠폰을 적용하지 못했습니다. 다시 시도해 주세요."
+    "howToUse": "다가오는 예약에 이 쿠폰을 선택하세요. 방문하면 직원이 쿠폰을 확인하고 계산서에서 할인합니다.",
+    "status": {
+      "available": "사용 가능",
+      "applied": "예약에 적용됨",
+      "used": "사용함",
+      "expired": "만료"
     },
     "detail": {
       "header": {
         "restaurant": "레스토랑 쿠폰",
-        "birthday": "생일 쿠폰",
-        "shop": "샵 쿠폰"
+        "platform": "Sibang 쿠폰"
       },
       "status": "쿠폰 상태",
-      "linked": "내 계정에 연결된 쿠폰입니다. 1회 사용 가능합니다.",
-      "validDates": "유효 기간",
+      "linked": "내 계정에 연결된 1회용 쿠폰입니다.",
+      "discount": "할인",
+      "validDates": "사용 기간",
       "minSpend": "최소 결제 금액",
       "maxDiscount": "최대 할인",
       "whereToUse": "사용처",
-      "usesAvailable": "남은 사용 횟수",
+      "usedAt": "사용일",
       "howToUse": "사용 방법",
-      "noStacking": "다른 쿠폰과 함께 사용할 수 없습니다.",
-      "findTime": "예약 가능한 시간 찾기",
-      "goToShop": "샵으로 가기"
+      "noStacking": "예약 1건에 쿠폰 1장만 사용할 수 있습니다.",
+      "viewReservation": "예약 보기",
+      "bookRestaurant": "이 레스토랑 예약하기",
+      "pickReservation": "사용할 예약 선택"
     },
-    "status": {
-      "available": "사용 가능",
-      "used": "사용 완료",
-      "expired": "기간 만료"
+    "apply": {
+      "title": "쿠폰 선택",
+      "guests": "{count}명",
+      "current": "이 예약에 적용 중",
+      "none": "사용할 수 있는 쿠폰이 없습니다.",
+      "findCoupons": "이 레스토랑 쿠폰 보기",
+      "reason": {
+        "notAvailable": "사용 불가",
+        "otherRestaurant": "다른 레스토랑 전용",
+        "outsideValidity": "쿠폰 사용 기간이 아님"
+      },
+      "note": "예약 1건에 쿠폰 1장. 방문 시 직원이 쿠폰을 확인하고 계산서에서 할인 금액을 계산합니다.",
+      "submit": "이 쿠폰 사용",
+      "applied": "예약에 쿠폰을 적용했습니다.",
+      "error": {
+        "notApplicable": "이 레스토랑에서는 이 쿠폰을 받지 않습니다.",
+        "expired": "만료된 쿠폰입니다.",
+        "notAvailable": "다른 예약에 적용 중이거나 아직 사용 기간이 아닙니다.",
+        "reservationState": "이 예약은 더 이상 쿠폰을 바꿀 수 없습니다.",
+        "generic": "쿠폰을 적용하지 못했습니다. 다시 시도해 주세요."
+      }
+    },
+    "claim": {
+      "title": "레스토랑 쿠폰",
+      "action": "받기",
+      "done": "받음",
+      "signIn": "로그인하고 받기",
+      "claimed": "쿠폰을 지갑에 저장했습니다.",
+      "error": {
+        "soldOut": "쿠폰이 모두 소진되었습니다.",
+        "alreadyClaimed": "이미 받은 쿠폰입니다.",
+        "expired": "만료된 쿠폰입니다.",
+        "notStarted": "아직 받을 수 없는 쿠폰입니다.",
+        "generic": "쿠폰을 받지 못했습니다. 다시 시도해 주세요."
+      }
+    },
+    "reservation": {
+      "title": "쿠폰",
+      "empty": "이 예약에 적용된 쿠폰이 없습니다.",
+      "use": "쿠폰 사용",
+      "change": "쿠폰 변경",
+      "remove": "쿠폰 해제",
+      "removeError": "쿠폰을 해제하지 못했습니다. 다시 시도해 주세요.",
+      "applied": "방문 시 직원이 쿠폰을 확인합니다.",
+      "confirmed": "{bill} 계산서에서 {discount} 할인되었습니다."
+    },
+    "staff": {
+      "title": "고객 쿠폰",
+      "restaurantFunded": "레스토랑 쿠폰: 할인 금액은 레스토랑이 부담합니다.",
+      "platformFunded": "Sibang 쿠폰: 할인 금액은 Sibang이 레스토랑에 보전합니다.",
+      "afterCheckIn": "고객 체크인 후 쿠폰을 확인하세요.",
+      "billLabel": "계산서 합계",
+      "billHint": "할인 전 금액입니다.",
+      "belowMin": "최소 금액 {amount}에 미달합니다.",
+      "discountPreview": "할인 금액",
+      "confirm": "쿠폰 확인",
+      "reject": "적용 안 함",
+      "confirmed": "{bill} 계산서에서 {discount} 할인되었습니다.",
+      "rejectTitle": "쿠폰을 적용하지 않을까요?",
+      "rejectDescription": "쿠폰은 고객 지갑으로 돌아가 다음에 사용할 수 있습니다.",
+      "rejectReason": "사유",
+      "rejectKeep": "돌아가기",
+      "rejectConfirm": "적용 안 함",
+      "error": {
+        "minSpend": "계산서가 쿠폰 최소 금액에 미달합니다.",
+        "budget": "이 Sibang 쿠폰의 예산이 소진되었습니다.",
+        "expired": "쿠폰이 꺼졌거나 만료되었습니다.",
+        "reservationState": "체크인 후에만 쿠폰을 확인할 수 있습니다.",
+        "alreadyUsed": "이미 확인된 쿠폰입니다.",
+        "generic": "저장하지 못했습니다. 다시 시도해 주세요."
+      }
+    },
+    "rules": {
+      "ownerTitle": "쿠폰",
+      "adminTitle": "Sibang 쿠폰",
+      "adminDescription": "Sibang이 비용을 부담하며, Sibang 쿠폰을 받는 레스토랑에서 사용할 수 있습니다.",
+      "intro": {
+        "owner": "레스토랑이 만들고 할인 금액을 부담하는 쿠폰입니다. 고객은 레스토랑 페이지에서 받습니다.",
+        "admin": "쿠폰별로 Sibang이 보전할 총액을 예산으로 제한하세요."
+      },
+      "create": "쿠폰 만들기",
+      "createTitle": "쿠폰 만들기",
+      "editTitle": "쿠폰 수정",
+      "edit": "수정",
+      "empty": "아직 쿠폰이 없습니다.",
+      "loadError": "쿠폰 목록을 불러오지 못했습니다.",
+      "saved": "쿠폰을 저장했습니다.",
+      "saveError": "쿠폰을 저장하지 못했습니다. 다시 시도해 주세요.",
+      "invalid": "쿠폰 정보가 올바르지 않습니다. 할인, 기간, 발행 수를 확인하세요.",
+      "cancel": "취소",
+      "save": "저장",
+      "state": {
+        "active": "진행 중",
+        "scheduled": "시작 전",
+        "ended": "종료",
+        "inactive": "꺼짐"
+      },
+      "issued": "발행 {count}/{limit}",
+      "budget": "예산 {amount}",
+      "editWarning": "고객 {count}명이 이 쿠폰을 받았습니다. 할인을 바꾸면 보유 중인 쿠폰에도 적용됩니다.",
+      "field": {
+        "title": "쿠폰 이름",
+        "description": "설명",
+        "discountType": "할인 유형",
+        "amount": "금액",
+        "percent": "비율",
+        "amountValue": "할인 금액",
+        "percentValue": "할인율",
+        "maxDiscount": "최대 할인",
+        "minSpend": "최소 결제 금액",
+        "issueLimit": "발행 수",
+        "optional": "비워 두면 제한 없음",
+        "budget": "예산",
+        "budgetHint": "총 할인 한도. 비워 두면 제한 없음.",
+        "validity": "사용 기간",
+        "validityHint": "베트남 시간 기준, 마지막 날 포함.",
+        "active": "켜짐",
+        "activeHint": "끄면 이 쿠폰의 발행과 사용이 중지됩니다."
+      }
+    },
+    "settlement": {
+      "title": "Sibang 쿠폰 정산",
+      "description": "레스토랑별로 확인된 Sibang 쿠폰 할인 금액입니다. 지급은 앱 밖에서 진행합니다.",
+      "month": "월",
+      "csv": "CSV 다운로드",
+      "loadError": "정산 보고서를 불러오지 못했습니다.",
+      "empty": "이번 달 사용된 Sibang 쿠폰이 없습니다.",
+      "restaurant": "레스토랑",
+      "count": "사용 수",
+      "total": "할인 금액",
+      "sum": "합계"
     },
     "loadError": "쿠폰을 불러오지 못했습니다. 다시 시도해 주세요."
   },

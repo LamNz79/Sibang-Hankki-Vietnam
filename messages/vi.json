@@ -1397,7 +1397,8 @@
         "reservations": "Đặt bàn",
         "assignments": "Phân quyền nhà hàng",
         "homeContent": "Nội dung trang chủ",
-        "preferences": "Cài đặt cá nhân"
+        "preferences": "Cài đặt cá nhân",
+        "coupons": "Coupon"
       }
     },
     "dashboard": {
@@ -1747,7 +1748,9 @@
         "loadError": "Không thể tải cài đặt dịch vụ.",
         "waitlist": "Hàng chờ tại quán",
         "waitlistDescription": "Khách lấy số trên máy tính bảng của nhà hàng và được gọi qua app.",
-        "waitlistGateBlocked": "Nhà hàng phải được duyệt và có giờ mở cửa trước khi bật hàng chờ."
+        "waitlistGateBlocked": "Nhà hàng phải được duyệt và có giờ mở cửa trước khi bật hàng chờ.",
+        "platformCoupons": "Nhận coupon của Sibang",
+        "platformCouponsDescription": "Chỉ bật khi hợp đồng với nhà hàng đã có điều khoản này. Sibang hoàn lại số tiền giảm theo báo cáo đối soát hằng tháng."
       }
     },
     "reservations": {
@@ -2180,6 +2183,11 @@
         "saved": "Đã lưu cài đặt hàng chờ.",
         "saveError": "Không thể lưu cài đặt hàng chờ.",
         "loadError": "Không thể tải cài đặt hàng chờ."
+      },
+      "coupons": {
+        "title": "Coupon",
+        "description": "Tạo coupon do quán chịu tiền giảm. Khách nhận coupon trên trang nhà hàng và dùng khi đặt bàn.",
+        "manage": "Quản lý coupon"
       }
     },
     "bookingSlotsModal": {
@@ -2262,69 +2270,182 @@
       "available": "Dùng được {count}",
       "used": "Đã dùng",
       "expired": "Hết hạn",
-      "empty": "Chưa có coupon nào."
+      "empty": "Chưa có coupon nào.",
+      "browse": "Tìm coupon ở các nhà hàng"
     },
-    "kind": {
-      "restaurant": "Nhà hàng",
-      "birthday": "Sinh nhật",
-      "shop": "Shop"
+    "funder": {
+      "restaurant": "Coupon nhà hàng",
+      "platform": "Coupon Sibang"
     },
     "scope": {
-      "shop": "Chỉ áp dụng khi mua ở Shop",
-      "dineIn": "Các nhà hàng ăn tại chỗ được chọn"
+      "platform": "Các nhà hàng nhận coupon Sibang"
+    },
+    "discount": {
+      "amount": "Giảm {amount}",
+      "percent": "Giảm {value}%"
     },
     "condition": {
       "minSpend": "Cho hóa đơn từ {amount}",
       "maxDiscount": "Giảm tối đa {amount}"
     },
     "validUntil": "Hạn dùng đến {date}",
-    "validRange": "Hạn dùng {from} - {until}",
-    "howToUse": {
-      "restaurant": "Chọn coupon này cho lượt đặt bàn đủ điều kiện. Nhân viên sẽ xác nhận khi bạn đến quán.",
-      "shop": "Áp dụng coupon này khi thanh toán ở Shop."
-    },
-    "apply": {
-      "title": "Áp dụng coupon",
-      "guests": "{count} khách",
-      "selectedMenu": "Món đã chọn",
-      "eligible": "Đủ điều kiện",
-      "reason": {
-        "notAvailable": "Không khả dụng",
-        "shopOnly": "Không áp dụng cho đặt bàn nhà hàng",
-        "otherRestaurant": "Chỉ dùng ở nhà hàng khác",
-        "minSpend": "Chưa đạt mức chi tiêu tối thiểu"
-      },
-      "subtotal": "Tạm tính món",
-      "discount": "Giảm giá coupon",
-      "freeItem": "Tặng tráng miệng",
-      "payAtRestaurant": "Thanh toán tại nhà hàng",
-      "note": "Mỗi lượt đặt bàn dùng một coupon. Nhân viên sẽ kiểm tra tại nhà hàng.",
-      "submit": "Áp dụng coupon",
-      "applied": "Đã áp dụng coupon (demo).",
-      "applyError": "Không áp dụng được coupon. Vui lòng thử lại."
+    "howToUse": "Chọn coupon này cho một lượt đặt bàn sắp tới. Khi bạn đến quán, nhân viên xác nhận coupon và trừ tiền giảm trên hóa đơn.",
+    "status": {
+      "available": "Dùng được",
+      "applied": "Đã gắn vào đặt bàn",
+      "used": "Đã dùng",
+      "expired": "Hết hạn"
     },
     "detail": {
       "header": {
         "restaurant": "Coupon nhà hàng",
-        "birthday": "Coupon sinh nhật",
-        "shop": "Coupon Shop"
+        "platform": "Coupon Sibang"
       },
       "status": "Trạng thái coupon",
       "linked": "Gắn với tài khoản của bạn. Dùng được một lần.",
+      "discount": "Mức giảm",
       "validDates": "Thời hạn",
       "minSpend": "Chi tiêu tối thiểu",
       "maxDiscount": "Giảm tối đa",
       "whereToUse": "Nơi áp dụng",
-      "usesAvailable": "Lượt dùng còn lại",
+      "usedAt": "Ngày dùng",
       "howToUse": "Cách sử dụng",
-      "noStacking": "Không dùng chung với coupon khác.",
-      "findTime": "Tìm giờ đặt bàn phù hợp",
-      "goToShop": "Đến Shop"
+      "noStacking": "Mỗi lượt đặt bàn chỉ dùng một coupon.",
+      "viewReservation": "Xem lượt đặt bàn",
+      "bookRestaurant": "Đặt bàn tại nhà hàng này",
+      "pickReservation": "Chọn lượt đặt bàn để dùng"
     },
-    "status": {
-      "available": "Dùng được",
-      "used": "Đã dùng",
-      "expired": "Hết hạn"
+    "apply": {
+      "title": "Chọn coupon",
+      "guests": "{count} khách",
+      "current": "Đang dùng cho lượt này",
+      "none": "Bạn chưa có coupon nào dùng được.",
+      "findCoupons": "Xem coupon của nhà hàng",
+      "reason": {
+        "notAvailable": "Không khả dụng",
+        "otherRestaurant": "Chỉ dùng ở nhà hàng khác",
+        "outsideValidity": "Ngoài thời hạn của coupon"
+      },
+      "note": "Mỗi lượt đặt bàn dùng một coupon. Nhân viên xác nhận coupon và tính tiền giảm trên hóa đơn khi bạn đến quán.",
+      "submit": "Dùng coupon này",
+      "applied": "Đã gắn coupon vào lượt đặt bàn.",
+      "error": {
+        "notApplicable": "Nhà hàng này không nhận coupon này.",
+        "expired": "Coupon đã hết hạn.",
+        "notAvailable": "Coupon này đang được dùng cho lượt khác hoặc chưa đến ngày dùng.",
+        "reservationState": "Lượt đặt bàn này không còn đổi coupon được.",
+        "generic": "Không gắn được coupon. Vui lòng thử lại."
+      }
+    },
+    "claim": {
+      "title": "Coupon của nhà hàng",
+      "action": "Nhận",
+      "done": "Đã nhận",
+      "signIn": "Đăng nhập để nhận",
+      "claimed": "Đã lưu coupon vào ví.",
+      "error": {
+        "soldOut": "Coupon đã hết lượt phát.",
+        "alreadyClaimed": "Bạn đã nhận coupon này rồi.",
+        "expired": "Coupon đã hết hạn.",
+        "notStarted": "Coupon chưa đến ngày phát.",
+        "generic": "Không nhận được coupon. Vui lòng thử lại."
+      }
+    },
+    "reservation": {
+      "title": "Coupon",
+      "empty": "Chưa dùng coupon cho lượt này.",
+      "use": "Dùng coupon",
+      "change": "Đổi coupon",
+      "remove": "Bỏ coupon",
+      "removeError": "Không bỏ được coupon. Vui lòng thử lại.",
+      "applied": "Nhân viên sẽ xác nhận coupon khi bạn đến quán.",
+      "confirmed": "Đã giảm {discount} trên hóa đơn {bill}."
+    },
+    "staff": {
+      "title": "Coupon của khách",
+      "restaurantFunded": "Coupon của quán: quán chịu số tiền giảm.",
+      "platformFunded": "Coupon Sibang: Sibang hoàn lại số tiền giảm cho quán.",
+      "afterCheckIn": "Xác nhận coupon sau khi khách check-in.",
+      "billLabel": "Tổng hóa đơn",
+      "billHint": "Số tiền trước khi giảm.",
+      "belowMin": "Hóa đơn chưa đạt mức tối thiểu {amount}.",
+      "discountPreview": "Tiền giảm",
+      "confirm": "Xác nhận coupon",
+      "reject": "Không áp dụng",
+      "confirmed": "Đã giảm {discount} trên hóa đơn {bill}.",
+      "rejectTitle": "Không áp dụng coupon?",
+      "rejectDescription": "Coupon được trả lại ví của khách để dùng lần sau.",
+      "rejectReason": "Lý do",
+      "rejectKeep": "Quay lại",
+      "rejectConfirm": "Không áp dụng",
+      "error": {
+        "minSpend": "Hóa đơn chưa đạt mức tối thiểu của coupon.",
+        "budget": "Coupon Sibang này đã hết ngân sách.",
+        "expired": "Coupon đã bị tắt hoặc hết hạn.",
+        "reservationState": "Chỉ xác nhận được sau khi khách check-in.",
+        "alreadyUsed": "Coupon đã được xác nhận rồi.",
+        "generic": "Không lưu được. Vui lòng thử lại."
+      }
+    },
+    "rules": {
+      "ownerTitle": "Coupon",
+      "adminTitle": "Coupon Sibang",
+      "adminDescription": "Coupon do Sibang chịu tiền, dùng được ở các nhà hàng đã bật nhận coupon Sibang.",
+      "intro": {
+        "owner": "Coupon quán tạo, quán chịu số tiền giảm. Khách nhận coupon trên trang nhà hàng.",
+        "admin": "Đặt ngân sách để giới hạn tổng tiền Sibang hoàn lại cho mỗi coupon."
+      },
+      "create": "Tạo coupon",
+      "createTitle": "Tạo coupon",
+      "editTitle": "Sửa coupon",
+      "edit": "Sửa",
+      "empty": "Chưa có coupon nào.",
+      "loadError": "Không tải được danh sách coupon.",
+      "saved": "Đã lưu coupon.",
+      "saveError": "Không lưu được coupon. Vui lòng thử lại.",
+      "invalid": "Thông tin coupon chưa hợp lệ. Kiểm tra mức giảm, thời hạn và giới hạn phát.",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "state": {
+        "active": "Đang chạy",
+        "scheduled": "Chưa bắt đầu",
+        "ended": "Đã kết thúc",
+        "inactive": "Đã tắt"
+      },
+      "issued": "Đã phát {count}/{limit}",
+      "budget": "Ngân sách {amount}",
+      "editWarning": "{count} khách đã nhận coupon này. Thay đổi mức giảm cũng áp dụng cho coupon họ đang giữ.",
+      "field": {
+        "title": "Tên coupon",
+        "description": "Mô tả",
+        "discountType": "Loại giảm",
+        "amount": "Số tiền",
+        "percent": "Phần trăm",
+        "amountValue": "Số tiền giảm",
+        "percentValue": "Phần trăm giảm",
+        "maxDiscount": "Giảm tối đa",
+        "minSpend": "Hóa đơn tối thiểu",
+        "issueLimit": "Số lượt phát",
+        "optional": "Để trống nếu không giới hạn",
+        "budget": "Ngân sách",
+        "budgetHint": "Tổng tiền giảm tối đa. Để trống nếu không giới hạn.",
+        "validity": "Thời hạn",
+        "validityHint": "Tính theo giờ Việt Nam, gồm cả ngày cuối.",
+        "active": "Đang bật",
+        "activeHint": "Tắt để ngừng phát và ngừng nhận coupon này."
+      }
+    },
+    "settlement": {
+      "title": "Đối soát coupon Sibang",
+      "description": "Tổng tiền giảm từ coupon Sibang đã xác nhận, theo nhà hàng. Sibang chuyển khoản cho nhà hàng ngoài ứng dụng.",
+      "month": "Tháng",
+      "csv": "Tải CSV",
+      "loadError": "Không tải được báo cáo đối soát.",
+      "empty": "Tháng này chưa có coupon Sibang nào được dùng.",
+      "restaurant": "Nhà hàng",
+      "count": "Lượt dùng",
+      "total": "Tiền giảm",
+      "sum": "Tổng cộng"
     },
     "loadError": "Không tải được coupon. Vui lòng thử lại."
   },

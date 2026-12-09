@@ -11,6 +11,7 @@ import {
   IconUserCheck,
 } from "@tabler/icons-react";
 import { ChoiceButton } from "@/components/ui";
+import { OwnerReservationCouponCard } from "@/features/coupons/components/owner-reservation-coupon-card";
 import { findOwnerGuest } from "@/features/owner/data/owner-guests";
 import {
   useOwnerReservation,
@@ -80,6 +81,14 @@ export function OwnerGuestArrivalScreen() {
               : reservation.visitStatus
           }
         />
+
+        {reservation.coupon ? (
+          <OwnerReservationCouponCard
+            reservationId={reservation.id}
+            coupon={reservation.coupon}
+            arrived={[VisitStatus.Arrived, VisitStatus.Seated, VisitStatus.Completed].includes(reservation.visitStatus)}
+          />
+        ) : null}
 
         <OwnerServiceNotesCard note={reservation.note} />
 

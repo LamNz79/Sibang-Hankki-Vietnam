@@ -1,95 +1,115 @@
 /**
- * PROPOSED coupon API contract. The backend and database for coupons do not exist yet.
+ * Coupon API contract (backend PR #78, migration V26). Money is whole VND, sent as JSON numbers;
+ * instants are ISO-8601 strings.
  *
- * Shapes follow the current backend conventions (see Sibang-Hankki-Backend migrations V1/V7):
- * uuid ids, camelCase JSON, UPPER_CASE enums, ISO-8601 timestamptz strings, VND as integer.
- * Each field notes the table/column it is expected to come from, so this file can be diffed
- * against the real DB design once it exists.
- *
- * Proposed tables (spec V4 p.04: "Separate coupon rules, issued coupons and redemption records"):
- *  - coupon_rules        what a coupon is (kind, scope, discount, min spend, validity, restaurant_id)
- *  - issued_coupons      one row per coupon given to a user (user_id -> users, rule_id, status)
- *  - coupon_redemptions  one row per use (issued_coupon_id, reservation_id -> reservations,
- *                        discount_amount, confirmed_by -> users, created_at)
+ * Tables: coupon_rules (what a coupon is, funded_by RESTAURANT | PLATFORM), issued_coupons (one claim
+ * per customer per rule), coupon_redemptions (APPLIED -> CONFIRMED | RELEASED, one per reservation).
  */
 
-export type CouponKindCode = "RESTAURANT" | "BIRTHDAY" | "SHOP";
-export type CouponScopeCode = "RESTAURANT" | "SHOP";
-export type CouponStatusCode = "AVAILABLE" | "USED" | "EXPIRED";
-export type CouponDiscountTypeCode = "AMOUNT" | "PERCENT" | "ITEM";
-export type CouponIneligibleReasonCode = "NOT_AVAILABLE" | "SHOP_ONLY" | "OTHER_RESTAURANT" | "MIN_SPEND";
+export type CouponFundedByCode = "RESTAURANT" | "PLATFORM";
+export type CouponDiscountTypeCode = "AMOUNT" | "PERCENT";
+/** Derived on the server: USED > EXPIRED > APPLIED > AVAILABLE. */
+export type CouponStatusCode = "AVAILABLE" | "APPLIED" | "USED" | "EXPIRED";
+export type CouponRedemptionStatusCode = "APPLIED" | "CONFIRMED";
 
-/** GET /api/customer/coupons, GET /api/customer/coupons/{id} */
-export type CouponRecord = {
-  /** issued_coupons.id */
-  id: string;
-  /** issued_coupons.rule_id -> coupon_rules.id */
-  ruleId: string;
-  /** coupon_rules.kind */
-  kind: CouponKindCode;
-  /** coupon_rules.scope */
-  scope: CouponScopeCode;
-  /** issued_coupons.status; EXPIRED may be derived from valid_until on read */
-  status: CouponStatusCode;
-  /** coupon_rules.title / description, localized by the request locale */
+export type CouponErrorCode =
+  | "COUPON_INVALID_REQUEST"
+  | "COUPON_NOT_FOUND"
+  | "COUPON_RESERVATION_NOT_FOUND"
+  | "COUPON_SOLD_OUT"
+  | "COUPON_ALREADY_CLAIMED"
+  | "COUPON_EXPIRED"
+  | "COUPON_NOT_AVAILABLE"
+  | "COUPON_ALREADY_USED"
+  | "COUPON_NOT_APPLICABLE"
+  | "COUPON_RESERVATION_STATE"
+  | "COUPON_MIN_SPEND"
+  | "COUPON_BUDGET_EXCEEDED";
+
+type CouponTerms = {
+  fundedBy: CouponFundedByCode;
   title: string;
   description: string | null;
-  /** coupon_rules.discount_type / discount_value (VND for AMOUNT, percent for PERCENT, null for ITEM) */
   discountType: CouponDiscountTypeCode;
-  discountValue: number | null;
-  /** coupon_rules.max_discount (PERCENT cap, VND) */
+  discountValue: number;
+  /** PERCENT only */
   maxDiscount: number | null;
-  /** coupon_rules.min_spend (VND) */
   minSpend: number | null;
-  /** coupon_rules.restaurant_id -> restaurants; null = any participating restaurant, or Shop */
-  restaurant: { id: string; slug: string; name: string } | null;
-  /** coupon_rules.valid_from / valid_until */
-  validFrom: string | null;
+  validFrom: string;
+  /** exclusive */
   validUntil: string;
-  /** issued_coupons.created_at */
+};
+
+/** GET /api/customer/coupons, GET /api/customer/coupons/{id}, POST /api/customer/coupons/claim */
+export type CouponRecord = CouponTerms & {
+  /** issued_coupons.id */
+  id: string;
+  ruleId: string;
+  status: CouponStatusCode;
+  /** null for PLATFORM coupons (any opted-in restaurant) */
+  restaurant: { id: string; slug: string; name: string } | null;
+  /** set while APPLIED or once USED */
+  reservationId: string | null;
   issuedAt: string;
-  /** latest coupon_redemptions.created_at, if used */
   usedAt: string | null;
 };
 
-/** POST /api/customer/coupons/eligibility */
-export type CouponEligibilityRequest = {
-  restaurantSlug: string;
-  /** Pre-ordered menu subtotal in VND; the server recomputes it from the order, never trusts it. */
-  subtotal: number;
-  reservationId?: string;
-};
+/** GET /api/restaurants/{slug}/coupons; claimed only when a customer is signed in */
+export type PublicCouponRecord = CouponTerms & { id: string; claimed?: boolean };
 
-export type CouponEligibilityRecord = {
+/** `coupon` on customer and owner reservation responses */
+export type ReservationCouponRecord = {
   couponId: string;
-  eligible: boolean;
-  reason: CouponIneligibleReasonCode | null;
-  /** Server-calculated discount in VND (0 for ITEM coupons). */
-  discountAmount: number;
+  title: string;
+  fundedBy: CouponFundedByCode;
+  discountType: CouponDiscountTypeCode;
+  discountValue: number;
+  maxDiscount: number | null;
+  minSpend: number | null;
+  status: CouponRedemptionStatusCode;
+  billAmount: number | null;
+  discountAmount: number | null;
 };
 
-/** POST /api/customer/account/reservations/{reservationId}/coupon  body: { couponId } */
-export type AppliedCouponRecord = {
-  reservationId: string;
-  couponId: string;
-  discountAmount: number;
+/** Owner (RESTAURANT) and admin (PLATFORM) view of a rule */
+export type CouponRuleRecord = CouponTerms & {
+  id: string;
+  restaurantId: string | null;
+  issueLimit: number | null;
+  issuedCount: number;
+  /** PLATFORM only */
+  budget: number | null;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
 };
 
-export type CouponRequestOptions = { locale: string; signal?: AbortSignal };
+/** POST and PUT body; `active` null keeps the current value on update */
+export type CouponRuleCommand = Pick<
+  CouponRuleRecord,
+  | "title"
+  | "description"
+  | "discountType"
+  | "discountValue"
+  | "maxDiscount"
+  | "minSpend"
+  | "validFrom"
+  | "validUntil"
+  | "issueLimit"
+  | "budget"
+  | "active"
+>;
 
-/** Everything the coupon UI needs from the server. Swap the implementation, not the screens. */
-export interface CouponApi {
-  listMyCoupons(options: CouponRequestOptions): Promise<CouponRecord[]>;
-  getMyCoupon(id: string, options: CouponRequestOptions): Promise<CouponRecord | null>;
-  checkEligibility(request: CouponEligibilityRequest, options: CouponRequestOptions): Promise<CouponEligibilityRecord[]>;
-  applyToReservation(reservationId: string, couponId: string): Promise<AppliedCouponRecord>;
-}
-
-/** Proposed paths, kept here (not in lib/api/endpoints) until the backend exposes them. */
-export const proposedCouponEndpoints = {
-  myCoupons: "/api/customer/coupons",
-  myCoupon: (id: string) => `/api/customer/coupons/${encodeURIComponent(id)}`,
-  eligibility: "/api/customer/coupons/eligibility",
-  applyToReservation: (reservationId: string) =>
-    `/api/customer/account/reservations/${encodeURIComponent(reservationId)}/coupon`,
-} as const;
+/** GET /api/admin/coupons/settlement?month=YYYY-MM */
+export type CouponSettlementRecord = {
+  month: string;
+  restaurants: {
+    restaurantId: string;
+    restaurantSlug: string;
+    restaurantName: string;
+    redemptionCount: number;
+    discountTotal: number;
+  }[];
+  totalCount: number;
+  totalDiscount: number;
+};

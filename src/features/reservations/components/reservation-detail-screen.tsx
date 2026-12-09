@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { Button, Card, Center, Loader, Stack, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
+import { ReservationCouponCard } from "@/features/coupons/components/reservation-coupon-card";
 import {
   getReservationReference,
   getReservationStatusFlags,
@@ -97,6 +98,7 @@ export function ReservationDetailScreen() {
       <ReservationReferenceCard reference={reference} />
       <ReservationRestaurantCard reservation={reservation} />
       <ReservationInformationCard reservation={reservation} />
+      <ReservationCouponCard reservation={reservation} />
       {isConfirmed ? null : checkInCard}
       <ReservationDetailActions
         reservation={reservation}

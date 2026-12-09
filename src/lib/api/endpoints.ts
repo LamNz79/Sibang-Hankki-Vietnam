@@ -61,6 +61,20 @@ export const apiEndpoints = {
   ownerWaitlist: "/api/owner/waitlist",
   ownerWaitlistEntryAction: (id: string, action: "call" | "seat" | "no-show" | "cancel") =>
     `/api/owner/waitlist/entries/${seg(id)}/${action}`,
+  restaurantCoupons: (slug: string) => `/api/restaurants/${seg(slug)}/coupons`,
+  customerCoupons: "/api/customer/coupons",
+  customerCoupon: (id: string) => `/api/customer/coupons/${seg(id)}`,
+  claimCustomerCoupon: "/api/customer/coupons/claim",
+  customerReservationCoupon: (id: string) =>
+    `/api/customer/account/reservations/${seg(id)}/coupon`,
+  ownerCoupons: "/api/owner/coupons",
+  ownerCoupon: (id: string) => `/api/owner/coupons/${seg(id)}`,
+  ownerReservationCoupon: (id: string, action: "confirm" | "reject") =>
+    `/api/owner/reservations/${seg(id)}/coupon/${action}`,
+  adminCoupons: "/api/admin/coupons",
+  adminCoupon: (id: string) => `/api/admin/coupons/${seg(id)}`,
+  adminCouponSettlement: (month: string, csv = false) =>
+    `/api/admin/coupons/settlement?month=${encodeURIComponent(month)}${csv ? "&format=csv" : ""}`,
   ownerReservations: "/api/owner/reservations",
   ownerRestaurantContext: "/api/owner/restaurant-context",
   ownerWalkIns: "/api/owner/reservations/walk-ins",

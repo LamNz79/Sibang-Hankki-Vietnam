@@ -1,3 +1,4 @@
+import type { ReservationCouponRecord } from "@/features/coupons/data/contract";
 import {
   ReservationStatus,
   VisitStatus,
@@ -60,6 +61,7 @@ export type OwnerReservation = {
   /** Guest pre-order note (free text). */
   preOrderName?: string;
   menuPreOrder?: ReservationPreOrder;
+  coupon?: ReservationCouponRecord;
   note?: string;
   phone?: string;
   email?: string;

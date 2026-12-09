@@ -2,6 +2,7 @@ import dayjs from "dayjs";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
 import { getCsrfToken } from "@/features/auth/data/session";
+import type { ReservationCouponRecord } from "@/features/coupons/data/contract";
 import type { OwnerReservation } from "@/features/owner/types";
 import {
   ReservationStatus,
@@ -28,6 +29,7 @@ type OwnerReservationRecord = {
   specialRequest?: string | null;
   preOrderNote?: string | null;
   preOrder?: ReservationPreOrder | null;
+  coupon?: ReservationCouponRecord | null;
   createdAt: string;
   updatedAt: string;
   alternativeProposal?: {
@@ -177,6 +179,7 @@ export function toOwnerReservation(record: OwnerReservationRecord): OwnerReserva
     preOrder: Boolean(record.preOrder || record.preOrderNote),
     preOrderName: record.preOrderNote ?? undefined,
     menuPreOrder: record.preOrder ?? undefined,
+    coupon: record.coupon ?? undefined,
     note: record.specialRequest ?? undefined,
     phone: record.customerPhone,
     email: record.customerEmail ?? undefined,

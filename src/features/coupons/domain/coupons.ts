@@ -1,48 +1,53 @@
-export type CouponStatus = "available" | "used" | "expired";
-export type CouponKind = "restaurant" | "birthday" | "shop";
+export type CouponStatus = "available" | "applied" | "used" | "expired";
+/** Who pays the discount: the restaurant itself, or Sibang (reimbursed to the restaurant). */
+export type CouponFunder = "restaurant" | "platform";
 
 export type CouponDiscount =
   | { type: "amount"; value: number }
-  | { type: "percent"; value: number; max?: number }
-  | { type: "item" };
+  | { type: "percent"; value: number; max?: number };
 
 export type Coupon = {
   id: string;
-  kind: CouponKind;
-  /** Where it can be redeemed: restaurant bookings or Shop orders. */
-  scope: "restaurant" | "shop";
+  ruleId: string;
+  fundedBy: CouponFunder;
   status: CouponStatus;
   title: string;
   description: string | null;
   discount: CouponDiscount;
-  /** Restaurant-scoped coupons limited to one restaurant; undefined = any participating restaurant. */
+  /** undefined for platform coupons: any restaurant that accepts Sibang coupons */
   restaurantSlug?: string;
   restaurantName?: string;
   minSpend?: number;
-  validFrom?: string;
+  validFrom: string;
+  /** exclusive */
   validUntil: string;
+  reservationId?: string;
+  usedAt?: string;
 };
 
 export type CouponBooking = {
   restaurantSlug: string;
-  subtotal: number;
+  /** ISO instant of the reservation */
+  startsAt: string;
 };
 
-export type CouponIneligibleReason = "notAvailable" | "shopOnly" | "otherRestaurant" | "minSpend";
+export type CouponIneligibleReason = "notAvailable" | "otherRestaurant" | "outsideValidity";
 
+/**
+ * Client-side pre-check so the picker can grey out coupons that cannot work. The server re-checks
+ * everything, including whether the restaurant accepts Sibang coupons, which the client cannot see.
+ */
 export function couponIneligibleReason(coupon: Coupon, booking: CouponBooking): CouponIneligibleReason | null {
   if (coupon.status !== "available") return "notAvailable";
-  if (coupon.scope === "shop") return "shopOnly";
   if (coupon.restaurantSlug && coupon.restaurantSlug !== booking.restaurantSlug) return "otherRestaurant";
-  if (coupon.minSpend && booking.subtotal < coupon.minSpend) return "minSpend";
+  const startsAt = Date.parse(booking.startsAt);
+  if (startsAt < Date.parse(coupon.validFrom) || startsAt >= Date.parse(coupon.validUntil)) return "outsideValidity";
   return null;
 }
 
-/** Money discount in VND; never more than the subtotal. Item coupons (e.g. a dessert) discount 0 VND. */
-export function couponDiscountAmount(coupon: Coupon, subtotal: number): number {
-  const { discount } = coupon;
-  if (discount.type === "item") return 0;
-  const raw = discount.type === "amount" ? discount.value : Math.round((subtotal * discount.value) / 100);
-  const capped = discount.type === "percent" && discount.max !== undefined ? Math.min(raw, discount.max) : raw;
-  return Math.min(capped, subtotal);
+/** Same math as the server at confirmation, so staff see the discount before they confirm. */
+export function couponDiscountAmount(discount: CouponDiscount, bill: number): number {
+  if (discount.type === "amount") return Math.min(discount.value, bill);
+  const raw = Math.floor((bill * discount.value) / 100);
+  return discount.max === undefined ? raw : Math.min(raw, discount.max);
 }

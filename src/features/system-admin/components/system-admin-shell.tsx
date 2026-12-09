@@ -22,6 +22,7 @@ import {
   IconLink,
   IconPhoto,
   IconSettings,
+  IconTicket,
   IconUsers,
 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
@@ -56,6 +57,7 @@ const navigation = [
     icon: IconCalendarEvent,
   },
   { href: "/system-admin/assignments", key: "assignments", icon: IconLink },
+  { href: "/system-admin/coupons", key: "coupons", icon: IconTicket },
   { href: "/system-admin/home-content", key: "homeContent", icon: IconPhoto },
   { href: "/system-admin/preferences", key: "preferences", icon: IconSettings },
 ] as const;

@@ -1,31 +1,30 @@
-import type { Coupon, CouponDiscount, CouponIneligibleReason } from "../domain/coupons";
-import type { CouponIneligibleReasonCode, CouponRecord } from "./contract";
+import type { Coupon, CouponDiscount } from "../domain/coupons";
+import type { CouponDiscountTypeCode, CouponRecord } from "./contract";
 
-const kinds = { RESTAURANT: "restaurant", BIRTHDAY: "birthday", SHOP: "shop" } as const;
-const scopes = { RESTAURANT: "restaurant", SHOP: "shop" } as const;
-const statuses = { AVAILABLE: "available", USED: "used", EXPIRED: "expired" } as const;
+const statuses = { AVAILABLE: "available", APPLIED: "applied", USED: "used", EXPIRED: "expired" } as const;
+const funders = { RESTAURANT: "restaurant", PLATFORM: "platform" } as const;
 
-export const ineligibleReasons: Record<CouponIneligibleReasonCode, CouponIneligibleReason> = {
-  NOT_AVAILABLE: "notAvailable",
-  SHOP_ONLY: "shopOnly",
-  OTHER_RESTAURANT: "otherRestaurant",
-  MIN_SPEND: "minSpend",
-};
-
-function mapDiscount(record: CouponRecord): CouponDiscount {
-  if (record.discountType === "AMOUNT") return { type: "amount", value: record.discountValue ?? 0 };
-  if (record.discountType === "PERCENT") {
-    return { type: "percent", value: record.discountValue ?? 0, max: record.maxDiscount ?? undefined };
-  }
-  return { type: "item" };
+/** Any record carrying coupon terms (wallet, public, rule or reservation coupon). */
+export function mapDiscount(record: {
+  discountType: CouponDiscountTypeCode;
+  discountValue: number;
+  maxDiscount: number | null;
+}): CouponDiscount {
+  return record.discountType === "AMOUNT"
+    ? { type: "amount", value: record.discountValue }
+    : { type: "percent", value: record.discountValue, max: record.maxDiscount ?? undefined };
 }
 
-/** API record -> UI domain model. The only place that knows the wire format. */
+export function mapFunder(code: keyof typeof funders) {
+  return funders[code];
+}
+
+/** API record -> UI domain model. */
 export function mapCouponRecord(record: CouponRecord): Coupon {
   return {
     id: record.id,
-    kind: kinds[record.kind],
-    scope: scopes[record.scope],
+    ruleId: record.ruleId,
+    fundedBy: funders[record.fundedBy],
     status: statuses[record.status],
     title: record.title,
     description: record.description,
@@ -33,7 +32,9 @@ export function mapCouponRecord(record: CouponRecord): Coupon {
     restaurantSlug: record.restaurant?.slug,
     restaurantName: record.restaurant?.name,
     minSpend: record.minSpend ?? undefined,
-    validFrom: record.validFrom ?? undefined,
+    validFrom: record.validFrom,
     validUntil: record.validUntil,
+    reservationId: record.reservationId ?? undefined,
+    usedAt: record.usedAt ?? undefined,
   };
 }
