@@ -2471,6 +2471,8 @@
     "title": "Đã xảy ra lỗi",
     "description": "Không thể tải trang này. Vui lòng thử lại.",
     "retry": "Thử lại",
-    "home": "Về trang chủ"
+    "home": "Về trang chủ",
+    "notFoundTitle": "Không tìm thấy trang",
+    "notFoundDescription": "Trang này không tồn tại hoặc đã được chuyển đi."
   }
 }
