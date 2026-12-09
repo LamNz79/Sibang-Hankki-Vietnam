@@ -912,7 +912,8 @@
         "stores": "Stores",
         "revenue": "Revenue Analytics",
         "campaigns": "Ads & Banners",
-        "settings": "Access & Settings"
+        "settings": "Access & Settings",
+        "coupons": "Coupons"
       }
     },
     "menu": {
@@ -1397,7 +1398,8 @@
         "reservations": "Reservations",
         "assignments": "Restaurant access",
         "homeContent": "Homepage content",
-        "preferences": "Personal settings"
+        "preferences": "Personal settings",
+        "coupons": "Coupons"
       }
     },
     "dashboard": {
@@ -1747,7 +1749,9 @@
         "loadError": "Unable to load service settings.",
         "waitlist": "On-site waitlist",
         "waitlistDescription": "Guests take a number on the restaurant's tablet and are called in the app.",
-        "waitlistGateBlocked": "The restaurant must be approved and have business hours before the waitlist can be turned on."
+        "waitlistGateBlocked": "The restaurant must be approved and have business hours before the waitlist can be turned on.",
+        "platformCoupons": "Accept Sibang coupons",
+        "platformCouponsDescription": "Turn on only once the restaurant's contract includes this clause. Sibang reimburses the discounts from the monthly settlement report."
       }
     },
     "reservations": {
@@ -2180,6 +2184,11 @@
         "saved": "Waitlist settings saved.",
         "saveError": "Unable to save waitlist settings.",
         "loadError": "Unable to load waitlist settings."
+      },
+      "coupons": {
+        "title": "Coupons",
+        "description": "Create coupons your restaurant pays for. Guests claim them on your restaurant page and use them on a reservation.",
+        "manage": "Manage coupons"
       }
     },
     "bookingSlotsModal": {
@@ -2262,71 +2271,184 @@
       "available": "Available {count}",
       "used": "Used",
       "expired": "Expired",
-      "empty": "No coupons here yet."
+      "empty": "No coupons yet.",
+      "browse": "Find coupons at restaurants"
     },
-    "kind": {
-      "restaurant": "Restaurant",
-      "birthday": "Birthday",
-      "shop": "Shop"
+    "funder": {
+      "restaurant": "Restaurant coupon",
+      "platform": "Sibang coupon"
     },
     "scope": {
-      "shop": "Shop purchases only",
-      "dineIn": "Selected dine-in restaurants"
+      "platform": "Restaurants that accept Sibang coupons"
+    },
+    "discount": {
+      "amount": "{amount} off",
+      "percent": "{value}% off"
     },
     "condition": {
-      "minSpend": "Spend {amount} or more",
-      "maxDiscount": "Maximum discount: {amount}"
+      "minSpend": "On bills from {amount}",
+      "maxDiscount": "Up to {amount} off"
     },
     "validUntil": "Valid until {date}",
-    "validRange": "Valid {from} - {until}",
-    "howToUse": {
-      "restaurant": "Select this coupon for an eligible reservation. Staff will confirm its use when you visit.",
-      "shop": "Apply this coupon at Shop checkout."
-    },
-    "apply": {
-      "title": "Apply a coupon",
-      "guests": "{count, plural, one {# guest} other {# guests}}",
-      "selectedMenu": "Selected menu",
-      "eligible": "Eligible",
-      "reason": {
-        "notAvailable": "Not available",
-        "shopOnly": "Not available for restaurant bookings",
-        "otherRestaurant": "Valid at another restaurant",
-        "minSpend": "Minimum spend not reached"
-      },
-      "subtotal": "Menu subtotal",
-      "discount": "Coupon discount",
-      "freeItem": "Free dessert",
-      "payAtRestaurant": "Pay at restaurant",
-      "note": "One coupon per booking. Staff will verify it at the restaurant.",
-      "submit": "Apply coupon",
-      "applied": "Coupon applied (demo).",
-      "applyError": "Could not apply the coupon. Please try again."
+    "howToUse": "Pick this coupon for an upcoming reservation. When you arrive, staff confirm it and take the discount off your bill.",
+    "status": {
+      "available": "Available",
+      "applied": "On a reservation",
+      "used": "Used",
+      "expired": "Expired"
     },
     "detail": {
       "header": {
         "restaurant": "Restaurant coupon",
-        "birthday": "Birthday coupon",
-        "shop": "Shop coupon"
+        "platform": "Sibang coupon"
       },
       "status": "Coupon status",
-      "linked": "Linked to your account. Valid for one use.",
+      "linked": "Linked to your account. Single use.",
+      "discount": "Discount",
       "validDates": "Valid dates",
       "minSpend": "Minimum spend",
       "maxDiscount": "Maximum discount",
       "whereToUse": "Where to use",
-      "usesAvailable": "Uses available",
+      "usedAt": "Used on",
       "howToUse": "How to use",
-      "noStacking": "Cannot be combined with another coupon.",
-      "findTime": "Find an eligible time",
-      "goToShop": "Go to Shop"
+      "noStacking": "One coupon per reservation.",
+      "viewReservation": "View reservation",
+      "bookRestaurant": "Book at this restaurant",
+      "pickReservation": "Choose a reservation"
     },
-    "status": {
-      "available": "Available",
-      "used": "Used",
-      "expired": "Expired"
+    "apply": {
+      "title": "Choose a coupon",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "current": "On this reservation",
+      "none": "You have no coupons you can use.",
+      "findCoupons": "See this restaurant's coupons",
+      "reason": {
+        "notAvailable": "Not available",
+        "otherRestaurant": "For another restaurant only",
+        "outsideValidity": "Outside the coupon's dates"
+      },
+      "note": "One coupon per reservation. Staff confirm it and work out the discount on your bill when you arrive.",
+      "submit": "Use this coupon",
+      "applied": "Coupon added to your reservation.",
+      "error": {
+        "notApplicable": "This restaurant doesn't accept this coupon.",
+        "expired": "This coupon has expired.",
+        "notAvailable": "This coupon is on another reservation or not valid yet.",
+        "reservationState": "This reservation's coupon can no longer be changed.",
+        "generic": "Couldn't add the coupon. Please try again."
+      }
     },
-    "loadError": "Could not load coupons. Please try again."
+    "claim": {
+      "title": "Restaurant coupons",
+      "action": "Claim",
+      "done": "Claimed",
+      "signIn": "Sign in to claim",
+      "claimed": "Coupon saved to your wallet.",
+      "error": {
+        "soldOut": "This coupon has run out.",
+        "alreadyClaimed": "You already claimed this coupon.",
+        "expired": "This coupon has expired.",
+        "notStarted": "This coupon isn't available yet.",
+        "generic": "Couldn't claim the coupon. Please try again."
+      }
+    },
+    "reservation": {
+      "title": "Coupon",
+      "empty": "No coupon on this reservation.",
+      "use": "Use a coupon",
+      "change": "Change coupon",
+      "remove": "Remove coupon",
+      "removeError": "Couldn't remove the coupon. Please try again.",
+      "applied": "Staff will confirm the coupon when you arrive.",
+      "confirmed": "{discount} off a {bill} bill."
+    },
+    "staff": {
+      "title": "Guest's coupon",
+      "restaurantFunded": "Restaurant coupon: the restaurant covers the discount.",
+      "platformFunded": "Sibang coupon: Sibang reimburses the discount to the restaurant.",
+      "afterCheckIn": "Confirm the coupon after the guest checks in.",
+      "billLabel": "Bill total",
+      "billHint": "Amount before the discount.",
+      "belowMin": "The bill is below the {amount} minimum.",
+      "discountPreview": "Discount",
+      "confirm": "Confirm coupon",
+      "reject": "Don't apply",
+      "confirmed": "{discount} off a {bill} bill.",
+      "rejectTitle": "Don't apply the coupon?",
+      "rejectDescription": "The coupon goes back to the guest's wallet for next time.",
+      "rejectReason": "Reason",
+      "rejectKeep": "Back",
+      "rejectConfirm": "Don't apply",
+      "error": {
+        "minSpend": "The bill is below the coupon's minimum spend.",
+        "budget": "This Sibang coupon's budget is used up.",
+        "expired": "The coupon was turned off or has expired.",
+        "reservationState": "Coupons can only be confirmed after check-in.",
+        "alreadyUsed": "This coupon was already confirmed.",
+        "generic": "Couldn't save. Please try again."
+      }
+    },
+    "rules": {
+      "ownerTitle": "Coupons",
+      "adminTitle": "Sibang coupons",
+      "adminDescription": "Coupons Sibang pays for, usable at restaurants that accept Sibang coupons.",
+      "intro": {
+        "owner": "Your restaurant creates and pays for these discounts. Guests claim them on your restaurant page.",
+        "admin": "Set a budget to cap how much Sibang reimburses for each coupon."
+      },
+      "create": "New coupon",
+      "createTitle": "New coupon",
+      "editTitle": "Edit coupon",
+      "edit": "Edit",
+      "empty": "No coupons yet.",
+      "loadError": "Couldn't load coupons.",
+      "saved": "Coupon saved.",
+      "saveError": "Couldn't save the coupon. Please try again.",
+      "invalid": "Some coupon details aren't valid. Check the discount, dates and issue limit.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "state": {
+        "active": "Running",
+        "scheduled": "Scheduled",
+        "ended": "Ended",
+        "inactive": "Off"
+      },
+      "issued": "Issued {count}/{limit}",
+      "budget": "Budget {amount}",
+      "editWarning": "{count, plural, one {# guest has} other {# guests have}} claimed this coupon. A new discount also applies to the coupons they hold.",
+      "field": {
+        "title": "Coupon name",
+        "description": "Description",
+        "discountType": "Discount type",
+        "amount": "Amount",
+        "percent": "Percent",
+        "amountValue": "Amount off",
+        "percentValue": "Percent off",
+        "maxDiscount": "Maximum discount",
+        "minSpend": "Minimum bill",
+        "issueLimit": "Issue limit",
+        "optional": "Leave empty for no limit",
+        "budget": "Budget",
+        "budgetHint": "Total discount cap. Leave empty for no limit.",
+        "validity": "Valid dates",
+        "validityHint": "Vietnam time, last day included.",
+        "active": "On",
+        "activeHint": "Turn off to stop issuing and accepting this coupon."
+      }
+    },
+    "settlement": {
+      "title": "Sibang coupon settlement",
+      "description": "Confirmed Sibang coupon discounts per restaurant. Sibang pays restaurants outside the app.",
+      "month": "Month",
+      "csv": "Download CSV",
+      "loadError": "Couldn't load the settlement report.",
+      "empty": "No Sibang coupons were used this month.",
+      "restaurant": "Restaurant",
+      "count": "Uses",
+      "total": "Discount",
+      "sum": "Total"
+    },
+    "loadError": "Couldn't load coupons. Please try again."
   },
   "PreOrder": {
     "payAtRestaurant": "Pay at restaurant",
@@ -2337,6 +2459,12 @@
       "ACCEPTED": "Accepted",
       "DECLINED": "Declined",
       "CANCELLED": "Cancelled"
+    },
+    "coupon": {
+      "discount": "Coupon discount (estimated)",
+      "estimatedTotal": "Estimated after discount",
+      "belowMinSpend": "Coupon \"{title}\" needs a bill of at least {amount}.",
+      "note": "The final discount is calculated on the actual bill at check-in."
     }
   }
 }

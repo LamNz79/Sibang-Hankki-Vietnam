@@ -12,6 +12,8 @@ export type RestaurantServiceSettings = {
   waitlistQueuePrefix: string;
   /** 1-10; one more call is rejected and staff mark the ticket no-show */
   waitlistMaxCalls: number;
+  /** Admin-only: the restaurant accepts Sibang-funded coupons (contract clause; Sibang reimburses the discount). */
+  platformCouponsEnabled: boolean;
 };
 
 export type OwnerServiceSettingsUpdate = Pick<

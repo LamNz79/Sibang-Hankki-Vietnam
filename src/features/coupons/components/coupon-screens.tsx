@@ -1,46 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { Box, Button, Divider, Group, Loader, Radio, SegmentedControl, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { useTranslations } from "next-intl";
+import { Alert, Box, Button, Divider, Group, Loader, Radio, SegmentedControl, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconCake, IconChevronRight, IconShoppingBag, IconTicket, IconToolsKitchen2 } from "@tabler/icons-react";
+import { IconChevronRight, IconTicket, IconToolsKitchen2 } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { PrimaryActionButton, StatusBadge, SurfaceCard } from "@/components/ui";
+import { useCustomerReservationState } from "@/features/reservations/hooks/use-customer-reservations";
 import { uiColors, uiRadii } from "@/theme";
-import type { Coupon, CouponStatus } from "../domain/coupons";
-import { demoReservationDraft } from "../data/demo-coupon-api";
-import { useApplyCoupon, useCouponEligibility, useMyCoupon, useMyCoupons } from "../hooks/use-coupons";
-
-function useCouponFormat() {
-  const t = useTranslations("Coupons");
-  const locale = useLocale();
-  const money = (value: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: "VND", maximumFractionDigits: 0 }).format(value);
-  const date = (value: string) =>
-    new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
-
-  return {
-    t,
-    money,
-    where: (coupon: Coupon) =>
-      coupon.scope === "shop" ? t("scope.shop") : coupon.restaurantName ?? t("scope.dineIn"),
-    condition: (coupon: Coupon) =>
-      coupon.minSpend
-        ? t("condition.minSpend", { amount: money(coupon.minSpend) })
-        : coupon.discount.type === "percent" && coupon.discount.max
-          ? t("condition.maxDiscount", { amount: money(coupon.discount.max) })
-          : null,
-    dates: (coupon: Coupon) =>
-      coupon.validFrom ? `${date(coupon.validFrom)} - ${date(coupon.validUntil)}` : date(coupon.validUntil),
-    validity: (coupon: Coupon) =>
-      coupon.validFrom
-        ? t("validRange", { from: date(coupon.validFrom), until: date(coupon.validUntil) })
-        : t("validUntil", { date: date(coupon.validUntil) }),
-  };
-}
+import { couponErrorCode } from "../data/coupon-api";
+import { couponIneligibleReason, type Coupon, type CouponFunder, type CouponStatus } from "../domain/coupons";
+import { useAttachCoupon, useMyCoupon, useMyCoupons } from "../hooks/use-coupons";
+import { useCouponFormat } from "./coupon-format";
 
 function QueryState({ isError }: { isError: boolean }) {
   const t = useTranslations("Coupons");
@@ -51,31 +25,36 @@ function QueryState({ isError }: { isError: boolean }) {
   );
 }
 
-const kindStyle = {
+export const funderStyle: Record<CouponFunder, { icon: typeof IconTicket; color: string; surface: string }> = {
   restaurant: { icon: IconToolsKitchen2, color: uiColors.brandPrimary, surface: uiColors.brandPrimarySubtle },
-  birthday: { icon: IconCake, color: uiColors.accentVipText, surface: uiColors.accentVipSurface },
-  shop: { icon: IconShoppingBag, color: uiColors.statusSuccessText, surface: uiColors.statusSuccessSurface },
-} as const;
+  platform: { icon: IconTicket, color: uiColors.statusSuccessText, surface: uiColors.statusSuccessSurface },
+};
 
-const statusTone = { available: "success", used: "neutral", expired: "error" } as const;
+const statusTone = { available: "success", applied: "warning", used: "neutral", expired: "error" } as const;
+
+type WalletTab = "available" | "used" | "expired";
+// An applied coupon is still the customer's to use (or detach), so it stays on the first tab.
+const tabOf = (status: CouponStatus): WalletTab => (status === "applied" ? "available" : status);
 
 export function CouponWalletScreen() {
   const f = useCouponFormat();
   const { t } = f;
-  const [status, setStatus] = useState<CouponStatus>("available");
+  const [tab, setTab] = useState<WalletTab>("available");
   const { data: coupons = [], isPending, isError } = useMyCoupons();
-  const count = (value: CouponStatus) => coupons.filter((coupon) => coupon.status === value).length;
-  const visible = coupons.filter((coupon) => coupon.status === status);
+  const visible = coupons.filter((coupon) => tabOf(coupon.status) === tab);
 
   return (
     <MobileShell title={t("wallet.title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
       <SegmentedControl
         fullWidth
         color="warmCoral"
-        value={status}
-        onChange={(value) => setStatus(value as CouponStatus)}
+        value={tab}
+        onChange={(value) => setTab(value as WalletTab)}
         data={[
-          { value: "available", label: t("wallet.available", { count: count("available") }) },
+          {
+            value: "available",
+            label: t("wallet.available", { count: coupons.filter((c) => tabOf(c.status) === "available").length }),
+          },
           { value: "used", label: t("wallet.used") },
           { value: "expired", label: t("wallet.expired") },
         ]}
@@ -84,31 +63,41 @@ export function CouponWalletScreen() {
       {isPending || isError ? (
         <QueryState isError={isError} />
       ) : visible.length === 0 ? (
-        <Text ta="center" c={uiColors.textSecondary}>{t("wallet.empty")}</Text>
+        <Stack align="center" gap="xs" py="md">
+          <Text ta="center" c={uiColors.textSecondary}>{t("wallet.empty")}</Text>
+          {tab === "available" ? (
+            <Button component={Link} href="/restaurants" variant="light" color="warmCoral">
+              {t("wallet.browse")}
+            </Button>
+          ) : null}
+        </Stack>
       ) : (
         visible.map((coupon) => {
-          const condition = f.condition(coupon);
-          const kind = kindStyle[coupon.kind];
-          const KindIcon = kind.icon;
-          const active = coupon.status === "available";
+          const style = funderStyle[coupon.fundedBy];
+          const FunderIcon = style.icon;
+          const usable = coupon.status === "available" || coupon.status === "applied";
+          const conditions = f.conditions(coupon.discount, coupon.minSpend);
           return (
-            // Whole ticket is the tap target; "View details" is only the visual cue.
+            // Whole ticket is the tap target; the chevron is only the visual cue.
             <Link key={coupon.id} href={`/my/coupons/${coupon.id}`} style={{ color: "inherit", textDecoration: "none" }}>
-              <SurfaceCard p={0} style={{ overflow: "hidden", opacity: active ? 1 : 0.6 }}>
+              <SurfaceCard p={0} style={{ overflow: "hidden", opacity: usable ? 1 : 0.6 }}>
                 <Group gap={0} wrap="nowrap" align="stretch">
-                  <Box w={64} style={{ background: kind.surface, display: "flex", alignItems: "center", justifyContent: "center", borderRight: `2px dashed ${uiColors.border}` }}>
-                    <KindIcon size={28} color={kind.color} />
+                  <Box w={64} style={{ background: style.surface, display: "flex", alignItems: "center", justifyContent: "center", borderRight: `2px dashed ${uiColors.border}` }}>
+                    <FunderIcon size={28} color={style.color} />
                   </Box>
                   <Stack gap={4} p="md" style={{ flex: 1, minWidth: 0 }}>
                     <Group justify="space-between" wrap="nowrap">
-                      <Text size="xs" fw={800} tt="uppercase" c={kind.color}>{t(`kind.${coupon.kind}`)}</Text>
-                      {!active ? <StatusBadge tone={statusTone[coupon.status]}>{t(`status.${coupon.status}`)}</StatusBadge> : null}
+                      <Text size="xs" fw={800} c={style.color}>{t(`funder.${coupon.fundedBy}`)}</Text>
+                      {coupon.status !== "available" ? (
+                        <StatusBadge tone={statusTone[coupon.status]}>{t(`status.${coupon.status}`)}</StatusBadge>
+                      ) : null}
                     </Group>
                     <Title order={3}>{coupon.title}</Title>
-                    <Text size="sm">{f.where(coupon)}</Text>
-                    {condition ? <Text size="sm" c={uiColors.textSecondary}>{condition}</Text> : null}
+                    <Text size="sm" fw={700}>{f.discount(coupon.discount)}</Text>
+                    <Text size="sm">{coupon.restaurantName ?? t("scope.platform")}</Text>
+                    {conditions.length ? <Text size="sm" c={uiColors.textSecondary}>{conditions.join(" · ")}</Text> : null}
                     <Group justify="space-between" mt={4} wrap="nowrap">
-                      <Text size="xs" c={uiColors.textMuted}>{f.validity(coupon)}</Text>
+                      <Text size="xs" c={uiColors.textMuted}>{f.validUntil(coupon.validUntil)}</Text>
                       <IconChevronRight size={18} color={uiColors.brandPrimary} style={{ flexShrink: 0 }} aria-hidden />
                     </Group>
                   </Stack>
@@ -144,29 +133,30 @@ export function CouponDetailScreen({ couponId }: { couponId: string }) {
     );
   }
 
-  const kind = kindStyle[coupon.kind];
-  const KindIcon = kind.icon;
-  const active = coupon.status === "available";
+  const style = funderStyle[coupon.fundedBy];
+  const FunderIcon = style.icon;
+  const usable = coupon.status === "available" || coupon.status === "applied";
   const rows = [
-    { label: t("detail.validDates"), value: f.dates(coupon) },
+    { label: t("detail.discount"), value: f.discount(coupon.discount) },
+    { label: t("detail.validDates"), value: f.validRange(coupon.validFrom, coupon.validUntil) },
     coupon.minSpend ? { label: t("detail.minSpend"), value: money(coupon.minSpend) } : null,
     coupon.discount.type === "percent" && coupon.discount.max
       ? { label: t("detail.maxDiscount"), value: money(coupon.discount.max) }
       : null,
-    { label: t("detail.whereToUse"), value: f.where(coupon) },
-    { label: t("detail.usesAvailable"), value: active ? "1" : "0" },
+    { label: t("detail.whereToUse"), value: coupon.restaurantName ?? t("scope.platform") },
+    coupon.usedAt ? { label: t("detail.usedAt"), value: f.date(coupon.usedAt) } : null,
   ].filter((row) => row !== null);
 
   return (
-    <MobileShell title={t(`detail.header.${coupon.kind}`)} backHref="/my/coupons" bottomNav={<BottomNav activePath="/my" />}>
-      <SurfaceCard p="xl" style={{ background: kind.surface, opacity: active ? 1 : 0.7 }}>
+    <MobileShell title={t(`detail.header.${coupon.fundedBy}`)} backHref="/my/coupons" bottomNav={<BottomNav activePath="/my" />}>
+      <SurfaceCard p="xl" style={{ background: style.surface, opacity: usable ? 1 : 0.7 }}>
         <Stack align="center" gap="xs">
           <ThemeIcon size={56} radius="xl" variant="white">
-            <KindIcon size={30} color={kind.color} />
+            <FunderIcon size={30} color={style.color} />
           </ThemeIcon>
-          <Text size="xs" fw={800} tt="uppercase" c={kind.color}>{t(`kind.${coupon.kind}`)}</Text>
+          <Text size="xs" fw={800} c={style.color}>{t(`funder.${coupon.fundedBy}`)}</Text>
           <Title order={2} ta="center">{coupon.title}</Title>
-          <Text size="sm" ta="center" c={uiColors.textSecondary}>{coupon.description}</Text>
+          {coupon.description ? <Text size="sm" ta="center" c={uiColors.textSecondary}>{coupon.description}</Text> : null}
         </Stack>
       </SurfaceCard>
 
@@ -185,149 +175,152 @@ export function CouponDetailScreen({ couponId }: { couponId: string }) {
       <SurfaceCard p="md">
         <Stack gap="xs">
           <Text fw={800}>{t("detail.howToUse")}</Text>
-          <Text size="sm">{coupon.scope === "shop" ? t("howToUse.shop") : t("howToUse.restaurant")}</Text>
+          <Text size="sm">{t("howToUse")}</Text>
           <Text size="sm" c={uiColors.textSecondary}>{t("detail.noStacking")}</Text>
         </Stack>
       </SurfaceCard>
 
-      {active ? (
+      {coupon.status === "applied" && coupon.reservationId ? (
+        <Button component={Link} href={`/reservations/${coupon.reservationId}`} color="warmCoral" size="lg" fullWidth radius={uiRadii.control}>
+          {t("detail.viewReservation")}
+        </Button>
+      ) : coupon.status === "available" ? (
         <Button
           component={Link}
-          href={coupon.scope === "shop" ? "/shop" : "/my/coupons/apply"}
+          href={coupon.restaurantSlug ? `/restaurants/${coupon.restaurantSlug}` : "/reservations"}
           color="warmCoral"
           size="lg"
           fullWidth
           radius={uiRadii.control}
         >
-          {coupon.scope === "shop" ? t("detail.goToShop") : t("detail.findTime")}
+          {coupon.restaurantSlug ? t("detail.bookRestaurant") : t("detail.pickReservation")}
         </Button>
       ) : null}
     </MobileShell>
   );
 }
 
-export function ApplyCouponScreen() {
+const attachErrorKeys: Partial<Record<string, string>> = {
+  COUPON_NOT_APPLICABLE: "notApplicable",
+  COUPON_EXPIRED: "expired",
+  COUPON_NOT_AVAILABLE: "notAvailable",
+  COUPON_ALREADY_USED: "notAvailable",
+  COUPON_RESERVATION_STATE: "reservationState",
+};
+
+/** Pick one wallet coupon for an upcoming account reservation; staff confirm it at check-in. */
+export function ApplyCouponScreen({ reservationId }: { reservationId: string }) {
   const f = useCouponFormat();
-  const { t, money } = f;
-  const locale = useLocale();
-  const draft = demoReservationDraft;
-  const subtotal = draft.menu.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const { t } = f;
+  const router = useRouter();
+  const { reservation, isLoading } = useCustomerReservationState(reservationId);
   const coupons = useMyCoupons();
-  const eligibility = useCouponEligibility({ restaurantSlug: draft.restaurantSlug, subtotal, reservationId: draft.reservationId });
-  const applyCoupon = useApplyCoupon();
-  const checks = new Map((eligibility.data ?? []).map((check) => [check.couponId, check]));
-  const options = (coupons.data ?? []).filter((coupon) => coupon.status === "available" && checks.has(coupon.id));
+  const attach = useAttachCoupon(reservationId);
   const [pickedId, setPickedId] = useState<string | null>(null);
-  // Default to the first eligible coupon until the customer picks one.
-  const selectedId = pickedId ?? options.find((coupon) => checks.get(coupon.id)?.reason === null)?.id ?? null;
-  const selected = options.find((coupon) => coupon.id === selectedId) ?? null;
-  const discount = selected ? checks.get(selected.id)?.discountAmount ?? 0 : 0;
-  const bookingDate = new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(draft.startsAt));
+  const backHref = `/reservations/${reservationId}`;
+
+  if (isLoading || coupons.isPending || coupons.isError) {
+    return (
+      <MobileShell title={t("apply.title")} backHref={backHref} bottomNav={<BottomNav activePath="/reservations" />}>
+        <QueryState isError={coupons.isError} />
+      </MobileShell>
+    );
+  }
+  if (!reservation?.accountLinked) notFound();
+
+  const booking = {
+    restaurantSlug: reservation.restaurantSlug,
+    // Same fixed +07:00 the rest of the app uses for restaurant-local dates (Vietnam has no DST).
+    startsAt: `${reservation.date}T${reservation.time}:00+07:00`,
+  };
+  // The coupon already on this reservation is shown as the current choice.
+  const options = coupons.data
+    .filter((coupon) => coupon.status === "available" || coupon.reservationId === reservationId)
+    .map((coupon) => ({
+      coupon,
+      reason: coupon.reservationId === reservationId ? null : couponIneligibleReason(coupon, booking),
+    }))
+    .sort((a, b) => Number(a.reason !== null) - Number(b.reason !== null));
+  const currentId = reservation.coupon?.couponId ?? null;
+  const selectedId = pickedId ?? currentId ?? options.find((option) => option.reason === null)?.coupon.id ?? null;
+  const errorKey = attach.isError ? attachErrorKeys[couponErrorCode(attach.error) ?? ""] ?? "generic" : null;
 
   return (
-    <MobileShell title={t("apply.title")} backHref="/my/coupons" bottomNav={<BottomNav activePath="/reservations" />}>
+    <MobileShell title={t("apply.title")} backHref={backHref} bottomNav={<BottomNav activePath="/reservations" />}>
       <SurfaceCard p="md">
         <Stack gap={4}>
-          <Title order={3}>{draft.restaurantName}</Title>
+          <Title order={3}>{reservation.restaurantName}</Title>
           <Text size="sm" c={uiColors.textSecondary}>
-            {bookingDate} · {t("apply.guests", { count: draft.partySize })}
+            {f.date(booking.startsAt)} · {reservation.time} · {t("apply.guests", { count: reservation.guests })}
           </Text>
         </Stack>
       </SurfaceCard>
 
-      <SurfaceCard p="md">
-        <Group justify="space-between">
-          <Text fw={700}>{t("apply.selectedMenu")}</Text>
-          <Text fw={800}>{money(subtotal)}</Text>
-        </Group>
-        {draft.menu.map((item) => (
-          <Text key={item.name} size="sm" c={uiColors.textSecondary}>
-            {item.name} × {item.quantity}
-          </Text>
-        ))}
-      </SurfaceCard>
-
-      {coupons.isPending || eligibility.isPending || coupons.isError || eligibility.isError ? (
-        <QueryState isError={coupons.isError || eligibility.isError} />
+      {options.length === 0 ? (
+        <Stack align="center" gap="xs" py="md">
+          <Text ta="center" c={uiColors.textSecondary}>{t("apply.none")}</Text>
+          <Button component={Link} href={`/restaurants/${reservation.restaurantSlug}`} variant="light" color="warmCoral">
+            {t("apply.findCoupons")}
+          </Button>
+        </Stack>
       ) : (
-      <Radio.Group value={selectedId} onChange={setPickedId} aria-label={t("apply.title")}>
-        <Stack gap="sm">
-          {options.map((coupon) => {
-            const reason = checks.get(coupon.id)?.reason ?? null;
-            const condition = f.condition(coupon);
-            return (
-              <Radio.Card key={coupon.id} value={coupon.id} disabled={reason !== null} radius="lg" p="md"
-                style={{ opacity: reason ? 0.55 : 1 }}>
-                <Group wrap="nowrap" align="flex-start">
-                  <Radio.Indicator />
-                  <Stack gap={2} style={{ flex: 1 }}>
-                    <Text fw={800}>{coupon.title}</Text>
-                    <Text size="sm" c={uiColors.textSecondary}>
-                      {[f.where(coupon), condition].filter(Boolean).join(" · ")}
-                    </Text>
-                    {reason ? (
-                      <Text size="xs" c={uiColors.textMuted}>{t(`apply.reason.${reason}`)}</Text>
-                    ) : (
-                      <StatusBadge tone="success" style={{ alignSelf: "flex-start" }}>{t("apply.eligible")}</StatusBadge>
-                    )}
-                  </Stack>
-                </Group>
-              </Radio.Card>
-            );
-          })}
-        </Stack>
-      </Radio.Group>
+        <Radio.Group value={selectedId} onChange={setPickedId} aria-label={t("apply.title")}>
+          <Stack gap="sm">
+            {options.map(({ coupon, reason }) => (
+              <CouponOption key={coupon.id} coupon={coupon} reason={reason} current={coupon.id === currentId} />
+            ))}
+          </Stack>
+        </Radio.Group>
       )}
-
-      <SurfaceCard p="md">
-        <Stack gap="xs">
-          <Group justify="space-between">
-            <Text size="sm">{t("apply.subtotal")}</Text>
-            <Text size="sm">{money(subtotal)}</Text>
-          </Group>
-          <Group justify="space-between">
-            <Text size="sm">{t("apply.discount")}</Text>
-            <Text size="sm" c={uiColors.brandPrimary}>
-              {selected?.discount.type === "item" ? t("apply.freeItem") : "- " + money(discount)}
-            </Text>
-          </Group>
-          <Divider />
-          <Group justify="space-between">
-            <Text fw={800}>{t("apply.payAtRestaurant")}</Text>
-            <Text fw={800}>{money(subtotal - discount)}</Text>
-          </Group>
-        </Stack>
-      </SurfaceCard>
 
       <Group gap={6} wrap="nowrap" align="flex-start">
         <IconTicket size={16} color={uiColors.textMuted} />
         <Text size="xs" c={uiColors.textMuted}>{t("apply.note")}</Text>
       </Group>
 
+      {errorKey ? <Alert color="red" role="alert">{t(`apply.error.${errorKey}`)}</Alert> : null}
+
       <PrimaryActionButton
         color="warmCoral"
         size="lg"
-        disabled={!selected}
-        loading={applyCoupon.isPending}
+        disabled={!selectedId || selectedId === currentId}
+        loading={attach.isPending}
         onClick={() =>
-          selected &&
-          applyCoupon.mutate(
-            { reservationId: draft.reservationId, couponId: selected.id },
-            {
-              onSuccess: () => notifications.show({ message: t("apply.applied"), color: "teal" }),
-              onError: () => notifications.show({ message: t("apply.applyError"), color: "red" }),
+          selectedId &&
+          attach.mutate(selectedId, {
+            onSuccess: () => {
+              notifications.show({ message: t("apply.applied"), color: "teal" });
+              router.push(backHref);
             },
-          )
+          })
         }
       >
         {t("apply.submit")}
       </PrimaryActionButton>
     </MobileShell>
+  );
+}
+
+function CouponOption({ coupon, reason, current }: { coupon: Coupon; reason: string | null; current: boolean }) {
+  const f = useCouponFormat();
+  const { t } = f;
+  return (
+    <Radio.Card value={coupon.id} disabled={reason !== null} radius="lg" p="md" style={{ opacity: reason ? 0.55 : 1 }}>
+      <Group wrap="nowrap" align="flex-start">
+        <Radio.Indicator />
+        <Stack gap={2} style={{ flex: 1 }}>
+          <Text fw={800}>{coupon.title}</Text>
+          <Text size="sm" fw={700}>{f.discount(coupon.discount)}</Text>
+          <Text size="sm" c={uiColors.textSecondary}>
+            {[coupon.restaurantName ?? t("scope.platform"), ...f.conditions(coupon.discount, coupon.minSpend)].join(" · ")}
+          </Text>
+          {reason ? (
+            <Text size="xs" c={uiColors.textMuted}>{t(`apply.reason.${reason}`)}</Text>
+          ) : current ? (
+            <StatusBadge tone="warning" style={{ alignSelf: "flex-start" }}>{t("apply.current")}</StatusBadge>
+          ) : null}
+        </Stack>
+      </Group>
+    </Radio.Card>
   );
 }

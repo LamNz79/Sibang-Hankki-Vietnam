@@ -28,8 +28,10 @@ import {
   IconHelpCircle,
   IconPlus,
   IconRefresh,
+  IconTicket,
   IconTrash,
 } from "@tabler/icons-react";
+import Link from "next/link";
 import { LanguageSelect } from "@/features/i18n";
 import { ChangePasswordButton } from "@/features/auth/components/change-password-button";
 import { LogoutButton } from "@/features/auth/components/logout-button";
@@ -300,6 +302,14 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
           <OwnerPreOrderSettingsCard />
 
           <OwnerWaitlistSettingsCard />
+
+          {/* The bottom nav is full at 375px, so coupons live under Settings (owner-only like this page). */}
+          <SectionCard title={pageT("coupons.title")} icon={IconTicket}>
+            <Text size="sm" c={uiColors.textSecondary}>{pageT("coupons.description")}</Text>
+            <Button component={Link} href="/owner/coupons" variant="light" color="warmCoral">
+              {pageT("coupons.manage")}
+            </Button>
+          </SectionCard>
 
           <SectionCard
             title={pageT("hours.title")}

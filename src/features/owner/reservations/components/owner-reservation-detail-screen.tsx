@@ -24,6 +24,7 @@ import {
   IconUserX,
   IconX,
 } from "@tabler/icons-react";
+import { OwnerReservationCouponCard } from "@/features/coupons/components/owner-reservation-coupon-card";
 import { OwnerShell } from "@/features/owner/shared";
 import {
   useOwnerReservation,
@@ -352,6 +353,14 @@ export function OwnerReservationDetailScreen() {
             onDecline={actions.declinePreOrder}
             pending={actions.isPending}
             error={actions.isError}
+          />
+        ) : null}
+
+        {reservation.coupon ? (
+          <OwnerReservationCouponCard
+            reservationId={reservation.id}
+            coupon={reservation.coupon}
+            arrived={displayStatus === ReservationStatus.Confirmed && hasArrived}
           />
         ) : null}
 

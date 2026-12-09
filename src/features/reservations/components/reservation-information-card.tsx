@@ -73,7 +73,7 @@ export function ReservationInformationCard({
         value={reservation.preOrder ?? (reservation.menuPreOrder ? undefined : t("noPreOrder"))}
       >
         {reservation.menuPreOrder ? (
-          <PreOrderSummary preOrder={reservation.menuPreOrder} />
+          <PreOrderSummary preOrder={reservation.menuPreOrder} coupon={reservation.coupon} />
         ) : null}
       </DetailRow>
       <Divider color={uiColors.border} />

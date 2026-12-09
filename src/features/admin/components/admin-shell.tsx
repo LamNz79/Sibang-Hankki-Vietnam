@@ -19,6 +19,7 @@ import {
   IconPhoto,
   IconToolsKitchen2,
   IconSettings,
+  IconTicket,
   IconUsers,
 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
@@ -35,6 +36,7 @@ const adminNavigation = [
   { href: "/admin/customers", labelKey: "customers", icon: IconUsers, ownerOnly: false },
   { href: "/admin/menu", labelKey: "menu", icon: IconToolsKitchen2, ownerOnly: true },
   { href: "/admin/media", labelKey: "media", icon: IconPhoto, ownerOnly: true },
+  { href: "/admin/coupons", labelKey: "coupons", icon: IconTicket, ownerOnly: true },
   { href: "/admin/settings", labelKey: "settings", icon: IconSettings, ownerOnly: true },
 ] as const;
 

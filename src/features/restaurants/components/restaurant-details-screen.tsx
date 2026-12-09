@@ -8,6 +8,7 @@ import { notifications } from "@mantine/notifications";
 import { IconCash, IconClock, IconExternalLink, IconHeart, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { MobileShell } from "@/components/layout/customer";
+import { RestaurantCouponsSection } from "@/features/coupons/components/restaurant-coupons-section";
 import { RestaurantMenuSection } from "@/features/restaurants/components/restaurant-menu-section";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import { googleMapsDirectionsUrl } from "@/features/restaurants/domain/google-maps";
@@ -280,6 +281,8 @@ export function RestaurantDetailsScreen({
             </Text>
           </Stack>
       </Card>
+
+      <RestaurantCouponsSection slug={restaurant.slug} />
 
       <RestaurantMenuSection
         categories={menuCategories}

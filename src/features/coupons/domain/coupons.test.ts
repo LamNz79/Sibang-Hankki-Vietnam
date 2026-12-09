@@ -3,55 +3,50 @@ import { couponDiscountAmount, couponIneligibleReason, type Coupon } from "./cou
 
 const restaurantCoupon: Coupon = {
   id: "r",
-  kind: "restaurant",
-  scope: "restaurant",
+  ruleId: "rule-r",
+  fundedBy: "restaurant",
   status: "available",
   title: "t",
   description: null,
   discount: { type: "amount", value: 100_000 },
   restaurantSlug: "anan-saigon",
   minSpend: 500_000,
-  validUntil: "2026-11-30",
+  validFrom: "2026-12-01T00:00:00+07:00",
+  validUntil: "2027-01-01T00:00:00+07:00",
 };
 
-const shopCoupon: Coupon = {
-  id: "s",
-  kind: "shop",
-  scope: "shop",
-  status: "available",
-  title: "t",
-  description: null,
-  discount: { type: "percent", value: 10, max: 50_000 },
-  validUntil: "2026-12-31",
-};
+const platformCoupon: Coupon = { ...restaurantCoupon, id: "p", fundedBy: "platform", restaurantSlug: undefined };
 
 describe("coupon eligibility", () => {
-  const booking = { restaurantSlug: "anan-saigon", subtotal: 700_000 };
+  const booking = { restaurantSlug: "anan-saigon", startsAt: "2026-12-20T19:00:00+07:00" };
 
-  it("accepts a matching restaurant coupon", () => {
+  it("accepts a matching restaurant coupon and a platform coupon anywhere", () => {
     expect(couponIneligibleReason(restaurantCoupon, booking)).toBeNull();
+    expect(couponIneligibleReason(platformCoupon, { ...booking, restaurantSlug: "other" })).toBeNull();
   });
 
-  it("rejects shop, other-restaurant, low-spend and used coupons", () => {
-    expect(couponIneligibleReason(shopCoupon, booking)).toBe("shopOnly");
+  it("rejects other-restaurant, unavailable and out-of-window coupons", () => {
     expect(couponIneligibleReason(restaurantCoupon, { ...booking, restaurantSlug: "other" })).toBe("otherRestaurant");
-    expect(couponIneligibleReason(restaurantCoupon, { ...booking, subtotal: 499_999 })).toBe("minSpend");
-    expect(couponIneligibleReason({ ...restaurantCoupon, status: "used" }, booking)).toBe("notAvailable");
+    expect(couponIneligibleReason({ ...restaurantCoupon, status: "applied" }, booking)).toBe("notAvailable");
+    expect(couponIneligibleReason(restaurantCoupon, { ...booking, startsAt: "2026-11-30T23:59:00+07:00" })).toBe(
+      "outsideValidity",
+    );
+    // validUntil is exclusive
+    expect(couponIneligibleReason(restaurantCoupon, { ...booking, startsAt: "2027-01-01T00:00:00+07:00" })).toBe(
+      "outsideValidity",
+    );
   });
 });
 
-describe("coupon discount", () => {
-  it("applies fixed amounts without exceeding the subtotal", () => {
-    expect(couponDiscountAmount(restaurantCoupon, 700_000)).toBe(100_000);
-    expect(couponDiscountAmount(restaurantCoupon, 80_000)).toBe(80_000);
+describe("coupon discount (mirrors the server)", () => {
+  it("applies fixed amounts without exceeding the bill", () => {
+    expect(couponDiscountAmount({ type: "amount", value: 100_000 }, 700_000)).toBe(100_000);
+    expect(couponDiscountAmount({ type: "amount", value: 100_000 }, 80_000)).toBe(80_000);
   });
 
-  it("caps percent discounts at the maximum", () => {
-    expect(couponDiscountAmount(shopCoupon, 300_000)).toBe(30_000);
-    expect(couponDiscountAmount(shopCoupon, 900_000)).toBe(50_000);
-  });
-
-  it("gives no money discount for item coupons", () => {
-    expect(couponDiscountAmount({ ...restaurantCoupon, discount: { type: "item" } }, 700_000)).toBe(0);
+  it("floors percent discounts and caps them at the maximum", () => {
+    expect(couponDiscountAmount({ type: "percent", value: 10, max: 50_000 }, 300_005)).toBe(30_000);
+    expect(couponDiscountAmount({ type: "percent", value: 10, max: 50_000 }, 900_000)).toBe(50_000);
+    expect(couponDiscountAmount({ type: "percent", value: 15 }, 1_000_000)).toBe(150_000);
   });
 });
