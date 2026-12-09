@@ -1,7 +1,6 @@
-import { OwnerMarketingScreen } from "@/features/owner/marketing";
-import { requireRestaurantOwner } from "@/features/auth/data/server-session";
+import { notFound } from "next/navigation";
 
-export default async function OwnerMarketingPage() {
-  await requireRestaurantOwner();
-  return <OwnerMarketingScreen />;
+// shortcut: OwnerMarketingScreen is hard-coded demo data, so the route is closed; reopen it once a real API backs the screen.
+export default function OwnerMarketingPage() {
+  notFound();
 }

@@ -469,6 +469,7 @@ describe("customer reservation API", () => {
       "/api/customer/account/reservations/reservation-id/cancel",
       {
         method: "POST",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "X-CSRF-TOKEN": "csrf-token",
@@ -501,6 +502,7 @@ describe("customer reservation API", () => {
       "/api/customer/account/reservations/reservation-id/check-in-token",
       {
         method: "POST",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "X-CSRF-TOKEN": "csrf-token",

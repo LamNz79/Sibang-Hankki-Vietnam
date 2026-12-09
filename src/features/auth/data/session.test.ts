@@ -37,6 +37,7 @@ describe("customer registration", () => {
       "/api/auth/register",
       {
         method: "POST",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
@@ -73,6 +74,7 @@ describe("session login", () => {
       "/api/auth/login",
       {
         method: "POST",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "Content-Type": "application/x-www-form-urlencoded",
@@ -105,6 +107,7 @@ describe("session logout", () => {
       "/api/auth/logout",
       {
         method: "POST",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "X-CSRF-TOKEN": "csrf-token",
@@ -132,6 +135,7 @@ describe("password change", () => {
       "/api/auth/password",
       {
         method: "PATCH",
+        signal: expect.any(AbortSignal),
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",

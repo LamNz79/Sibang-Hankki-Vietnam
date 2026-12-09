@@ -2466,5 +2466,11 @@
       "belowMinSpend": "Coupon \"{title}\" cần hóa đơn từ {amount} để áp dụng.",
       "note": "Số tiền giảm cuối cùng được tính trên hóa đơn thực tế khi check-in."
     }
+  },
+  "Errors": {
+    "title": "Đã xảy ra lỗi",
+    "description": "Không thể tải trang này. Vui lòng thử lại.",
+    "retry": "Thử lại",
+    "home": "Về trang chủ"
   }
 }

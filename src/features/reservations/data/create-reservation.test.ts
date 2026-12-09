@@ -41,6 +41,7 @@ describe("create reservation API", () => {
 
     expect(fetchMock).toHaveBeenCalledWith("/api/reservations", {
       method: "POST",
+      signal: expect.any(AbortSignal),
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
