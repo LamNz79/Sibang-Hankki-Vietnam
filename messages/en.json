@@ -1965,7 +1965,9 @@
           "busy": "The camera is busy. Close other apps using it and try again.",
           "unavailable": "The camera could not start. Try again, or register by phone number."
         }
-      }
+      },
+      "nameLabel": "Name (optional)",
+      "nameHint": "So staff can call you when it is your turn."
     },
     "ticket": {
       "title": "Your waiting ticket",
@@ -2036,7 +2038,8 @@
         "NO_SHOW": "No-show"
       },
       "waited": "Waiting {minutes} min",
-      "calls": "Called {count}/{max}"
+      "calls": "Called {count}/{max}",
+      "viewReservation": "View reservation"
     }
   },
   "Navigation": {

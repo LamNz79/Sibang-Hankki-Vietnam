@@ -149,6 +149,11 @@ function EntryCard({
         </Group>
         {who ? <Text size="sm">{who}</Text> : null}
         {detail ? <Text size="xs" c={uiColors.textSecondary}>{detail}</Text> : null}
+        {entry.reservationId ? (
+          <Button component={Link} href={`/owner/reservations/${entry.reservationId}`} variant="light" size="compact-sm" w="fit-content">
+            {t("viewReservation")}
+          </Button>
+        ) : null}
         {children}
       </Stack>
     </Card>

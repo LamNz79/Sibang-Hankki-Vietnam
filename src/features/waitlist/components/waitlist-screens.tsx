@@ -81,6 +81,7 @@ export function VenueWaitlistScreen() {
   const slug = context.data?.slug;
   const [method, setMethod] = useState<"phone" | "qr" | null>(null);
   const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
   const [memberToken, setMemberToken] = useState<string | null>(null);
   const [partySize, setPartySize] = useState<number | string>(2);
   const [ticket, setTicket] = useState<WaitlistTicket | null>(null);
@@ -101,6 +102,7 @@ export function VenueWaitlistScreen() {
     setTicket(null);
     setMethod(null);
     setPhone("");
+    setName("");
     setMemberToken(null);
     setPartySize(2);
   };
@@ -109,7 +111,7 @@ export function VenueWaitlistScreen() {
     keyRef.current ??= crypto.randomUUID();
     const base = { idempotencyKey: keyRef.current, partySize: Number(partySize) || 1 };
     registration.mutate(
-      method === "qr" ? { ...base, method: "MEMBER_QR", memberToken: memberToken! } : { ...base, method: "PHONE", phone },
+      method === "qr" ? { ...base, method: "MEMBER_QR", memberToken: memberToken! } : { ...base, method: "PHONE", phone, customerName: name.trim() || undefined },
       { onSuccess: (record) => setTicket(mapWaitlistEntryRecord(record)) },
     );
   };
@@ -180,16 +182,26 @@ export function VenueWaitlistScreen() {
                   <Button variant="subtle" onClick={reset}>{t("changeMethod")}</Button>
                 </Group>
                 {method === "phone" ? (
-                  <TextInput
-                    label={t("phoneLabel")}
-                    placeholder={t("phonePlaceholder")}
-                    value={phone}
-                    onChange={(event) => edit(setPhone)(event.currentTarget.value)}
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="off"
-                    required
-                  />
+                  <>
+                    <TextInput
+                      label={t("phoneLabel")}
+                      placeholder={t("phonePlaceholder")}
+                      value={phone}
+                      onChange={(event) => edit(setPhone)(event.currentTarget.value)}
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="off"
+                      required
+                    />
+                    <TextInput
+                      label={t("nameLabel")}
+                      description={t("nameHint")}
+                      value={name}
+                      onChange={(event) => edit(setName)(event.currentTarget.value)}
+                      maxLength={120}
+                      autoComplete="off"
+                    />
+                  </>
                 ) : memberToken ? (
                   <Group gap="xs" justify="center">
                     <IconCircleCheck size={22} color={uiColors.statusSuccessText} />
