@@ -1965,7 +1965,9 @@
           "busy": "Camera đang bận. Đóng ứng dụng khác đang dùng camera rồi thử lại.",
           "unavailable": "Không mở được camera. Thử lại hoặc đăng ký bằng số điện thoại."
         }
-      }
+      },
+      "nameLabel": "Tên (không bắt buộc)",
+      "nameHint": "Để nhân viên gọi bạn khi đến lượt."
     },
     "ticket": {
       "title": "Phiếu chờ của bạn",
@@ -2036,7 +2038,8 @@
         "NO_SHOW": "Vắng mặt"
       },
       "waited": "Đã chờ {minutes} phút",
-      "calls": "Đã gọi {count}/{max}"
+      "calls": "Đã gọi {count}/{max}",
+      "viewReservation": "Xem đặt bàn"
     }
   },
   "Navigation": {

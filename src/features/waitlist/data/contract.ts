@@ -42,7 +42,8 @@ export type WaitlistRegistrationRequest = {
   idempotencyKey: string;
   partySize: number;
 } & (
-  | { method: "PHONE"; phone: string }
+  /** Optional guest name, at most 120 characters; blank is sent as absent. */
+  | { method: "PHONE"; phone: string; customerName?: string }
   /** Signed 120 s token from the customer's member QR; never a raw user id. */
   | { method: "MEMBER_QR"; memberToken: string }
 );
@@ -70,6 +71,8 @@ export type WaitlistStaffEntryRecord = WaitlistEntryRecord & {
   seatedAt: string | null;
   closedAt: string | null;
   cancelReason: string | null;
+  /** The walk-in reservation created when staff seated the entry; null if none could be created. */
+  reservationId: string | null;
 };
 
 /** GET /api/owner/waitlist?date=YYYY-MM-DD (defaults to today) */
