@@ -18,7 +18,7 @@ const claimErrorKeys: Partial<Record<string, string>> = {
   COUPON_NOT_AVAILABLE: "notStarted",
 };
 
-/** Claimable coupons on the restaurant page; hidden when there are none or they fail to load. */
+/** The restaurant's coupons: its own to claim, platform ones already in the wallet. Hidden when none or on error. */
 export function RestaurantCouponsSection({ slug }: { slug: string }) {
   const f = useCouponFormat();
   const { t } = f;
@@ -61,7 +61,12 @@ export function RestaurantCouponsSection({ slug }: { slug: string }) {
               {coupon.claimed === undefined ? (
                 // Not signed in as a customer: the server leaves `claimed` out.
                 <Button component={Link} href="/login" size="xs" variant="light" color="warmCoral" style={{ flexShrink: 0 }}>
-                  {t("claim.signIn")}
+                  {t(coupon.fundedBy === "PLATFORM" ? "claim.signInToUse" : "claim.signIn")}
+                </Button>
+              ) : coupon.fundedBy === "PLATFORM" ? (
+                // Platform coupons need no claim: the server adds them to every wallet.
+                <Button component={Link} href="/my/coupons" size="xs" variant="light" color="warmCoral" style={{ flexShrink: 0 }}>
+                  {t("claim.inWallet")}
                 </Button>
               ) : (
                 <Button

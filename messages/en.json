@@ -2345,6 +2345,8 @@
       "title": "Restaurant coupons",
       "action": "Claim",
       "done": "Claimed",
+      "inWallet": "In your wallet",
+      "signInToUse": "Sign in to use",
       "signIn": "Sign in to claim",
       "claimed": "Coupon saved to your wallet.",
       "error": {

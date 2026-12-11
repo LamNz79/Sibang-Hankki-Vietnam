@@ -2345,6 +2345,8 @@
       "title": "레스토랑 쿠폰",
       "action": "받기",
       "done": "받음",
+      "inWallet": "지갑에 있음",
+      "signInToUse": "로그인하고 사용",
       "signIn": "로그인하고 받기",
       "claimed": "쿠폰을 지갑에 저장했습니다.",
       "error": {
