@@ -79,6 +79,10 @@ export type BirthdayRuleRecord = {
   budget: number | null;
   active: boolean;
   issuedCount: number;
+  /** Confirmed redemptions. */
+  usedCount: number;
+  /** Sum of confirmed discounts: what Sibang owes restaurants for this coupon. */
+  spent: number;
 };
 
 export type BirthdayRuleCommand = { reward: RewardCouponRecord; budget: number | null; active: boolean };

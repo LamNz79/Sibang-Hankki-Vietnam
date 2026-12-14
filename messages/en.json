@@ -2559,11 +2559,16 @@
       "budget": "Budget",
       "budgetHint": "Optional. The most Sibang will reimburse in total.",
       "active": "Issuing",
-      "issued": "{count} issued",
       "save": "Save birthday coupon",
       "saved": "Birthday coupon saved.",
       "saveError": "Couldn't save. Please check the details.",
-      "loadError": "Couldn't load the birthday coupon."
+      "loadError": "Couldn't load the birthday coupon.",
+      "stats": {
+        "issued": "Issued",
+        "used": "Used",
+        "spent": "Spent",
+        "spentOfBudget": "Spent of {budget} budget"
+      }
     }
   }
 }

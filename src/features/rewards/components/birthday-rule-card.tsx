@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Alert, Button, Card, Group, Loader, Stack, Switch, Text } from "@mantine/core";
+import { Alert, Button, Card, Group, Loader, SimpleGrid, Stack, Switch, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
+import { MetricCard } from "@/components/ui";
+import { useCouponFormat } from "@/features/coupons/components/coupon-format";
 import { MoneyInput } from "@/features/coupons/components/coupon-rules-screen";
 import { uiColors } from "@/theme";
 import type { BirthdayRuleRecord } from "../data/contract";
@@ -39,6 +41,7 @@ export function BirthdayRuleCard() {
 
 function BirthdayRuleForm({ rule }: { rule: BirthdayRuleRecord | null }) {
   const t = useTranslations("Rewards.admin");
+  const { money } = useCouponFormat();
   const save = useSaveBirthdayRule();
   const [reward, setReward] = useState<RewardCouponForm>(rule ? rewardCouponToForm(rule.reward) : emptyRewardCoupon);
   const [budget, setBudget] = useState<number | "">(rule?.budget ?? "");
@@ -47,10 +50,19 @@ function BirthdayRuleForm({ rule }: { rule: BirthdayRuleRecord | null }) {
 
   return (
     <Stack gap="sm">
+      {rule ? (
+        <SimpleGrid cols={{ base: 1, xs: 3 }} spacing="sm">
+          <MetricCard label={t("stats.issued")} value={rule.issuedCount} />
+          <MetricCard label={t("stats.used")} value={rule.usedCount} />
+          <MetricCard
+            label={rule.budget === null ? t("stats.spent") : t("stats.spentOfBudget", { budget: money(rule.budget) })}
+            value={money(rule.spent)}
+          />
+        </SimpleGrid>
+      ) : null}
       <RewardCouponFields value={reward} onChange={(patch) => setReward((current) => ({ ...current, ...patch }))} />
       <MoneyInput label={t("budget")} description={t("budgetHint")} value={budget} onChange={setBudget} />
       <Switch label={t("active")} checked={active} onChange={(event) => setActive(event.currentTarget.checked)} />
-      {rule ? <Text size="xs" c={uiColors.textSecondary}>{t("issued", { count: rule.issuedCount })}</Text> : null}
       {save.isError ? <Alert color="red" role="alert">{t("saveError")}</Alert> : null}
       <Group justify="flex-end">
         <Button

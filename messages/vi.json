@@ -2559,11 +2559,16 @@
       "budget": "Ngân sách",
       "budgetHint": "Không bắt buộc. Tổng tiền giảm tối đa Sibang trả.",
       "active": "Đang phát",
-      "issued": "Đã phát {count} coupon",
       "save": "Lưu coupon sinh nhật",
       "saved": "Đã lưu coupon sinh nhật.",
       "saveError": "Không lưu được. Vui lòng kiểm tra lại thông tin.",
-      "loadError": "Không tải được coupon sinh nhật."
+      "loadError": "Không tải được coupon sinh nhật.",
+      "stats": {
+        "issued": "Đã phát",
+        "used": "Đã dùng",
+        "spent": "Đã chi",
+        "spentOfBudget": "Đã chi / ngân sách {budget}"
+      }
     }
   }
 }

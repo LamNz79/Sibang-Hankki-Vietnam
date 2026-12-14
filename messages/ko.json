@@ -2559,11 +2559,16 @@
       "budget": "예산",
       "budgetHint": "선택 사항. Sibang이 정산할 최대 총액입니다.",
       "active": "발급 중",
-      "issued": "{count}장 발급됨",
       "save": "생일 쿠폰 저장",
       "saved": "생일 쿠폰을 저장했어요.",
       "saveError": "저장하지 못했어요. 입력 내용을 확인해 주세요.",
-      "loadError": "생일 쿠폰을 불러오지 못했어요."
+      "loadError": "생일 쿠폰을 불러오지 못했어요.",
+      "stats": {
+        "issued": "발급",
+        "used": "사용",
+        "spent": "지출",
+        "spentOfBudget": "지출 / 예산 {budget}"
+      }
     }
   }
 }
