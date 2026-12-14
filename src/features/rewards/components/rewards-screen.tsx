@@ -127,7 +127,13 @@ export function RewardsScreen() {
             </Link>
           ) : null}
 
-          {data.birthDate ? null : <BirthDateCard />}
+          {data.birthDate ? (
+            <Text size="sm" c={uiColors.textSecondary}>
+              {t("birthDate.current", { date: data.birthDate.split("-").reverse().join("/") })}
+            </Text>
+          ) : (
+            <BirthDateCard />
+          )}
 
           <SectionTitle title={t("activity.title")} />
           <SurfaceCard px="md" py="xs">

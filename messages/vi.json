@@ -1497,7 +1497,8 @@
         "status": "Trạng thái",
         "restaurant": "ID nhà hàng",
         "created": "Ngày tạo",
-        "actions": "Thao tác"
+        "actions": "Thao tác",
+        "birthDate": "Ngày sinh"
       },
       "statuses": {
         "ACTIVE": "Đang hoạt động",
@@ -1541,11 +1542,14 @@
           "name": "Nguyễn Văn An",
           "email": "an@example.com",
           "phone": "0901 234 567",
-          "password": "Ít nhất 8 ký tự"
+          "password": "Ít nhất 8 ký tự",
+          "birthDate": "Chọn ngày sinh"
         },
         "cancel": "Hủy",
         "create": "Tạo người dùng",
-        "save": "Lưu thay đổi"
+        "save": "Lưu thay đổi",
+        "birthDate": "Ngày sinh",
+        "birthDateHint": "Chỉ khách hàng. Khách phải từ 13 tuổi trở lên."
       },
       "pagination": {
         "rowsPerPage": "Số dòng mỗi trang"
@@ -2537,7 +2541,8 @@
       "save": "Lưu ngày sinh",
       "saved": "Đã lưu ngày sinh.",
       "locked": "Ngày sinh đã được lưu trước đó.",
-      "error": "Không lưu được. Vui lòng thử lại."
+      "error": "Không lưu được. Vui lòng thử lại.",
+      "current": "Ngày sinh: {date} · Liên hệ hỗ trợ để sửa"
     },
     "owner": {
       "title": "Tem quán quen",
