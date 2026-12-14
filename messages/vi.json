@@ -2493,7 +2493,12 @@
       "label": "Quà sinh nhật",
       "available": "Dùng được {from} - {until}",
       "saved": "Đã lưu vào Coupon của tôi",
-      "viewCoupon": "Xem coupon"
+      "viewCoupon": "Xem coupon",
+      "detailTitle": "Coupon sinh nhật",
+      "tagline": "Ước một điều thật đẹp nhé.",
+      "usesAvailable": "Lượt dùng còn lại",
+      "findTime": "Tìm giờ đặt bàn phù hợp",
+      "none": "Năm nay bạn chưa có quà sinh nhật."
     },
     "activity": {
       "title": "Hoạt động gần đây",

@@ -93,10 +93,8 @@ export function RewardsScreen() {
           ) : (
             data.stampCards.map((card) => <StampCard key={card.programId} card={card} />)
           )}
-
-          {/* shortcut: opens the wallet, not the coupon, because the demo coupon id is not a real coupon; link to /my/coupons/${couponId} once the backend issues it */}
           {data.birthdayReward ? (
-            <Link href="/my/coupons" style={{ color: "inherit", textDecoration: "none" }}>
+            <Link href="/my/rewards/birthday" style={{ color: "inherit", textDecoration: "none" }}>
               <SurfaceCard p="md" style={{ background: uiColors.accentVipSurface }}>
                 <Group wrap="nowrap" align="center">
                   <ThemeIcon size={48} radius="xl" variant="white">

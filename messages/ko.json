@@ -2493,7 +2493,12 @@
       "label": "생일 리워드",
       "available": "{from} - {until} 사용 가능",
       "saved": "내 쿠폰에 저장됨",
-      "viewCoupon": "쿠폰 보기"
+      "viewCoupon": "쿠폰 보기",
+      "detailTitle": "생일 쿠폰",
+      "tagline": "소원을 빌어 보세요.",
+      "usesAvailable": "남은 사용 횟수",
+      "findTime": "가능한 시간 찾기",
+      "none": "올해 받은 생일 혜택이 아직 없어요."
     },
     "activity": {
       "title": "최근 활동",

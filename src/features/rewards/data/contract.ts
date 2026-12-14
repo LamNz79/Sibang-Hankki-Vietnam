@@ -34,13 +34,17 @@ export type StampCardRecord = {
 
 /** Current birthday coupon, if one was issued this year. */
 export type BirthdayRewardRecord = {
-  /** issued_coupons.id; opens the coupon detail */
+  /** issued_coupons.id */
   couponId: string;
   title: string;
   /** issued_coupons.status */
   status: "AVAILABLE" | "USED" | "EXPIRED";
   validFrom: string;
   validUntil: string;
+  /** coupon_rules.restaurant_id -> restaurants; null = any restaurant that accepts Sibang coupons */
+  restaurant: { slug: string; name: string } | null;
+  /** coupon_rules.min_spend (VND) */
+  minSpend: number | null;
 };
 
 export type RewardActivityRecord = {

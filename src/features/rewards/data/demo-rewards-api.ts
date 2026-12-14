@@ -34,6 +34,8 @@ export const demoRewardsApi: RewardsApi = {
         // A week from today, so the demo never shows an expired birthday window.
         validFrom: new Date().toISOString(),
         validUntil: new Date(Date.now() + 6 * 86_400_000).toISOString(),
+        restaurant: { slug: anan.slug, name: anan.name },
+        minSpend: 300_000,
       },
       recentActivity: activity,
     };

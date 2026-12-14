@@ -2493,7 +2493,12 @@
       "label": "Birthday reward",
       "available": "Available {from} - {until}",
       "saved": "Saved to My coupons",
-      "viewCoupon": "View coupon"
+      "viewCoupon": "View coupon",
+      "detailTitle": "Birthday coupon",
+      "tagline": "Make a wish.",
+      "usesAvailable": "Uses available",
+      "findTime": "Find an eligible time",
+      "none": "No birthday reward this year yet."
     },
     "activity": {
       "title": "Recent activity",
