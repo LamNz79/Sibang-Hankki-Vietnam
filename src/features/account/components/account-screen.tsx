@@ -32,6 +32,7 @@ import {
   IconSettings,
   IconListNumbers,
   IconTicket,
+  IconGift,
 } from "@tabler/icons-react";
 import type { Icon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -289,6 +290,12 @@ export function AccountScreen() {
           href="/my/coupons"
           icon={IconTicket}
           label={t("coupons")}
+        />
+        <Box h={1} ml={32} bg={uiColors.border} />
+        <AccountMenuItem
+          href="/my/rewards"
+          icon={IconGift}
+          label={t("rewards")}
         />
         <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem
