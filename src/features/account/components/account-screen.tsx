@@ -295,11 +295,9 @@ export function AccountScreen() {
         <AccountMenuItem
           href="/my/rewards"
           icon={IconGift}
-          iconBackground={uiColors.statusSuccessSurface}
-          iconColor={uiColors.statusSuccessText}
           label={t("rewards")}
         />
-        <Box h={1} ml={48} bg={uiColors.border} />
+        <Box h={1} ml={32} bg={uiColors.border} />
         <AccountMenuItem
           icon={IconMap2}
           label={t("diningMap")}
