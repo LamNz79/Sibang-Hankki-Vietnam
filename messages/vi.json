@@ -2345,6 +2345,8 @@
       "title": "Coupon của nhà hàng",
       "action": "Nhận",
       "done": "Đã nhận",
+      "inWallet": "Có trong ví",
+      "signInToUse": "Đăng nhập để dùng",
       "signIn": "Đăng nhập để nhận",
       "claimed": "Đã lưu coupon vào ví.",
       "error": {
