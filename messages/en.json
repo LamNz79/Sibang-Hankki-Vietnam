@@ -2445,6 +2445,11 @@
         "validityHint": "Vietnam time, last day included.",
         "active": "On",
         "activeHint": "Turn off to stop issuing and accepting this coupon."
+      },
+      "tabs": {
+        "coupons": "Sibang coupons",
+        "birthday": "Birthday coupon",
+        "settlement": "Settlement"
       }
     },
     "settlement": {

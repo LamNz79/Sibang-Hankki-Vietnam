@@ -2445,6 +2445,11 @@
         "validityHint": "Tính theo giờ Việt Nam, gồm cả ngày cuối.",
         "active": "Đang bật",
         "activeHint": "Tắt để ngừng phát và ngừng nhận coupon này."
+      },
+      "tabs": {
+        "coupons": "Coupon Sibang",
+        "birthday": "Coupon sinh nhật",
+        "settlement": "Đối soát"
       }
     },
     "settlement": {

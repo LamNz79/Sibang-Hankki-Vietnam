@@ -2445,6 +2445,11 @@
         "validityHint": "베트남 시간 기준, 마지막 날 포함.",
         "active": "켜짐",
         "activeHint": "끄면 이 쿠폰의 발행과 사용이 중지됩니다."
+      },
+      "tabs": {
+        "coupons": "Sibang 쿠폰",
+        "birthday": "생일 쿠폰",
+        "settlement": "정산"
       }
     },
     "settlement": {
