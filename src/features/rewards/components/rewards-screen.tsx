@@ -6,10 +6,12 @@ import { Box, Group, Loader, Progress, Stack, Text, ThemeIcon, Title } from "@ma
 import { IconCake, IconCheck, IconChevronRight, IconGift, IconRotate, IconStarFilled } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { SectionTitle, StatusBadge, SurfaceCard } from "@/components/ui";
+import { restaurantTimeZone } from "@/lib/date-time";
 import { uiColors } from "@/theme";
 import type { RewardActivityTypeCode, StampCardRecord } from "../data/contract";
 import { stampSlots, visitsRemaining } from "../domain/rewards";
 import { useMyRewards } from "../hooks/use-rewards";
+import { BirthDateCard } from "./birth-date-card";
 
 const activityIcon: Record<RewardActivityTypeCode, typeof IconCheck> = {
   STAMP_EARNED: IconStarFilled,
@@ -73,8 +75,14 @@ export function RewardsScreen() {
   const locale = useLocale();
   const { data, isPending, isError } = useMyRewards();
   const date = (value: string, withYear = false) =>
-    new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) })
-      .format(new Date(value));
+    new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      timeZone: restaurantTimeZone,
+      ...(withYear ? { year: "numeric" } : {}),
+    }).format(new Date(value));
+  // validUntil is exclusive; show the last day that still counts.
+  const lastDay = (validUntil: string) => date(new Date(Date.parse(validUntil) - 1).toISOString());
 
   return (
     <MobileShell title={t("title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
@@ -104,7 +112,7 @@ export function RewardsScreen() {
                     <Text size="xs" fw={800} tt="uppercase" c={uiColors.accentVipText}>{t("birthday.label")}</Text>
                     <Text fw={800}>{data.birthdayReward.title}</Text>
                     <Text size="sm" c={uiColors.textSecondary}>
-                      {t("birthday.available", { from: date(data.birthdayReward.validFrom), until: date(data.birthdayReward.validUntil) })}
+                      {t("birthday.available", { from: date(data.birthdayReward.validFrom), until: lastDay(data.birthdayReward.validUntil) })}
                     </Text>
                     <Group gap={6}>
                       <StatusBadge tone="success">{t("birthday.saved")}</StatusBadge>
@@ -118,6 +126,8 @@ export function RewardsScreen() {
               </SurfaceCard>
             </Link>
           ) : null}
+
+          {data.birthDate ? null : <BirthDateCard />}
 
           <SectionTitle title={t("activity.title")} />
           <SurfaceCard px="md" py="xs">

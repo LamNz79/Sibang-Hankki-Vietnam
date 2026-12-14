@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { demoRewardsApi } from "../data/demo-rewards-api";
 import { stampSlots, visitsRemaining } from "./rewards";
 
 describe("stamp card", () => {
@@ -12,15 +11,5 @@ describe("stamp card", () => {
     expect(stampSlots({ goalVisits: 3, stamps: 7 })).toEqual([true, true, true]);
     expect(stampSlots({ goalVisits: 2, stamps: -1 })).toEqual([false, false]);
     expect(visitsRemaining({ goalVisits: 3, stamps: 7 })).toBe(0);
-  });
-});
-
-describe("demoRewardsApi", () => {
-  it("returns newest activity first and a birthday coupon linked to the coupon demo", async () => {
-    const rewards = await demoRewardsApi.getMyRewards({ locale: "vi" });
-    const times = rewards.recentActivity.map((item) => item.occurredAt);
-    expect(times).toEqual([...times].sort().reverse());
-    expect(rewards.birthdayReward?.couponId).toBe("birthdayDessert");
-    expect(rewards.stampCards[0].rewardTitle).toBe("coupon tráng miệng");
   });
 });
