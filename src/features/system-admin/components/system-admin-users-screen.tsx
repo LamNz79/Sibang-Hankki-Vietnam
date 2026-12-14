@@ -24,6 +24,7 @@ import {
   createSystemAdminUser,
   getSystemAdminUsers,
   resetSystemAdminUserPassword,
+  setSystemAdminCustomerBirthDate,
   type SystemAdminUser,
   type SystemAdminUserCreateInput,
   type SystemAdminUserRole,
@@ -97,10 +98,15 @@ export function SystemAdminUsersScreen() {
       queryClient.invalidateQueries({ queryKey: ["system-admin-users"] }),
   });
   const saveMutation = useMutation({
-    mutationFn: (input: SystemAdminUserCreateInput | SystemAdminUserUpdateInput) =>
-      editor === "create"
-        ? createSystemAdminUser(input as SystemAdminUserCreateInput)
-        : updateSystemAdminUser(editor!.id, input as SystemAdminUserUpdateInput),
+    mutationFn: async ({ input, birthDate }: {
+      input: SystemAdminUserCreateInput | SystemAdminUserUpdateInput;
+      birthDate: string | null;
+    }) => {
+      if (editor === "create") return createSystemAdminUser(input as SystemAdminUserCreateInput);
+      const user = await updateSystemAdminUser(editor!.id, input as SystemAdminUserUpdateInput);
+      if (birthDate) await setSystemAdminCustomerBirthDate(editor!.id, birthDate);
+      return user;
+    },
     onSuccess: (user) => {
       setEditor(null);
       notifications.show({
@@ -174,6 +180,13 @@ export function SystemAdminUsersScreen() {
       title: t("table.restaurant"),
       width: 220,
       render: (user) => user.restaurantName ?? "-",
+    },
+    {
+      accessor: "birthDate",
+      title: t("table.birthDate"),
+      width: 130,
+      render: (user) =>
+        user.birthDate ? formatPreferenceDate(new Date(user.birthDate), preferences) : "-",
     },
     {
       accessor: "createdAt",
@@ -333,7 +346,7 @@ export function SystemAdminUsersScreen() {
           onClose={() => {
             if (!saveMutation.isPending) setEditor(null);
           }}
-          onSubmit={(input) => saveMutation.mutate(input)}
+          onSubmit={(input, birthDate) => saveMutation.mutate({ input, birthDate })}
         />
       ) : null}
       {passwordUser ? (

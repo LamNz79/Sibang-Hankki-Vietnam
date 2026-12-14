@@ -1497,7 +1497,8 @@
         "status": "Status",
         "restaurant": "Restaurant ID",
         "created": "Created",
-        "actions": "Actions"
+        "actions": "Actions",
+        "birthDate": "Birth date"
       },
       "statuses": {
         "ACTIVE": "Active",
@@ -1541,11 +1542,14 @@
           "name": "Nguyen Van An",
           "email": "an@example.com",
           "phone": "0901 234 567",
-          "password": "At least 8 characters"
+          "password": "At least 8 characters",
+          "birthDate": "Pick a birth date"
         },
         "cancel": "Cancel",
         "create": "Create user",
-        "save": "Save changes"
+        "save": "Save changes",
+        "birthDate": "Birth date",
+        "birthDateHint": "Customers only. Must be at least 13 years old."
       },
       "pagination": {
         "rowsPerPage": "Rows per page"
@@ -2193,6 +2197,11 @@
         "title": "Coupons",
         "description": "Create coupons your restaurant pays for. Guests claim them on your restaurant page and use them on a reservation.",
         "manage": "Manage coupons"
+      },
+      "rewards": {
+        "title": "Visit stamps",
+        "description": "Guests get a stamp for each completed visit. Enough stamps earn a reward coupon your restaurant pays for.",
+        "manage": "Set up visit stamps"
       }
     },
     "bookingSlotsModal": {
@@ -2440,6 +2449,11 @@
         "validityHint": "Vietnam time, last day included.",
         "active": "On",
         "activeHint": "Turn off to stop issuing and accepting this coupon."
+      },
+      "tabs": {
+        "coupons": "Sibang coupons",
+        "birthday": "Birthday coupon",
+        "settlement": "Settlement"
       }
     },
     "settlement": {
@@ -2517,6 +2531,49 @@
       }
     },
     "howItWorks": "Stamps are added after each completed visit. Rewards are saved to My coupons.",
-    "loadError": "Could not load rewards. Please try again."
+    "loadError": "Could not load rewards. Please try again.",
+    "birthDate": {
+      "title": "Get a birthday gift",
+      "description": "Add your birth date to get a Sibang birthday coupon every year.",
+      "label": "Birth date",
+      "placeholder": "Pick your birth date",
+      "once": "You can set your birth date only once. Contact support to change it.",
+      "save": "Save birth date",
+      "saved": "Birth date saved.",
+      "locked": "Your birth date was already saved.",
+      "error": "Couldn't save. Please try again.",
+      "current": "Birth date: {date} · Contact support to change it"
+    },
+    "owner": {
+      "title": "Visit stamps",
+      "intro": "Guests with an account get a stamp when their visit is marked completed. When they reach the goal they get a reward coupon valid for 30 days.",
+      "active": "Program on",
+      "activeHint": "When off, guests earn no new stamps; existing stamps are kept.",
+      "goalVisits": "Visits to earn the reward",
+      "goalVisitsHint": "2 to 20 visits.",
+      "rewardTitle": "Reward coupon",
+      "rewardHint": "Your restaurant pays the discount. Changes here also apply to reward coupons guests already hold.",
+      "save": "Save program",
+      "saved": "Visit stamp program saved.",
+      "saveError": "Couldn't save. Please check the details.",
+      "loadError": "Couldn't load the visit stamp program."
+    },
+    "admin": {
+      "title": "Birthday coupon",
+      "intro": "Sibang pays. Customers with a birth date get it once a year, valid for 7 days from their birthday at restaurants that accept Sibang coupons.",
+      "budget": "Budget",
+      "budgetHint": "Optional. The most Sibang will reimburse in total.",
+      "active": "Issuing",
+      "save": "Save birthday coupon",
+      "saved": "Birthday coupon saved.",
+      "saveError": "Couldn't save. Please check the details.",
+      "loadError": "Couldn't load the birthday coupon.",
+      "stats": {
+        "issued": "Issued",
+        "used": "Used",
+        "spent": "Spent",
+        "spentOfBudget": "Spent of {budget} budget"
+      }
+    }
   }
 }

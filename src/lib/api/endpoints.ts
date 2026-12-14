@@ -71,6 +71,11 @@ export const apiEndpoints = {
   ownerCoupon: (id: string) => `/api/owner/coupons/${seg(id)}`,
   ownerReservationCoupon: (id: string, action: "confirm" | "reject") =>
     `/api/owner/reservations/${seg(id)}/coupon/${action}`,
+  customerRewards: "/api/customer/rewards",
+  customerBirthDate: "/api/customer/rewards/birth-date",
+  ownerRewardProgram: "/api/owner/reward-program",
+  adminBirthdayReward: "/api/admin/rewards/birthday",
+  adminCustomerBirthDate: (id: string) => `/api/admin/customers/${seg(id)}/birth-date`,
   adminCoupons: "/api/admin/coupons",
   adminCoupon: (id: string) => `/api/admin/coupons/${seg(id)}`,
   adminCouponSettlement: (month: string, csv = false) =>

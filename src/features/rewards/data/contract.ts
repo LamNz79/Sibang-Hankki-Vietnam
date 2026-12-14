@@ -1,76 +1,90 @@
 /**
- * PROPOSED rewards API contract (visit stamps + birthday offer). No backend or database exists yet.
- *
- * Shapes follow the current backend conventions (see Sibang-Hankki-Backend migrations V1/V7):
- * uuid ids, camelCase JSON, UPPER_CASE enums, ISO-8601 timestamptz strings.
- * Each field notes the table/column it is expected to come from, so this file can be diffed
- * against the real DB design once it exists.
- *
- * Proposed tables (spec V4 p.05):
- *  - reward_programs   restaurant_id -> restaurants, goal_visits, reward_rule_id -> coupon_rules, active
- *  - reward_stamps     user_id -> users, program_id, reservation_id -> reservations,
- *                      completion_event_key UNIQUE (spec: "unique completion-event keys to prevent
- *                      duplicate rewards"), delta (+1 / -1 for reversals), created_at
- *  - users.birth_date  new nullable column; edit rules still to be decided (spec "birthday data, edit restrictions")
- *  - birthday coupons  issued_coupons with kind BIRTHDAY, UNIQUE (user_id, issue_year)
- *                      (spec: "one issue per account per year")
+ * Rewards API contract (backend PR LamNz79/Sibang-Hankki-Backend#81, migration V28): per-restaurant visit
+ * stamps and a Sibang-funded birthday coupon. uuid ids, camelCase JSON, ISO-8601 instants, money as whole VND
+ * numbers. Reward and birthday coupons are ordinary wallet coupons (see features/coupons).
  */
 
 export type RewardActivityTypeCode = "STAMP_EARNED" | "STAMP_REVERSED" | "REWARD_ISSUED";
 
-/** One restaurant's stamp card. */
+export type RestaurantRefRecord = { id: string; slug: string; name: string };
+
+/** One restaurant's stamp card. stamps counts the current cycle (0..goalVisits-1). */
 export type StampCardRecord = {
-  /** reward_programs.id */
   programId: string;
-  /** reward_programs.restaurant_id -> restaurants */
-  restaurant: { id: string; slug: string; name: string };
-  /** reward_programs.goal_visits */
+  restaurant: RestaurantRefRecord;
   goalVisits: number;
-  /** sum(reward_stamps.delta) in the current cycle, 0..goalVisits-1 */
   stamps: number;
-  /** coupon_rules.title of reward_programs.reward_rule_id, localized */
+  /** The reward coupon's title, as the owner wrote it. */
   rewardTitle: string;
 };
 
-/** Current birthday coupon, if one was issued this year. */
+/** This year's birthday coupon. restaurant is null: it is a Sibang coupon, usable where Sibang coupons are accepted. */
 export type BirthdayRewardRecord = {
-  /** issued_coupons.id */
+  /** The wallet coupon id. */
   couponId: string;
   title: string;
-  /** issued_coupons.status */
   status: "AVAILABLE" | "USED" | "EXPIRED";
   validFrom: string;
+  /** Exclusive. */
   validUntil: string;
-  /** coupon_rules.restaurant_id -> restaurants; null = any restaurant that accepts Sibang coupons */
-  restaurant: { slug: string; name: string } | null;
-  /** coupon_rules.min_spend (VND) */
+  restaurant: RestaurantRefRecord | null;
   minSpend: number | null;
 };
 
 export type RewardActivityRecord = {
-  /** reward_stamps.id or issued_coupons.id */
   id: string;
   type: RewardActivityTypeCode;
+  /** "Sibang" for the birthday coupon. */
   restaurantName: string;
   occurredAt: string;
 };
 
 /** GET /api/customer/rewards */
 export type RewardsSummaryRecord = {
+  /** YYYY-MM-DD, null until the customer sets it (once). */
+  birthDate: string | null;
   stampCards: StampCardRecord[];
   birthdayReward: BirthdayRewardRecord | null;
-  /** newest first, limited server-side */
+  /** Newest first, at most 20. */
   recentActivity: RewardActivityRecord[];
 };
 
-export type RewardsRequestOptions = { locale: string; signal?: AbortSignal };
+/** The coupon a program or the birthday gives. */
+export type RewardCouponRecord = {
+  title: string;
+  description: string | null;
+  discountType: "AMOUNT" | "PERCENT";
+  discountValue: number;
+  maxDiscount: number | null;
+  minSpend: number | null;
+};
 
-/** Everything the rewards UI needs from the server. Swap the implementation, not the screens. */
-export interface RewardsApi {
-  getMyRewards(options: RewardsRequestOptions): Promise<RewardsSummaryRecord>;
-}
+/** GET /api/owner/reward-program (204, i.e. null, when there is none). */
+export type RewardProgramRecord = {
+  id: string;
+  goalVisits: number;
+  active: boolean;
+  rewardRuleId: string;
+  reward: RewardCouponRecord;
+  updatedAt: string;
+};
 
-/** Proposed paths, kept here (not in lib/api/endpoints) until the backend exposes them. */
-export const proposedRewardsEndpoints = {
-  myRewards: "/api/customer/rewards",
-} as const;
+/** PUT /api/owner/reward-program (OWNER only). goalVisits 2..20. */
+export type RewardProgramCommand = { goalVisits: number; active: boolean; reward: RewardCouponRecord };
+
+/** GET /api/admin/rewards/birthday (204, i.e. null, when not set up). */
+export type BirthdayRuleRecord = {
+  id: string;
+  reward: RewardCouponRecord;
+  budget: number | null;
+  active: boolean;
+  issuedCount: number;
+  /** Confirmed redemptions. */
+  usedCount: number;
+  /** Sum of confirmed discounts: what Sibang owes restaurants for this coupon. */
+  spent: number;
+};
+
+export type BirthdayRuleCommand = { reward: RewardCouponRecord; budget: number | null; active: boolean };
+
+export type RewardErrorCode = "REWARD_INVALID_REQUEST" | "REWARD_NOT_FOUND" | "REWARD_BIRTH_DATE_LOCKED";

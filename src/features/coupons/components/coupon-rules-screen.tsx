@@ -225,7 +225,7 @@ export function CouponRulesScreen({ scope }: { scope: CouponRuleScope }) {
   );
 }
 
-function MoneyInput({
+export function MoneyInput({
   label,
   description,
   value,

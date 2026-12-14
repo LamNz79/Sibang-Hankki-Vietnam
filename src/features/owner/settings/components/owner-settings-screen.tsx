@@ -24,6 +24,7 @@ import {
   IconBuildingStore,
   IconCalendarEvent,
   IconClock,
+  IconGift,
   IconInfoCircle,
   IconHelpCircle,
   IconPlus,
@@ -308,6 +309,13 @@ export function OwnerSettingsScreen({ embedded = false }: { embedded?: boolean }
             <Text size="sm" c={uiColors.textSecondary}>{pageT("coupons.description")}</Text>
             <Button component={Link} href="/owner/coupons" variant="light" color="warmCoral">
               {pageT("coupons.manage")}
+            </Button>
+          </SectionCard>
+
+          <SectionCard title={pageT("rewards.title")} icon={IconGift}>
+            <Text size="sm" c={uiColors.textSecondary}>{pageT("rewards.description")}</Text>
+            <Button component={Link} href="/owner/rewards" variant="light" color="warmCoral">
+              {pageT("rewards.manage")}
             </Button>
           </SectionCard>
 

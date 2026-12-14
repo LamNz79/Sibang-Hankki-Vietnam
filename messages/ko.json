@@ -1497,7 +1497,8 @@
         "status": "상태",
         "restaurant": "레스토랑 ID",
         "created": "생성일",
-        "actions": "작업"
+        "actions": "작업",
+        "birthDate": "생년월일"
       },
       "statuses": {
         "ACTIVE": "활성",
@@ -1541,11 +1542,14 @@
           "name": "Nguyen Van An",
           "email": "an@example.com",
           "phone": "0901 234 567",
-          "password": "8자 이상"
+          "password": "8자 이상",
+          "birthDate": "생년월일 선택"
         },
         "cancel": "취소",
         "create": "사용자 생성",
-        "save": "변경 사항 저장"
+        "save": "변경 사항 저장",
+        "birthDate": "생년월일",
+        "birthDateHint": "고객 전용. 만 13세 이상이어야 합니다."
       },
       "pagination": {
         "rowsPerPage": "페이지당 행 수"
@@ -2193,6 +2197,11 @@
         "title": "쿠폰",
         "description": "레스토랑이 할인 금액을 부담하는 쿠폰을 만드세요. 고객은 레스토랑 페이지에서 받아 예약에 사용합니다.",
         "manage": "쿠폰 관리"
+      },
+      "rewards": {
+        "title": "방문 스탬프",
+        "description": "방문이 완료될 때마다 스탬프 1개가 적립됩니다. 스탬프를 다 모으면 레스토랑이 부담하는 보상 쿠폰을 받습니다.",
+        "manage": "스탬프 프로그램 설정"
       }
     },
     "bookingSlotsModal": {
@@ -2440,6 +2449,11 @@
         "validityHint": "베트남 시간 기준, 마지막 날 포함.",
         "active": "켜짐",
         "activeHint": "끄면 이 쿠폰의 발행과 사용이 중지됩니다."
+      },
+      "tabs": {
+        "coupons": "Sibang 쿠폰",
+        "birthday": "생일 쿠폰",
+        "settlement": "정산"
       }
     },
     "settlement": {
@@ -2517,6 +2531,49 @@
       }
     },
     "howItWorks": "방문을 완료할 때마다 스탬프가 적립됩니다. 리워드는 내 쿠폰에 저장됩니다.",
-    "loadError": "리워드를 불러오지 못했습니다. 다시 시도해 주세요."
+    "loadError": "리워드를 불러오지 못했습니다. 다시 시도해 주세요.",
+    "birthDate": {
+      "title": "생일 선물 받기",
+      "description": "생년월일을 입력하면 매년 Sibang 생일 쿠폰을 받을 수 있어요.",
+      "label": "생년월일",
+      "placeholder": "생년월일 선택",
+      "once": "생년월일은 한 번만 입력할 수 있어요. 변경은 고객센터에 문의하세요.",
+      "save": "생년월일 저장",
+      "saved": "생년월일을 저장했어요.",
+      "locked": "생년월일이 이미 저장되어 있어요.",
+      "error": "저장하지 못했어요. 다시 시도해 주세요.",
+      "current": "생년월일: {date} · 변경은 고객센터에 문의하세요"
+    },
+    "owner": {
+      "title": "방문 스탬프",
+      "intro": "계정이 있는 고객은 방문이 완료되면 스탬프 1개를 받습니다. 목표에 도달하면 30일간 사용할 수 있는 보상 쿠폰을 받습니다.",
+      "active": "프로그램 사용",
+      "activeHint": "끄면 새 스탬프는 적립되지 않고 기존 스탬프는 유지됩니다.",
+      "goalVisits": "보상까지 방문 횟수",
+      "goalVisitsHint": "2~20회.",
+      "rewardTitle": "보상 쿠폰",
+      "rewardHint": "할인 금액은 레스토랑이 부담합니다. 여기서 바꾸면 고객이 가진 보상 쿠폰에도 적용됩니다.",
+      "save": "프로그램 저장",
+      "saved": "스탬프 프로그램을 저장했어요.",
+      "saveError": "저장하지 못했어요. 입력 내용을 확인해 주세요.",
+      "loadError": "스탬프 프로그램을 불러오지 못했어요."
+    },
+    "admin": {
+      "title": "생일 쿠폰",
+      "intro": "Sibang이 부담합니다. 생년월일을 입력한 고객은 매년 한 번, 생일부터 7일간 Sibang 쿠폰을 받는 레스토랑에서 사용할 수 있습니다.",
+      "budget": "예산",
+      "budgetHint": "선택 사항. Sibang이 정산할 최대 총액입니다.",
+      "active": "발급 중",
+      "save": "생일 쿠폰 저장",
+      "saved": "생일 쿠폰을 저장했어요.",
+      "saveError": "저장하지 못했어요. 입력 내용을 확인해 주세요.",
+      "loadError": "생일 쿠폰을 불러오지 못했어요.",
+      "stats": {
+        "issued": "발급",
+        "used": "사용",
+        "spent": "지출",
+        "spentOfBudget": "지출 / 예산 {budget}"
+      }
+    }
   }
 }

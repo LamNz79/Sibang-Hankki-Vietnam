@@ -24,6 +24,8 @@ export type SystemAdminUser = {
   statusChangedAt: string;
   createdAt: string;
   updatedAt: string;
+  /** YYYY-MM-DD; only customers have one. */
+  birthDate: string | null;
 };
 
 export type SystemAdminUserCreateInput = {
@@ -223,6 +225,15 @@ export function createSystemAdminUser(input: SystemAdminUserCreateInput) {
 
 export function updateSystemAdminUser(id: string, input: SystemAdminUserUpdateInput) {
   return writeUser<SystemAdminUser>(apiEndpoints.systemAdminUser(id), "PUT", input);
+}
+
+export async function setSystemAdminCustomerBirthDate(id: string, birthDate: string) {
+  const csrf = await getCsrfToken();
+  return apiFetch<void>(apiEndpoints.adminCustomerBirthDate(id), {
+    method: "PUT",
+    headers: { [csrf.headerName]: csrf.token },
+    body: JSON.stringify({ birthDate }),
+  });
 }
 
 export async function resetSystemAdminUserPassword(id: string, newPassword: string) {

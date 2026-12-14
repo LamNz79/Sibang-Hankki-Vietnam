@@ -1497,7 +1497,8 @@
         "status": "Trạng thái",
         "restaurant": "ID nhà hàng",
         "created": "Ngày tạo",
-        "actions": "Thao tác"
+        "actions": "Thao tác",
+        "birthDate": "Ngày sinh"
       },
       "statuses": {
         "ACTIVE": "Đang hoạt động",
@@ -1541,11 +1542,14 @@
           "name": "Nguyễn Văn An",
           "email": "an@example.com",
           "phone": "0901 234 567",
-          "password": "Ít nhất 8 ký tự"
+          "password": "Ít nhất 8 ký tự",
+          "birthDate": "Chọn ngày sinh"
         },
         "cancel": "Hủy",
         "create": "Tạo người dùng",
-        "save": "Lưu thay đổi"
+        "save": "Lưu thay đổi",
+        "birthDate": "Ngày sinh",
+        "birthDateHint": "Chỉ khách hàng. Khách phải từ 13 tuổi trở lên."
       },
       "pagination": {
         "rowsPerPage": "Số dòng mỗi trang"
@@ -2193,6 +2197,11 @@
         "title": "Coupon",
         "description": "Tạo coupon do quán chịu tiền giảm. Khách nhận coupon trên trang nhà hàng và dùng khi đặt bàn.",
         "manage": "Quản lý coupon"
+      },
+      "rewards": {
+        "title": "Tem quán quen",
+        "description": "Khách được một tem mỗi lượt ghé hoàn tất. Đủ tem thì nhận coupon thưởng do quán chịu tiền.",
+        "manage": "Cài đặt chương trình tem"
       }
     },
     "bookingSlotsModal": {
@@ -2440,6 +2449,11 @@
         "validityHint": "Tính theo giờ Việt Nam, gồm cả ngày cuối.",
         "active": "Đang bật",
         "activeHint": "Tắt để ngừng phát và ngừng nhận coupon này."
+      },
+      "tabs": {
+        "coupons": "Coupon Sibang",
+        "birthday": "Coupon sinh nhật",
+        "settlement": "Đối soát"
       }
     },
     "settlement": {
@@ -2517,6 +2531,49 @@
       }
     },
     "howItWorks": "Tem được cộng sau mỗi lượt ghé hoàn thành. Phần thưởng được lưu vào Coupon của tôi.",
-    "loadError": "Không tải được phần thưởng. Vui lòng thử lại."
+    "loadError": "Không tải được phần thưởng. Vui lòng thử lại.",
+    "birthDate": {
+      "title": "Nhận quà sinh nhật",
+      "description": "Nhập ngày sinh để nhận coupon sinh nhật từ Sibang mỗi năm.",
+      "label": "Ngày sinh",
+      "placeholder": "Chọn ngày sinh",
+      "once": "Ngày sinh chỉ nhập được một lần. Muốn sửa, hãy liên hệ hỗ trợ.",
+      "save": "Lưu ngày sinh",
+      "saved": "Đã lưu ngày sinh.",
+      "locked": "Ngày sinh đã được lưu trước đó.",
+      "error": "Không lưu được. Vui lòng thử lại.",
+      "current": "Ngày sinh: {date} · Liên hệ hỗ trợ để sửa"
+    },
+    "owner": {
+      "title": "Tem quán quen",
+      "intro": "Khách có tài khoản được một tem khi lượt ghé được đánh dấu hoàn tất. Đủ số lượt thì khách nhận coupon thưởng, dùng trong 30 ngày.",
+      "active": "Bật chương trình",
+      "activeHint": "Tắt thì khách không được tem mới, tem đã có vẫn giữ.",
+      "goalVisits": "Số lượt ghé để nhận thưởng",
+      "goalVisitsHint": "Từ 2 đến 20 lượt.",
+      "rewardTitle": "Coupon thưởng",
+      "rewardHint": "Quán chịu tiền giảm. Đổi ở đây cũng đổi các coupon thưởng khách đang giữ.",
+      "save": "Lưu chương trình",
+      "saved": "Đã lưu chương trình tem.",
+      "saveError": "Không lưu được. Vui lòng kiểm tra lại thông tin.",
+      "loadError": "Không tải được chương trình tem."
+    },
+    "admin": {
+      "title": "Coupon sinh nhật",
+      "intro": "Sibang chịu tiền. Khách đã nhập ngày sinh nhận coupon một lần mỗi năm, dùng trong 7 ngày từ sinh nhật, tại quán nhận coupon Sibang.",
+      "budget": "Ngân sách",
+      "budgetHint": "Không bắt buộc. Tổng tiền giảm tối đa Sibang trả.",
+      "active": "Đang phát",
+      "save": "Lưu coupon sinh nhật",
+      "saved": "Đã lưu coupon sinh nhật.",
+      "saveError": "Không lưu được. Vui lòng kiểm tra lại thông tin.",
+      "loadError": "Không tải được coupon sinh nhật.",
+      "stats": {
+        "issued": "Đã phát",
+        "used": "Đã dùng",
+        "spent": "Đã chi",
+        "spentOfBudget": "Đã chi / ngân sách {budget}"
+      }
+    }
   }
 }
