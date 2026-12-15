@@ -2355,7 +2355,6 @@
     "claim": {
       "title": "Restaurant coupons",
       "action": "Claim",
-      "done": "Claimed",
       "inWallet": "In your wallet",
       "signInToUse": "Sign in to use",
       "signIn": "Sign in to claim",
@@ -2366,7 +2365,10 @@
         "expired": "This coupon has expired.",
         "notStarted": "This coupon isn't available yet.",
         "generic": "Couldn't claim the coupon. Please try again."
-      }
+      },
+      "showInWallet": "{count, plural, one {# coupon} other {# coupons}} in your wallet",
+      "showMore": "{count, plural, one {Show # more coupon} other {Show # more coupons}}",
+      "showLess": "Show less"
     },
     "reservation": {
       "title": "Coupon",

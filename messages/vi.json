@@ -2355,7 +2355,6 @@
     "claim": {
       "title": "Coupon của nhà hàng",
       "action": "Nhận",
-      "done": "Đã nhận",
       "inWallet": "Có trong ví",
       "signInToUse": "Đăng nhập để dùng",
       "signIn": "Đăng nhập để nhận",
@@ -2366,7 +2365,10 @@
         "expired": "Coupon đã hết hạn.",
         "notStarted": "Coupon chưa đến ngày phát.",
         "generic": "Không nhận được coupon. Vui lòng thử lại."
-      }
+      },
+      "showInWallet": "{count} coupon đã có trong ví",
+      "showMore": "Xem thêm {count} coupon",
+      "showLess": "Thu gọn"
     },
     "reservation": {
       "title": "Coupon",
