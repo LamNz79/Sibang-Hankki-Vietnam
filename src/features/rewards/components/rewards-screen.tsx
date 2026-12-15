@@ -2,14 +2,17 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Box, Group, Loader, Progress, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Anchor, Box, Group, Loader, Progress, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconCake, IconCheck, IconChevronRight, IconGift, IconRotate, IconStarFilled } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { SectionTitle, StatusBadge, SurfaceCard } from "@/components/ui";
+import { useCouponFormat } from "@/features/coupons/components/coupon-format";
+import type { Coupon } from "@/features/coupons/domain/coupons";
+import { useMyCoupons } from "@/features/coupons/hooks/use-coupons";
 import { restaurantTimeZone } from "@/lib/date-time";
 import { uiColors } from "@/theme";
 import type { RewardActivityTypeCode, StampCardRecord } from "../data/contract";
-import { stampSlots, visitsRemaining } from "../domain/rewards";
+import { readyRewards, stampSlots, visitsRemaining } from "../domain/rewards";
 import { useMyRewards } from "../hooks/use-rewards";
 import { BirthDateCard } from "./birth-date-card";
 
@@ -19,8 +22,9 @@ const activityIcon: Record<RewardActivityTypeCode, typeof IconCheck> = {
   REWARD_ISSUED: IconGift,
 };
 
-function StampCard({ card }: { card: StampCardRecord }) {
+function StampCard({ card, rewards }: { card: StampCardRecord; rewards: Coupon[] }) {
   const t = useTranslations("Rewards");
+  const f = useCouponFormat();
   const slots = stampSlots(card);
   const remaining = visitsRemaining(card);
 
@@ -32,10 +36,27 @@ function StampCard({ card }: { card: StampCardRecord }) {
             <Text size="xs" fw={800} tt="uppercase" c={uiColors.brandPrimary}>{t("visitRewards")}</Text>
             <Title order={3}>{card.restaurant.name}</Title>
           </Stack>
-          <Text fw={800}>{t("visits", { count: card.stamps, goal: card.goalVisits })}</Text>
+          <Text fw={800} style={{ flexShrink: 0 }}>{t("visits", { count: card.stamps, goal: card.goalVisits })}</Text>
         </Group>
 
-        <Group gap="xs" justify="space-between" wrap="nowrap" role="img"
+        {/* The server opens a new card as soon as the goal is reached, so say where the finished one went. */}
+        {rewards.map((coupon) => (
+          <Link key={coupon.id} href={`/my/coupons/${coupon.id}`} style={{ color: "inherit", textDecoration: "none" }}>
+            <SurfaceCard tone="brand" p="sm">
+              <Group gap="sm" wrap="nowrap">
+                <IconGift size={24} color={uiColors.brandPrimary} aria-hidden style={{ flexShrink: 0 }} />
+                <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
+                  <Text size="sm" fw={800}>{t("rewardReady", { reward: coupon.title })}</Text>
+                  <Text size="xs" c={uiColors.textSecondary}>{f.validUntil(coupon.validUntil)}</Text>
+                </Stack>
+                <IconChevronRight size={18} color={uiColors.brandPrimary} aria-hidden style={{ flexShrink: 0 }} />
+              </Group>
+            </SurfaceCard>
+          </Link>
+        ))}
+        {rewards.length ? <Text size="sm" fw={700}>{t("newCard")}</Text> : null}
+
+        <Group gap="xs" role="img"
           aria-label={t("visits", { count: card.stamps, goal: card.goalVisits })}>
           {slots.map((stamped, index) => {
             const last = index === slots.length - 1;
@@ -74,6 +95,8 @@ export function RewardsScreen() {
   const t = useTranslations("Rewards");
   const locale = useLocale();
   const { data, isPending, isError } = useMyRewards();
+  const wallet = useMyCoupons();
+  const rewards = readyRewards(data?.recentActivity ?? [], wallet.data ?? []);
   const date = (value: string, withYear = false) =>
     new Intl.DateTimeFormat(locale, {
       day: "numeric",
@@ -99,7 +122,13 @@ export function RewardsScreen() {
           {data.stampCards.length === 0 ? (
             <Text c={uiColors.textSecondary}>{t("noStamps")}</Text>
           ) : (
-            data.stampCards.map((card) => <StampCard key={card.programId} card={card} />)
+            data.stampCards.map((card) => (
+              <StampCard
+                key={card.programId}
+                card={card}
+                rewards={rewards.filter((coupon) => coupon.restaurantSlug === card.restaurant.slug)}
+              />
+            ))
           )}
           {data.birthdayReward ? (
             <Link href="/my/rewards/birthday" style={{ color: "inherit", textDecoration: "none" }}>
@@ -158,9 +187,15 @@ export function RewardsScreen() {
                         {item.restaurantName} · {date(item.occurredAt, true)}
                       </Text>
                     </Stack>
-                    <Text size="sm" fw={800} c={item.type === "STAMP_REVERSED" ? uiColors.textMuted : uiColors.brandPrimary}>
-                      {t(`activity.${item.type}.delta`)}
-                    </Text>
+                    {item.type === "REWARD_ISSUED" ? (
+                      <Anchor component={Link} href={`/my/coupons/${item.id}`} size="sm" fw={800} c={uiColors.brandPrimary}>
+                        {t("activity.REWARD_ISSUED.delta")}
+                      </Anchor>
+                    ) : (
+                      <Text size="sm" fw={800} c={item.type === "STAMP_REVERSED" ? uiColors.textMuted : uiColors.brandPrimary}>
+                        {t(`activity.${item.type}.delta`)}
+                      </Text>
+                    )}
                   </Group>
                 );
               })
