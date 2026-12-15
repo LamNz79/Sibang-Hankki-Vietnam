@@ -658,6 +658,7 @@
       "description": "Add a guest who arrived without an online reservation. Capacity is taken from the current service slot.",
       "errorTitle": "Unable to add walk-in",
       "capacityError": "There is not enough capacity in the current service slot.",
+      "noSlotError": "No service slot is open right now. Check the opening hours in Settings.",
       "genericError": "The walk-in could not be added. Please try again.",
       "name": "Guest name",
       "namePlaceholder": "Enter guest name",
@@ -2506,6 +2507,7 @@
     "remaining": "{count, plural, one {# more visit} other {# more visits}} to unlock {reward}.",
     "goalReached": "Goal reached! Your reward coupon is in My coupons.",
     "rewardReady": "Your reward is ready: {reward}",
+    "rewardApplied": "Your reward is attached to a booking: {reward}",
     "newCard": "Your new card",
     "noStamps": "Complete a visit to earn your first stamp.",
     "birthday": {

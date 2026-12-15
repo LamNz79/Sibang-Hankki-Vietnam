@@ -13,12 +13,14 @@ export function stampSlots(card: StampCard): boolean[] {
 }
 
 /**
- * Stamp rewards the guest can use now. A REWARD_ISSUED activity has the id of its wallet coupon; the birthday
- * coupon has one too, but no restaurant, and has its own card.
+ * Stamp rewards the guest still has, including one attached to a booking. A REWARD_ISSUED activity has the id of
+ * its wallet coupon; the birthday coupon has one too, but no restaurant, and has its own card.
  */
-export function readyRewards(activity: RewardActivityRecord[], wallet: Coupon[]): Coupon[] {
+export function unusedRewards(activity: RewardActivityRecord[], wallet: Coupon[]): Coupon[] {
   const issued = new Set(activity.filter(({ type }) => type === "REWARD_ISSUED").map(({ id }) => id));
-  return wallet.filter((coupon) => issued.has(coupon.id) && coupon.status === "available" && coupon.restaurantSlug);
+  return wallet.filter(
+    ({ id, status, restaurantSlug }) => issued.has(id) && (status === "available" || status === "applied") && restaurantSlug,
+  );
 }
 
 export function visitsRemaining(card: StampCard): number {

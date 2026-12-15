@@ -12,21 +12,14 @@ import {
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { walkInErrorKey } from "@/features/owner/data/owner-reservations";
 import { useOwnerWalkIn } from "@/features/owner/hooks/use-owner-reservations";
-import { ApiError } from "@/lib/api/client";
 import { uiColors } from "@/theme";
 
 type OwnerWalkInModalProps = {
   opened: boolean;
   onClose: () => void;
 };
-
-function errorMessageKey(error: Error | null) {
-  if (error instanceof ApiError && error.status === 409) {
-    return "capacityError";
-  }
-  return "genericError";
-}
 
 export function OwnerWalkInModal({
   opened,
@@ -40,7 +33,7 @@ export function OwnerWalkInModal({
   const [specialRequest, setSpecialRequest] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
-  const mutationErrorKey = errorMessageKey(mutation.error);
+  const mutationErrorKey = walkInErrorKey(mutation.error);
 
   const close = () => {
     if (mutation.isPending) return;

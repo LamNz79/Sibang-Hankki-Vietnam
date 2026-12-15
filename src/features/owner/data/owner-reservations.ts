@@ -9,7 +9,7 @@ import {
   VisitStatus,
   type ReservationPreOrder,
 } from "@/features/reservations/types";
-import { apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import { createRandomId } from "@/lib/random-id";
 
@@ -316,4 +316,12 @@ export function seatOwnerReservation(id: string) {
 
 export function completeOwnerReservation(id: string) {
   return postOwnerReservation(apiEndpoints.completeOwnerReservation(id));
+}
+
+/** The `OwnerDashboard.walkIn` message for a failed walk-in. */
+export function walkInErrorKey(error: unknown) {
+  if (!(error instanceof ApiError) || error.status !== 409) return "genericError";
+  // shortcut: the backend has no error code here, only this message; switch to a code when it gets one.
+  const body = error.body as { message?: unknown } | null | undefined;
+  return body?.message === "No current service slot is available" ? "noSlotError" : "capacityError";
 }
