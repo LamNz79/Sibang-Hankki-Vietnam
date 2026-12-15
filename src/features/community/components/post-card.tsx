@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button, Group, Image, Stack, Text, Title } from "@mantine/core";
 import { useLocale, useTranslations } from "next-intl";
 import { StatusBadge, SurfaceCard } from "@/components/ui";
+import { useRestaurantCoupons } from "@/features/coupons/hooks/use-coupons";
 import { restaurantTimeZone } from "@/lib/date-time";
 import { uiColors } from "@/theme";
 import type { CommunityPostRecord } from "../data/contract";
@@ -18,6 +19,21 @@ type PostCardProps = {
   preview?: boolean;
 };
 
+const buttonProps = { variant: "light", color: "warmCoral", fullWidth: true } as const;
+
+/** Leads to the coupon on the restaurant page, or to the wallet when the guest already has it. */
+function CouponButton({ slug, couponId }: { slug: string; couponId: string | undefined }) {
+  const t = useTranslations();
+  const coupon = useRestaurantCoupons(slug).data?.find(({ id }) => id === couponId);
+  // Platform coupons need no claim: every signed-in guest (`claimed` is set) already has them.
+  const inWallet = coupon?.claimed !== undefined && (coupon.claimed || coupon.fundedBy === "PLATFORM");
+  return (
+    <Button {...buttonProps} component={Link} href={inWallet ? "/my/coupons" : `/restaurants/${slug}#coupons`}>
+      {t(inWallet ? "Coupons.claim.inWallet" : "Community.action.COUPON")}
+    </Button>
+  );
+}
+
 export function PostCard({ post, restaurant, now, preview = false }: PostCardProps) {
   const t = useTranslations("Community");
   const locale = useLocale();
@@ -25,7 +41,6 @@ export function PostCard({ post, restaurant, now, preview = false }: PostCardPro
     new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: restaurantTimeZone })
       .format(new Date(value));
   const action = postAction(post, now);
-  const buttonProps = { variant: "light", color: "warmCoral", fullWidth: true } as const;
 
   return (
     <SurfaceCard p="md">
@@ -44,9 +59,11 @@ export function PostCard({ post, restaurant, now, preview = false }: PostCardPro
         {action === "COUPON" ? <Text size="sm" fw={700}>{post.coupon?.title}</Text> : null}
         {action === null ? null : preview ? (
           <Button {...buttonProps} component="div">{t(`action.${action}`)}</Button>
+        ) : action === "COUPON" ? (
+          <CouponButton slug={restaurant.slug} couponId={post.coupon?.id} />
         ) : (
-          <Button {...buttonProps} component={Link} href={`/restaurants/${restaurant.slug}#${action === "MENU" ? "menu" : "coupons"}`}>
-            {t(`action.${action}`)}
+          <Button {...buttonProps} component={Link} href={`/restaurants/${restaurant.slug}#menu`}>
+            {t("action.MENU")}
           </Button>
         )}
       </Stack>
