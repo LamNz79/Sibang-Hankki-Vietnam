@@ -2502,6 +2502,8 @@
     "visits": "{count} of {goal} visits",
     "remaining": "{count, plural, one {# more visit} other {# more visits}} to unlock {reward}.",
     "goalReached": "Goal reached! Your reward coupon is in My coupons.",
+    "rewardReady": "Your reward is ready: {reward}",
+    "newCard": "Your new card",
     "noStamps": "Complete a visit to earn your first stamp.",
     "birthday": {
       "label": "Birthday reward",
@@ -2527,7 +2529,7 @@
       },
       "REWARD_ISSUED": {
         "title": "Reward coupon issued",
-        "delta": "Coupon"
+        "delta": "View coupon"
       }
     },
     "howItWorks": "Stamps are added after each completed visit. Rewards are saved to My coupons.",

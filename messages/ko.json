@@ -2502,6 +2502,8 @@
     "visits": "{goal}회 중 {count}회 방문",
     "remaining": "{count}번 더 방문하면 {reward}을 받아요.",
     "goalReached": "목표 달성! 리워드 쿠폰이 내 쿠폰에 저장되었습니다.",
+    "rewardReady": "리워드가 준비되었습니다: {reward}",
+    "newCard": "새 스탬프 카드",
     "noStamps": "방문을 완료하면 첫 스탬프를 받아요.",
     "birthday": {
       "label": "생일 리워드",
@@ -2527,7 +2529,7 @@
       },
       "REWARD_ISSUED": {
         "title": "리워드 쿠폰 발급",
-        "delta": "쿠폰"
+        "delta": "쿠폰 보기"
       }
     },
     "howItWorks": "방문을 완료할 때마다 스탬프가 적립됩니다. 리워드는 내 쿠폰에 저장됩니다.",
