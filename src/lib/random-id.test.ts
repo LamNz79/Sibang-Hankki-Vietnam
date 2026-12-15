@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createCheckInToken } from "@/features/reservations/data/reservation-storage";
+import { createRandomId } from "@/lib/random-id";
 
-describe("createCheckInToken", () => {
+describe("createRandomId", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("uses secure random bytes when randomUUID is unavailable", () => {
@@ -9,6 +9,6 @@ describe("createCheckInToken", () => {
       getRandomValues: (bytes: Uint8Array) => bytes.fill(15),
     });
 
-    expect(createCheckInToken()).toBe("0f".repeat(16));
+    expect(createRandomId()).toBe("0f".repeat(16));
   });
 });

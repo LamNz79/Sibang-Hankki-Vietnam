@@ -4,7 +4,6 @@ import { useMemo, useRef, useState } from "react";
 import dayjs from "dayjs";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import {
-  createCheckInToken,
   saveReservation,
 } from "@/features/reservations/data/reservation-storage";
 import {
@@ -36,6 +35,7 @@ import {
   type BookingPrefillParams,
 } from "@/features/reservations/domain/booking-prefill";
 import { getRestaurantDateKey } from "@/lib/date-time";
+import { createRandomId } from "@/lib/random-id";
 
 type UseReservationBookingOptions = {
   restaurant: RestaurantRecord;
@@ -232,7 +232,7 @@ export function useReservationBooking({
       return;
     }
 
-    idempotencyKey.current ??= createCheckInToken();
+    idempotencyKey.current ??= createRandomId();
     createMutation.mutate({
       idempotencyKey: idempotencyKey.current,
       restaurantSlug: restaurant.slug,
