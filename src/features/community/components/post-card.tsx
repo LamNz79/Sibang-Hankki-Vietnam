@@ -19,6 +19,13 @@ type PostCardProps = {
   preview?: boolean;
 };
 
+export function usePostDate() {
+  const locale = useLocale();
+  return (value: string) =>
+    new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: restaurantTimeZone })
+      .format(new Date(value));
+}
+
 const buttonProps = { variant: "light", color: "warmCoral", fullWidth: true } as const;
 
 /** Leads to the coupon on the restaurant page, or to the wallet when the guest already has it. */
@@ -36,10 +43,7 @@ function CouponButton({ slug, couponId }: { slug: string; couponId: string | und
 
 export function PostCard({ post, restaurant, now, preview = false }: PostCardProps) {
   const t = useTranslations("Community");
-  const locale = useLocale();
-  const date = (value: string) =>
-    new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: restaurantTimeZone })
-      .format(new Date(value));
+  const date = usePostDate();
   const action = postAction(post, now);
 
   return (
