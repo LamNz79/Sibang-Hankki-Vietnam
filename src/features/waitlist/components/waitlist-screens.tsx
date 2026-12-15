@@ -30,6 +30,7 @@ import { PrimaryActionButton, StatusBadge, SurfaceCard } from "@/components/ui";
 import { LanguageSelect } from "@/features/i18n";
 import { useOwnerRestaurantContext } from "@/features/owner/hooks/use-owner-restaurant-context";
 import { ApiError } from "@/lib/api/client";
+import { createRandomId } from "@/lib/random-id";
 import { uiColors } from "@/theme";
 import type { WaitlistTicket } from "../domain/waitlist";
 import { mapWaitlistEntryRecord } from "../data/waitlist-records";
@@ -108,7 +109,7 @@ export function VenueWaitlistScreen() {
   };
 
   const register = () => {
-    keyRef.current ??= crypto.randomUUID();
+    keyRef.current ??= createRandomId();
     const base = { idempotencyKey: keyRef.current, partySize: Number(partySize) || 1 };
     registration.mutate(
       method === "qr" ? { ...base, method: "MEMBER_QR", memberToken: memberToken! } : { ...base, method: "PHONE", phone, customerName: name.trim() || undefined },

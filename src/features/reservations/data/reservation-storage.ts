@@ -8,6 +8,7 @@ import type {
   AlternativeProposalInput,
   CustomerReservation,
 } from "@/features/reservations/domain/types";
+import { createRandomId } from "@/lib/random-id";
 
 const storageKey = "sibang-customer-reservations";
 const changedEvent = "sibang-reservations-changed";
@@ -15,15 +16,6 @@ const changedEvent = "sibang-reservations-changed";
 let cachedRaw: string | null = null;
 let cachedReservations: CustomerReservation[] = [];
 const emptyServerSnapshot: CustomerReservation[] = [];
-
-/** Creates an opaque check-in token, including on HTTP prototype environments. */
-export function createCheckInToken() {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-
-  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-}
 
 /** Safely parses persisted reservation JSON, falling back to an empty list. */
 function parseReservations(raw: string | null) {
@@ -158,7 +150,7 @@ export function acceptAlternativeProposal(id: string) {
   const next = acceptAlternative(
     reservation,
     new Date().toISOString(),
-    createCheckInToken(),
+    createRandomId(),
   );
   if (!next) return;
 

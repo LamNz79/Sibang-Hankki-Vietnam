@@ -11,6 +11,7 @@ import {
 } from "@/features/reservations/types";
 import { apiFetch } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
+import { createRandomId } from "@/lib/random-id";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -236,7 +237,7 @@ export async function createOwnerWalkIn(input: CreateOwnerWalkIn) {
       method: "POST",
       headers: {
         [csrf.headerName]: csrf.token,
-        "Idempotency-Key": crypto.randomUUID(),
+        "Idempotency-Key": createRandomId(),
       },
       body: JSON.stringify(input),
     },
