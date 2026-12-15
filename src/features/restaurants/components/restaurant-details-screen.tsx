@@ -1,23 +1,24 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ActionIcon, Badge, Box, Button, Card, Group, Image, Modal, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { notifications } from "@mantine/notifications";
 import { IconCash, IconClock, IconExternalLink, IconHeart, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { MobileShell } from "@/components/layout/customer";
+import { RestaurantNewsSection } from "@/features/community/components/restaurant-news-section";
+import { useRestaurantPosts } from "@/features/community/hooks/use-community";
 import { RestaurantCouponsSection } from "@/features/coupons/components/restaurant-coupons-section";
+import { useRestaurantCoupons } from "@/features/coupons/hooks/use-coupons";
 import { RestaurantMenuSection } from "@/features/restaurants/components/restaurant-menu-section";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import { googleMapsDirectionsUrl } from "@/features/restaurants/domain/google-maps";
 import { getLiveAvailabilityState } from "@/features/restaurants/domain/live-availability";
 import { useAvailabilityLabel } from "@/features/restaurants/hooks/use-availability-label";
 import { useCuisineLabel } from "@/features/restaurants/hooks/use-cuisine-label";
-import { useSavedRestaurants } from "@/features/restaurants/hooks/use-saved-restaurants";
+import { useSaveRestaurantAction } from "@/features/restaurants/hooks/use-save-restaurant-action";
 import type { RestaurantAvailability } from "@/features/reservations/data/availability";
-import { ApiError } from "@/lib/api/client";
 import { uiColors } from "@/theme";
 
 export function RestaurantDetailsScreen({
@@ -28,7 +29,6 @@ export function RestaurantDetailsScreen({
   availability: RestaurantAvailability | null;
 }) {
   const t = useTranslations("RestaurantDetails");
-  const router = useRouter();
   const discoveryT = useTranslations("RestaurantDiscovery");
   const cuisineLabel = useCuisineLabel();
   // Tags are free text from the API ("Special deal"); translate the ones that match a known benefit.
@@ -37,8 +37,14 @@ export function RestaurantDetailsScreen({
     return discoveryT.has(key) ? discoveryT(key) : tag;
   };
   const [galleryOpened, gallery] = useDisclosure(false);
-  const saved = useSavedRestaurants();
-  const isSaved = saved.isSaved(restaurant.slug);
+  const { isSaved, loading: saving, disabled: saveDisabled, onToggle } = useSaveRestaurantAction(restaurant.slug);
+  // News posts link to #coupons and #menu; both sections above the menu load late and push it down, so scroll once they settle.
+  const couponsPending = useRestaurantCoupons(restaurant.slug).isPending;
+  const postsPending = useRestaurantPosts(restaurant.slug).isPending;
+  useEffect(() => {
+    if (couponsPending || postsPending || !window.location.hash) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [couponsPending, postsPending]);
   const galleryImages = restaurant.galleryImages.length
     ? restaurant.galleryImages
     : restaurant.imageUrl
@@ -67,31 +73,10 @@ export function RestaurantDetailsScreen({
             color="warmCoral"
             radius="xl"
             size={40}
-            loading={saved.isToggling}
-            disabled={saved.isLoading}
+            loading={saving}
+            disabled={saveDisabled}
             aria-label={t(isSaved ? "unsave" : "save")}
-            onClick={async () => {
-              if (saved.requiresLogin) {
-                router.push("/login");
-                return;
-              }
-              try {
-                const nowSaved = await saved.toggle(restaurant.slug);
-                notifications.show({
-                  color: "teal",
-                  message: t(nowSaved ? "saved" : "removed"),
-                });
-              } catch (error) {
-                if (
-                  error instanceof ApiError &&
-                  (error.status === 401 || error.status === 403)
-                ) {
-                  router.push("/login");
-                  return;
-                }
-                notifications.show({ color: "red", message: t("saveError") });
-              }
-            }}
+            onClick={onToggle}
           >
             <IconHeart size={20} fill={isSaved ? "currentColor" : "none"} />
           </ActionIcon>
@@ -282,13 +267,17 @@ export function RestaurantDetailsScreen({
           </Stack>
       </Card>
 
-      <RestaurantCouponsSection slug={restaurant.slug} />
-
-      <RestaurantMenuSection
-        categories={menuCategories}
-        restaurantName={restaurant.name}
-        restaurantSlug={restaurant.slug}
-      />
+      <Stack id="coupons" gap={18}>
+        <RestaurantCouponsSection slug={restaurant.slug} />
+        <RestaurantNewsSection restaurant={restaurant} />
+        <div id="menu">
+          <RestaurantMenuSection
+            categories={menuCategories}
+            restaurantName={restaurant.name}
+            restaurantSlug={restaurant.slug}
+          />
+        </div>
+      </Stack>
 
     </MobileShell>
   );

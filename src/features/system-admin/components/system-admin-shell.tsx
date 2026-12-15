@@ -20,6 +20,7 @@ import {
   IconCalendarEvent,
   IconLayoutDashboard,
   IconLink,
+  IconNews,
   IconPhoto,
   IconSettings,
   IconTicket,
@@ -58,6 +59,7 @@ const navigation = [
   },
   { href: "/system-admin/assignments", key: "assignments", icon: IconLink },
   { href: "/system-admin/coupons", key: "coupons", icon: IconTicket },
+  { href: "/system-admin/community", key: "community", icon: IconNews },
   { href: "/system-admin/home-content", key: "homeContent", icon: IconPhoto },
   { href: "/system-admin/preferences", key: "preferences", icon: IconSettings },
 ] as const;
@@ -189,8 +191,8 @@ export function SystemAdminShell({ children }: { children: ReactNode }) {
                     background: active ? accentColor : "transparent",
                   }}
                 >
-                  <Group gap="sm">
-                    <Icon size={18} />
+                  <Group gap="sm" wrap="nowrap">
+                    <Icon size={18} style={{ flexShrink: 0 }} />
                     <Text size="sm" fw={700}>
                       {t(`navigation.${key}`)}
                     </Text>

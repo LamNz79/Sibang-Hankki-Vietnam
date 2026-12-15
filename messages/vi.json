@@ -1400,7 +1400,8 @@
         "assignments": "Phân quyền nhà hàng",
         "homeContent": "Nội dung trang chủ",
         "preferences": "Cài đặt cá nhân",
-        "coupons": "Coupon"
+        "coupons": "Coupon",
+        "community": "Cộng đồng"
       }
     },
     "dashboard": {
@@ -2354,7 +2355,6 @@
     "claim": {
       "title": "Coupon của nhà hàng",
       "action": "Nhận",
-      "done": "Đã nhận",
       "inWallet": "Có trong ví",
       "signInToUse": "Đăng nhập để dùng",
       "signIn": "Đăng nhập để nhận",
@@ -2365,7 +2365,10 @@
         "expired": "Coupon đã hết hạn.",
         "notStarted": "Coupon chưa đến ngày phát.",
         "generic": "Không nhận được coupon. Vui lòng thử lại."
-      }
+      },
+      "showInWallet": "{count} coupon đã có trong ví",
+      "showMore": "Xem thêm {count} coupon",
+      "showLess": "Thu gọn"
     },
     "reservation": {
       "title": "Coupon",
@@ -2576,6 +2579,73 @@
         "spent": "Đã chi",
         "spentOfBudget": "Đã chi / ngân sách {budget}"
       }
+    }
+  },
+  "Community": {
+    "title": "Tin nhà hàng",
+    "heading": "Tin & ưu đãi",
+    "viewAll": "Xem tất cả",
+    "all": "Tất cả",
+    "filter": "Loại bài",
+    "follow": "Theo dõi",
+    "following": "Đang theo dõi",
+    "empty": "Chưa có bài đăng nào.",
+    "loadError": "Không tải được bài đăng. Vui lòng thử lại.",
+    "type": {
+      "NEWS": "Tin tức",
+      "OFFER": "Ưu đãi"
+    },
+    "action": {
+      "MENU": "Xem thực đơn",
+      "COUPON": "Nhận coupon"
+    },
+    "admin": {
+      "title": "Cộng đồng",
+      "description": "Soạn, hẹn giờ và ẩn tin tức, ưu đãi của từng nhà hàng.",
+      "create": "Bài mới",
+      "edit": "Sửa",
+      "hide": "Ẩn",
+      "show": "Hiện lại",
+      "hidden": "Đã ẩn bài khỏi khách.",
+      "shown": "Bài đã hiển thị lại.",
+      "saved": "Đã lưu bài.",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "saveError": "Không lưu được bài. Vui lòng thử lại.",
+      "invalid": "Điền đủ các mục bắt buộc. Giờ hẹn đăng phải ở tương lai.",
+      "allRestaurants": "Tất cả nhà hàng",
+      "preview": "Khách sẽ thấy",
+      "noAction": "Không có nút",
+      "noCoupons": "Nhà hàng chưa có coupon đang chạy",
+      "pickRestaurantFirst": "Chọn nhà hàng để xem coupon.",
+      "hiddenHint": "Bài này đang ẩn và vẫn ẩn sau khi lưu.",
+      "restaurantsError": "Không tải được danh sách nhà hàng.",
+      "couponsError": "Không tải được coupon.",
+      "state": {
+        "live": "Đang hiển thị",
+        "scheduled": "Đã hẹn giờ",
+        "draft": "Bản nháp",
+        "hidden": "Đang ẩn"
+      },
+      "timing": {
+        "draft": "Bản nháp",
+        "now": "Đăng",
+        "schedule": "Hẹn giờ"
+      },
+      "field": {
+        "restaurant": "Nhà hàng",
+        "title": "Tiêu đề",
+        "body": "Nội dung",
+        "imageUrl": "URL ảnh",
+        "imageHint": "Không bắt buộc. Chỉ dùng ảnh nhà hàng có quyền đăng.",
+        "action": "Nút bấm",
+        "coupon": "Coupon",
+        "timing": "Đăng bài",
+        "scheduledAt": "Đăng lúc",
+        "scheduledHint": "Giờ Việt Nam"
+      },
+      "imageInvalid": "URL ảnh không hợp lệ. Dùng địa chỉ https:// hoặc đường dẫn bắt đầu bằng /images/.",
+      "couponGone": "Coupon này không còn nhận được ở nhà hàng. Hãy chọn coupon khác."
     }
   }
 }
