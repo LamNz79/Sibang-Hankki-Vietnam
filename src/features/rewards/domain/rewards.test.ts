@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Coupon } from "@/features/coupons/domain/coupons";
 import type { RewardActivityRecord } from "../data/contract";
-import { readyRewards, stampSlots, visitsRemaining } from "./rewards";
+import { stampSlots, unusedRewards, visitsRemaining } from "./rewards";
 
 const coupon = (id: string, patch: Partial<Coupon> = {}): Coupon => ({
   id, ruleId: "r", fundedBy: "restaurant", status: "available", title: "Free tea", description: null,
@@ -12,14 +12,14 @@ const activity = (id: string, type: RewardActivityRecord["type"] = "REWARD_ISSUE
   id, type, restaurantName: "Anan", occurredAt: "2026-12-15T00:00:00Z",
 });
 
-describe("readyRewards", () => {
-  it("keeps only unused stamp rewards", () => {
+describe("unusedRewards", () => {
+  it("keeps stamp rewards until they are used", () => {
     const wallet = [
-      coupon("reward"), coupon("used", { status: "used" }), coupon("claimed"),
+      coupon("reward"), coupon("used", { status: "used" }), coupon("attached", { status: "applied" }), coupon("claimed"),
       coupon("birthday", { restaurantSlug: undefined }),
     ];
-    const ids = [activity("reward"), activity("used"), activity("birthday"), activity("claimed", "STAMP_EARNED")];
-    expect(readyRewards(ids, wallet).map(({ id }) => id)).toEqual(["reward"]);
+    const ids = [activity("reward"), activity("attached"), activity("used"), activity("birthday"), activity("claimed", "STAMP_EARNED")];
+    expect(unusedRewards(ids, wallet).map(({ id }) => id)).toEqual(["reward", "attached"]);
   });
 });
 

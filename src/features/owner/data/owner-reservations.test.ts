@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReservationStatus, VisitStatus } from "@/features/reservations/types";
+import { ApiError } from "@/lib/api/client";
 import {
   cancelOwnerReservation,
   checkInOwnerReservation,
@@ -15,6 +16,7 @@ import {
   respondToOwnerReservationChangeRequest,
   seatOwnerReservation,
   toOwnerReservation,
+  walkInErrorKey,
 } from "./owner-reservations";
 
 afterEach(() => {
@@ -496,5 +498,14 @@ describe("owner reservation API mapping", () => {
         headers: expect.objectContaining({ "X-CSRF-TOKEN": "csrf-token" }),
       }),
     ]);
+  });
+});
+
+describe("walkInErrorKey", () => {
+  it("tells a closed service slot from a full one", () => {
+    expect(walkInErrorKey(new ApiError(409, "", { message: "No current service slot is available" }))).toBe("noSlotError");
+    expect(walkInErrorKey(new ApiError(409, ""))).toBe("capacityError");
+    expect(walkInErrorKey(new ApiError(500, ""))).toBe("genericError");
+    expect(walkInErrorKey(null)).toBe("genericError");
   });
 });

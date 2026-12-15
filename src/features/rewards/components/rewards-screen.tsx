@@ -12,7 +12,7 @@ import { useMyCoupons } from "@/features/coupons/hooks/use-coupons";
 import { restaurantTimeZone } from "@/lib/date-time";
 import { uiColors } from "@/theme";
 import type { RewardActivityTypeCode, StampCardRecord } from "../data/contract";
-import { readyRewards, stampSlots, visitsRemaining } from "../domain/rewards";
+import { stampSlots, unusedRewards, visitsRemaining } from "../domain/rewards";
 import { useMyRewards } from "../hooks/use-rewards";
 import { BirthDateCard } from "./birth-date-card";
 
@@ -46,7 +46,7 @@ function StampCard({ card, rewards }: { card: StampCardRecord; rewards: Coupon[]
               <Group gap="sm" wrap="nowrap">
                 <IconGift size={24} color={uiColors.brandPrimary} aria-hidden style={{ flexShrink: 0 }} />
                 <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
-                  <Text size="sm" fw={800}>{t("rewardReady", { reward: coupon.title })}</Text>
+                  <Text size="sm" fw={800}>{t(coupon.status === "applied" ? "rewardApplied" : "rewardReady", { reward: coupon.title })}</Text>
                   <Text size="xs" c={uiColors.textSecondary}>{f.validUntil(coupon.validUntil)}</Text>
                 </Stack>
                 <IconChevronRight size={18} color={uiColors.brandPrimary} aria-hidden style={{ flexShrink: 0 }} />
@@ -96,7 +96,7 @@ export function RewardsScreen() {
   const locale = useLocale();
   const { data, isPending, isError } = useMyRewards();
   const wallet = useMyCoupons();
-  const rewards = readyRewards(data?.recentActivity ?? [], wallet.data ?? []);
+  const rewards = unusedRewards(data?.recentActivity ?? [], wallet.data ?? []);
   const date = (value: string, withYear = false) =>
     new Intl.DateTimeFormat(locale, {
       day: "numeric",

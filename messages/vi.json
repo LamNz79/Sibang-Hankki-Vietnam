@@ -658,6 +658,7 @@
       "description": "Thêm khách đến nhà hàng mà không đặt bàn trực tuyến. Sức chứa được tính vào khung giờ phục vụ hiện tại.",
       "errorTitle": "Không thể thêm khách vãng lai",
       "capacityError": "Khung giờ phục vụ hiện tại không còn đủ sức chứa.",
+      "noSlotError": "Hiện không có khung giờ phục vụ nào đang mở. Hãy kiểm tra giờ mở cửa trong Cài đặt.",
       "genericError": "Không thể thêm khách vãng lai. Hãy thử lại.",
       "name": "Tên khách",
       "namePlaceholder": "Nhập tên khách",
@@ -2506,6 +2507,7 @@
     "remaining": "Còn {count} lượt ghé nữa để nhận {reward}.",
     "goalReached": "Đã đạt mục tiêu! Coupon thưởng đã có trong Coupon của tôi.",
     "rewardReady": "Quà của bạn đã sẵn sàng: {reward}",
+    "rewardApplied": "Quà của bạn đang gắn với một lượt đặt bàn: {reward}",
     "newCard": "Thẻ tem mới",
     "noStamps": "Hoàn thành một lượt ghé để nhận tem đầu tiên.",
     "birthday": {

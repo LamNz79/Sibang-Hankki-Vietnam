@@ -658,6 +658,7 @@
       "description": "온라인 예약 없이 방문한 고객을 추가합니다. 현재 서비스 시간대의 수용 인원에서 차감됩니다.",
       "errorTitle": "워크인을 추가할 수 없습니다",
       "capacityError": "현재 서비스 시간대의 수용 인원이 부족합니다.",
+      "noSlotError": "현재 운영 중인 서비스 시간대가 없습니다. 설정에서 영업시간을 확인하세요.",
       "genericError": "워크인을 추가하지 못했습니다. 다시 시도해 주세요.",
       "name": "고객 이름",
       "namePlaceholder": "고객 이름 입력",
@@ -2506,6 +2507,7 @@
     "remaining": "{count}번 더 방문하면 {reward}을 받아요.",
     "goalReached": "목표 달성! 리워드 쿠폰이 내 쿠폰에 저장되었습니다.",
     "rewardReady": "리워드가 준비되었습니다: {reward}",
+    "rewardApplied": "리워드가 예약에 적용되었습니다: {reward}",
     "newCard": "새 스탬프 카드",
     "noStamps": "방문을 완료하면 첫 스탬프를 받아요.",
     "birthday": {
