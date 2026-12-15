@@ -1400,7 +1400,8 @@
         "assignments": "Restaurant access",
         "homeContent": "Homepage content",
         "preferences": "Personal settings",
-        "coupons": "Coupons"
+        "coupons": "Coupons",
+        "community": "Community"
       }
     },
     "dashboard": {
@@ -2574,6 +2575,73 @@
         "spent": "Spent",
         "spentOfBudget": "Spent of {budget} budget"
       }
+    }
+  },
+  "Community": {
+    "title": "Restaurant news",
+    "heading": "News & offers",
+    "viewAll": "View all",
+    "all": "All",
+    "filter": "Post type",
+    "follow": "Follow",
+    "following": "Following",
+    "empty": "No posts yet.",
+    "loadError": "Could not load posts. Please try again.",
+    "type": {
+      "NEWS": "News",
+      "OFFER": "Offer"
+    },
+    "action": {
+      "MENU": "View menu",
+      "COUPON": "Get coupon"
+    },
+    "admin": {
+      "title": "Community",
+      "description": "Write, schedule and hide news and offers for each restaurant.",
+      "create": "New post",
+      "edit": "Edit",
+      "hide": "Hide",
+      "show": "Show again",
+      "hidden": "Post hidden from guests.",
+      "shown": "Post is visible again.",
+      "saved": "Post saved.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saveError": "Could not save the post. Please try again.",
+      "invalid": "Fill in every required field. A scheduled time must be in the future.",
+      "allRestaurants": "All restaurants",
+      "preview": "What guests see",
+      "noAction": "No button",
+      "noCoupons": "This restaurant has no active coupon",
+      "pickRestaurantFirst": "Choose a restaurant to see its coupons.",
+      "hiddenHint": "This post is hidden and stays hidden after you save.",
+      "restaurantsError": "Could not load restaurants.",
+      "couponsError": "Could not load coupons.",
+      "state": {
+        "live": "Published",
+        "scheduled": "Scheduled",
+        "draft": "Draft",
+        "hidden": "Hidden"
+      },
+      "timing": {
+        "draft": "Draft",
+        "now": "Publish",
+        "schedule": "Schedule"
+      },
+      "field": {
+        "restaurant": "Restaurant",
+        "title": "Title",
+        "body": "Body",
+        "imageUrl": "Image URL",
+        "imageHint": "Optional. Use only images the restaurant has the right to publish.",
+        "action": "Button",
+        "coupon": "Coupon",
+        "timing": "Publishing",
+        "scheduledAt": "Publish at",
+        "scheduledHint": "Vietnam time"
+      },
+      "imageInvalid": "The image URL is not valid. Use an https:// address or a path starting with /images/.",
+      "couponGone": "This coupon is no longer available at the restaurant. Choose another one."
     }
   }
 }

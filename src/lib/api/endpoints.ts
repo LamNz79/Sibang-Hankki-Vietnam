@@ -76,6 +76,9 @@ export const apiEndpoints = {
   ownerRewardProgram: "/api/owner/reward-program",
   adminBirthdayReward: "/api/admin/rewards/birthday",
   adminCustomerBirthDate: (id: string) => `/api/admin/customers/${seg(id)}/birth-date`,
+  restaurantPosts: (slug: string) => `/api/restaurants/${seg(slug)}/posts`,
+  adminCommunityPosts: "/api/admin/community/posts",
+  adminCommunityPost: (id: string) => `/api/admin/community/posts/${seg(id)}`,
   adminCoupons: "/api/admin/coupons",
   adminCoupon: (id: string) => `/api/admin/coupons/${seg(id)}`,
   adminCouponSettlement: (month: string, csv = false) =>
