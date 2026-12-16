@@ -327,7 +327,8 @@
     "submit": {
       "change": "Yêu cầu giờ này",
       "reservation": "Gửi yêu cầu đặt bàn",
-      "selectTime": "Chọn một giờ còn trống"
+      "selectTime": "Chọn một giờ còn trống",
+      "review": "Xem lại đơn"
     },
     "date": {
       "title": "Ngày",
@@ -416,6 +417,17 @@
       "guestLocation": "{count} khách · {district}",
       "viewDetails": "Xem chi tiết đặt bàn",
       "exploreRestaurants": "Khám phá thêm nhà hàng"
+    },
+    "review": {
+      "title": "Xem lại đơn đặt bàn",
+      "dishes": "Món đặt trước",
+      "payAtRestaurant": "Trả tại nhà hàng",
+      "estimateNote": "Số tiền tạm tính. Không thu tiền trực tuyến; nhà hàng sẽ xem xét các món bạn chọn.",
+      "foodNote": "Ghi chú về món ăn",
+      "specialRequest": "Yêu cầu đặc biệt",
+      "needsConfirmation": "Nhà hàng cần xác nhận. Đặt bàn sẽ ở trạng thái chờ sau khi bạn gửi.",
+      "timeUnavailable": "Giờ này không còn đặt được. Hãy quay lại và chọn giờ khác.",
+      "edit": "Quay lại chỉnh sửa"
     }
   },
   "CustomerReservations": {
