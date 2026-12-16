@@ -596,6 +596,8 @@
       "previousDay": "Previous day",
       "nextDay": "Next day",
       "returnToday": "Return to today",
+      "chooseDate": "Choose a date",
+      "dateWithReservations": "{date}, has reservations",
       "searchPlaceholder": "Guest name or booking code",
       "searchLabel": "Search reservations by guest name, booking code, or phone",
       "clearSearch": "Clear reservation search",

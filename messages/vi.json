@@ -596,6 +596,8 @@
       "previousDay": "Ngày trước",
       "nextDay": "Ngày sau",
       "returnToday": "Về hôm nay",
+      "chooseDate": "Chọn ngày",
+      "dateWithReservations": "{date}, có đặt bàn",
       "searchPlaceholder": "Tên khách hoặc mã đặt bàn",
       "searchLabel": "Tìm đặt bàn theo tên khách, mã đặt bàn hoặc số điện thoại",
       "clearSearch": "Xóa tìm kiếm đặt bàn",

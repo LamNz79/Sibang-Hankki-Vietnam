@@ -50,10 +50,13 @@ export function OwnerDashboardScreen() {
         <Stack gap="lg">
           <OwnerDashboardToolbar
             dateLabel={dateLabel}
+            selectedDate={dashboard.selectedDate}
+            datesWithReservations={dashboard.datesWithReservations}
             isToday={dashboard.isToday}
             searchQuery={dashboard.searchQuery}
             hasActiveFilters={dashboard.hasActiveFilters}
             activeFilterCount={dashboard.activeFilterCount}
+            onSelectDate={dashboard.selectDate}
             onPreviousDay={dashboard.selectPreviousDay}
             onNextDay={dashboard.selectNextDay}
             onReturnToToday={dashboard.returnToToday}
