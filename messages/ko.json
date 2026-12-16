@@ -596,6 +596,8 @@
       "previousDay": "이전 날",
       "nextDay": "다음 날",
       "returnToday": "오늘로 돌아가기",
+      "chooseDate": "날짜 선택",
+      "dateWithReservations": "{date}, 예약 있음",
       "searchPlaceholder": "고객 이름 또는 예약번호",
       "searchLabel": "고객 이름, 예약번호 또는 전화번호로 예약 검색",
       "clearSearch": "예약 검색 지우기",

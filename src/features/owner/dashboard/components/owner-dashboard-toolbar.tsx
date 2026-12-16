@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   ActionIcon,
   Box,
@@ -5,26 +6,32 @@ import {
   Card,
   Group,
   Indicator,
+  Popover,
   Stack,
-  Text,
   TextInput,
 } from "@mantine/core";
+import { DatePicker } from "@mantine/dates";
 import {
   IconAdjustmentsHorizontal,
+  IconCalendar,
   IconChevronLeft,
   IconChevronRight,
   IconSearch,
   IconX,
 } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
+import { restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
 import { uiColors } from "@/theme";
 
 type OwnerDashboardToolbarProps = {
   dateLabel: string;
+  selectedDate: string;
+  datesWithReservations: ReadonlySet<string>;
   isToday: boolean;
   searchQuery: string;
   hasActiveFilters: boolean;
   activeFilterCount: number;
+  onSelectDate: (date: string) => void;
   onPreviousDay: () => void;
   onNextDay: () => void;
   onReturnToToday: () => void;
@@ -35,10 +42,13 @@ type OwnerDashboardToolbarProps = {
 /** Sticky date, search, and filter controls for the owner dashboard. */
 export function OwnerDashboardToolbar({
   dateLabel,
+  selectedDate,
+  datesWithReservations,
   isToday,
   searchQuery,
   hasActiveFilters,
   activeFilterCount,
+  onSelectDate,
   onPreviousDay,
   onNextDay,
   onReturnToToday,
@@ -46,6 +56,8 @@ export function OwnerDashboardToolbar({
   onOpenFilters,
 }: OwnerDashboardToolbarProps) {
   const t = useTranslations("OwnerDashboard.toolbar");
+  const format = useFormatter();
+  const [calendarOpened, setCalendarOpened] = useState(false);
 
   return (
     <Box
@@ -67,7 +79,7 @@ export function OwnerDashboardToolbar({
             border: `1px solid ${uiColors.border}`,
           }}
         >
-          <Group justify="space-between" wrap="nowrap">
+          <Group justify="space-between" gap="xs" wrap="nowrap">
             <ActionIcon
               variant="light"
               color="gray"
@@ -78,9 +90,67 @@ export function OwnerDashboardToolbar({
               <IconChevronLeft size={18} />
             </ActionIcon>
             <Stack gap={0} align="center">
-              <Text fw={800} c={uiColors.textPrimary}>
-                {dateLabel}
-              </Text>
+              <Popover
+                opened={calendarOpened}
+                onChange={setCalendarOpened}
+                position="bottom"
+                radius="lg"
+                shadow="md"
+                trapFocus
+                returnFocus
+              >
+                <Popover.Target>
+                  <Button
+                    variant="subtle"
+                    color="gray"
+                    size="compact-md"
+                    px={4}
+                    fz="sm"
+                    c={uiColors.textPrimary}
+                    fw={800}
+                    leftSection={<IconCalendar size={16} />}
+                    onClick={() => setCalendarOpened((opened) => !opened)}
+                  >
+                    {dateLabel}
+                  </Button>
+                </Popover.Target>
+                <Popover.Dropdown aria-label={t("chooseDate")}>
+                  <DatePicker
+                    size="md"
+                    value={selectedDate}
+                    defaultDate={selectedDate}
+                    onChange={(date) => {
+                      if (date) onSelectDate(date);
+                      setCalendarOpened(false);
+                    }}
+                    getDayProps={(date) =>
+                      datesWithReservations.has(date)
+                        ? {
+                            "aria-label": t("dateWithReservations", {
+                              date: format.dateTime(toRestaurantDate(date), {
+                                dateStyle: "long",
+                                timeZone: restaurantTimeZone,
+                              }),
+                            }),
+                          }
+                        : {}
+                    }
+                    renderDay={(date) => (
+                      <Indicator
+                        size={5}
+                        offset={-3}
+                        position="bottom-center"
+                        color={
+                          date === selectedDate ? "white" : uiColors.brandPrimary
+                        }
+                        disabled={!datesWithReservations.has(date)}
+                      >
+                        <span>{Number(date.slice(-2))}</span>
+                      </Indicator>
+                    )}
+                  />
+                </Popover.Dropdown>
+              </Popover>
               {!isToday ? (
                 <Button
                   variant="subtle"

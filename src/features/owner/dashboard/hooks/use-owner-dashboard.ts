@@ -47,6 +47,16 @@ export function useOwnerDashboard() {
     [ownerReservations, selectedDate],
   );
 
+  const datesWithReservations = useMemo(
+    () =>
+      new Set(
+        ownerReservations
+          .filter(isOwnerReservationActive)
+          .map((reservation) => reservation.date),
+      ),
+    [ownerReservations],
+  );
+
   const reservationsMatchingSearch = useMemo(
     () =>
       reservationsForSelectedDate.filter((reservation) =>
@@ -132,6 +142,8 @@ export function useOwnerDashboard() {
     reservationsError: ownerReservationQuery.isError,
     retryReservations: () => void ownerReservationQuery.refetch(),
     selectedDate,
+    selectDate: setSelectedDate,
+    datesWithReservations,
     isToday,
     selectPreviousDay: () =>
       setSelectedDate((current) => dayjs(current).subtract(1, "day").format("YYYY-MM-DD")),
