@@ -427,6 +427,7 @@
     },
     "review": {
       "title": "Xem lại đơn đặt bàn",
+      "email": "Email",
       "dishes": "Món đặt trước",
       "payAtRestaurant": "Trả tại nhà hàng",
       "estimateNote": "Số tiền tạm tính. Không thu tiền trực tuyến; nhà hàng sẽ xem xét các món bạn chọn.",

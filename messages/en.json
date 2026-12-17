@@ -427,6 +427,7 @@
     },
     "review": {
       "title": "Review your booking",
+      "email": "Email",
       "dishes": "Pre-ordered dishes",
       "payAtRestaurant": "Pay at the restaurant",
       "estimateNote": "Estimated amount. No online payment is taken; the restaurant reviews your dishes.",
