@@ -245,6 +245,10 @@ export function useCancelCustomerReservation(
         ["customer-reservations", cancelled.id],
         cancelled,
       );
+      queryClient.setQueryData(
+        ["customer-account-reservations", cancelled.id],
+        cancelled,
+      );
       queryClient.setQueryData<CustomerReservation[] | null>(
         ["customer-account-reservations"],
         (reservations) =>
