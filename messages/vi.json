@@ -353,6 +353,8 @@
       "name": "Họ và tên",
       "phone": "Số điện thoại",
       "email": "Email (không bắt buộc)",
+      "missingName": "Hãy nhập họ và tên.",
+      "invalidPhone": "Hãy nhập đủ số điện thoại, ví dụ 0901234567. Số nước ngoài cần có mã quốc gia, ví dụ +82.",
       "invalidEmail": "Hãy nhập địa chỉ email hợp lệ."
     },
     "requests": {
@@ -366,7 +368,7 @@
         "choose": "Chọn món",
         "edit": "Thay đổi",
         "selectedCount": "Đã chọn {count} món",
-        "done": "Xong ({count})",
+        "done": "Xác nhận ({count})",
         "categories": "Danh mục món ăn",
         "itemCount": "{count} món",
         "subtotal": "Tạm tính",

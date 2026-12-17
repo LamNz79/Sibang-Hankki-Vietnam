@@ -353,6 +353,8 @@
       "name": "이름",
       "phone": "전화번호",
       "email": "이메일 (선택)",
+      "missingName": "이름을 입력해 주세요.",
+      "invalidPhone": "전화번호를 끝까지 입력해 주세요. 예: 0901234567. 해외 번호는 국가 번호(예: +82)를 포함해 주세요.",
       "invalidEmail": "올바른 이메일 주소를 입력해 주세요."
     },
     "requests": {
@@ -366,7 +368,7 @@
         "choose": "메뉴 선택",
         "edit": "변경",
         "selectedCount": "{count}개 선택",
-        "done": "완료 ({count})",
+        "done": "확인 ({count})",
         "categories": "메뉴 카테고리",
         "itemCount": "메뉴 {count}개",
         "subtotal": "예상 금액",
