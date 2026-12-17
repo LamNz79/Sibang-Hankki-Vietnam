@@ -35,6 +35,7 @@ import {
   parseBookingPrefill,
   type BookingPrefillParams,
 } from "@/features/reservations/domain/booking-prefill";
+import { isValidPhone } from "@/features/reservations/domain/phone";
 import { getRestaurantDateKey } from "@/lib/date-time";
 import { createRandomId } from "@/lib/random-id";
 
@@ -89,6 +90,7 @@ export function useReservationBooking({
     useState<CustomerReservation | null>(null);
   const [successOpened, setSuccessOpened] = useState(false);
   const [reviewOpened, setReviewOpened] = useState(false);
+  const [contactChecked, setContactChecked] = useState(false);
   const idempotencyKey = useRef<string | null>(null);
   const changingReservation = useCustomerReservation(changeReservationId ?? "");
   const changeMutation = useRequestAnotherTime(changingReservation);
@@ -106,6 +108,9 @@ export function useReservationBooking({
   const availableTimes = availability.isFetching || availability.isError
     ? [] : availability.data?.slots ?? [];
   const validEmail = !customerEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
+  const nameMissing = !customerName.trim();
+  const phoneInvalid = !isValidPhone(customerPhone);
+  const contactValid = !nameMissing && !phoneInvalid && validEmail;
   const preOrderEnabled = restaurant.preOrderEnabled === true &&
     restaurant.menuCategories.some((category) => category.items.length > 0);
   const preOrderItems = preOrderEnabled
@@ -150,15 +155,14 @@ export function useReservationBooking({
       setSuccessOpened(true);
     },
   });
-  const canSubmitNewReservation = Boolean(
+  /** Contact details are checked on click, so a missing field can be pointed out. */
+  const canReview = Boolean(
     selectedTime &&
       availableTimes.includes(selectedTime) &&
-      customerName.trim() &&
-      customerPhone.trim() &&
-      validEmail &&
       !preOrderBelowMinimum &&
       !createMutation.isPending,
   );
+  const canSubmitNewReservation = canReview && contactValid;
   const canSubmitChange = Boolean(
     changeReservationId &&
       changingReservation &&
@@ -278,6 +282,8 @@ export function useReservationBooking({
       resetSubmission();
     },
     customerEmailInvalid: !validEmail,
+    customerNameMissing: contactChecked && nameMissing,
+    customerPhoneInvalid: contactChecked && phoneInvalid,
     specialRequest,
     setSpecialRequest: (value: string) => {
       setSpecialRequest(value);
@@ -312,6 +318,7 @@ export function useReservationBooking({
     },
     availableTimes,
     canSubmit,
+    canReview,
     availabilityLoading: availability.isPending || availability.isFetching,
     availabilityError: availability.error?.message,
     retryAvailability: () => void availability.refetch(),
@@ -333,7 +340,15 @@ export function useReservationBooking({
       changingReservation.changeRequest?.status === "PENDING",
     ),
     reviewOpened,
-    openReview: () => setReviewOpened(true),
+    /** Opens the review, or returns the first contact field the guest has to fix. */
+    openReview: (): "name" | "phone" | "email" | null => {
+      setContactChecked(true);
+      if (nameMissing) return "name";
+      if (phoneInvalid) return "phone";
+      if (!validEmail) return "email";
+      setReviewOpened(true);
+      return null;
+    },
     closeReview: () => setReviewOpened(false),
     submittedReservation,
     successOpened,

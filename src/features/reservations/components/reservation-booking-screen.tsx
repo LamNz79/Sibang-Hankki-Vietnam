@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { Alert, Box, Button, Group, SimpleGrid, Stack, Text, Textarea, TextInput } from "@mantine/core";
@@ -37,6 +38,14 @@ export function ReservationBookingScreen({
     changeReservationId,
     prefill,
   });
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const openReview = () => {
+    const invalidField = booking.openReview();
+    const refs = { name: nameRef, phone: phoneRef, email: emailRef };
+    if (invalidField) refs[invalidField].current?.focus();
+  };
   const selectedDateLabel = booking.selectedDate
     ? format.dateTime(toRestaurantDate(booking.selectedDate), {
         weekday: "short",
@@ -70,8 +79,8 @@ export function ReservationBookingScreen({
               radius="md"
               size="lg"
               color="warmCoral"
-              disabled={!booking.canSubmit}
-              onClick={changeReservationId ? booking.submit : booking.openReview}
+              disabled={changeReservationId ? !booking.canSubmit : !booking.canReview}
+              onClick={changeReservationId ? booking.submit : openReview}
               loading={booking.submissionPending}
             >
               {booking.selectedTime
@@ -152,24 +161,29 @@ export function ReservationBookingScreen({
                 <Text fw={700}>{t("contact.title")}</Text>
                 <SimpleGrid cols={{ base: 1, md: 2 }} spacing="sm" verticalSpacing="sm">
                   <TextInput
+                    ref={nameRef}
                     label={t("contact.name")}
                     value={booking.customerName}
                     onChange={(event) => booking.setCustomerName(event.currentTarget.value)}
                     autoComplete="name"
                     maxLength={120}
+                    error={booking.customerNameMissing ? t("contact.missingName") : undefined}
                     required
                   />
                   <TextInput
+                    ref={phoneRef}
                     label={t("contact.phone")}
                     type="tel"
                     value={booking.customerPhone}
                     onChange={(event) => booking.setCustomerPhone(event.currentTarget.value)}
                     autoComplete="tel"
                     maxLength={30}
+                    error={booking.customerPhoneInvalid ? t("contact.invalidPhone") : undefined}
                     required
                   />
                 </SimpleGrid>
                 <TextInput
+                  ref={emailRef}
                   label={t("contact.email")}
                   type="email"
                   value={booking.customerEmail}
