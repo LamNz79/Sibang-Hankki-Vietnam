@@ -327,7 +327,8 @@
     "submit": {
       "change": "이 시간으로 요청",
       "reservation": "예약 요청",
-      "selectTime": "가능한 시간 선택"
+      "selectTime": "가능한 시간 선택",
+      "review": "예약 내용 확인"
     },
     "date": {
       "title": "날짜",
@@ -416,6 +417,17 @@
       "guestLocation": "{count}명 · {district}",
       "viewDetails": "예약 상세 보기",
       "exploreRestaurants": "다른 레스토랑 둘러보기"
+    },
+    "review": {
+      "title": "예약 내용을 확인해 주세요",
+      "dishes": "사전 주문 메뉴",
+      "payAtRestaurant": "레스토랑에서 결제",
+      "estimateNote": "예상 금액입니다. 온라인 결제는 없으며, 레스토랑에서 선택한 메뉴를 확인합니다.",
+      "foodNote": "음식 메모",
+      "specialRequest": "특별 요청",
+      "needsConfirmation": "레스토랑의 확인이 필요합니다. 요청을 보낸 후 예약은 대기 상태로 유지됩니다.",
+      "timeUnavailable": "이 시간은 더 이상 예약할 수 없습니다. 돌아가서 다른 시간을 선택해 주세요.",
+      "edit": "돌아가서 수정"
     }
   },
   "CustomerReservations": {

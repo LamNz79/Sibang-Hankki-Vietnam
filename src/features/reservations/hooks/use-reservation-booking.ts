@@ -20,6 +20,7 @@ import {
 import {
   buildPreOrderItems,
   preOrderSubtotal,
+  selectedMenuItems,
 } from "@/features/reservations/domain/pre-order";
 import {
   getBookingWindowEndDate,
@@ -87,6 +88,7 @@ export function useReservationBooking({
   const [submittedReservation, setSubmittedReservation] =
     useState<CustomerReservation | null>(null);
   const [successOpened, setSuccessOpened] = useState(false);
+  const [reviewOpened, setReviewOpened] = useState(false);
   const idempotencyKey = useRef<string | null>(null);
   const changingReservation = useCustomerReservation(changeReservationId ?? "");
   const changeMutation = useRequestAnotherTime(changingReservation);
@@ -144,6 +146,7 @@ export function useReservationBooking({
 
       saveReservation(reservation);
       setSubmittedReservation(reservation);
+      setReviewOpened(false);
       setSuccessOpened(true);
     },
   });
@@ -296,6 +299,9 @@ export function useReservationBooking({
       resetSubmission();
     },
     preOrderEnabled,
+    selectedDishes: preOrderEnabled
+      ? selectedMenuItems(restaurant.menuCategories, preOrderQuantities)
+      : [],
     preOrderSubtotal: subtotal,
     preOrderMinSubtotal,
     preOrderBelowMinimum,
@@ -326,6 +332,9 @@ export function useReservationBooking({
       changeReservationId && changingReservation && !canSubmitChange &&
       changingReservation.changeRequest?.status === "PENDING",
     ),
+    reviewOpened,
+    openReview: () => setReviewOpened(true),
+    closeReview: () => setReviewOpened(false),
     submittedReservation,
     successOpened,
     closeSuccess: () => setSuccessOpened(false),

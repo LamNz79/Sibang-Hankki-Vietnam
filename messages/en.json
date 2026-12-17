@@ -327,7 +327,8 @@
     "submit": {
       "change": "Request this time",
       "reservation": "Request reservation",
-      "selectTime": "Select an available time"
+      "selectTime": "Select an available time",
+      "review": "Review booking"
     },
     "date": {
       "title": "Date",
@@ -416,6 +417,17 @@
       "guestLocation": "{count, plural, one {# guest} other {# guests}} · {district}",
       "viewDetails": "View reservation details",
       "exploreRestaurants": "Explore more restaurants"
+    },
+    "review": {
+      "title": "Review your booking",
+      "dishes": "Pre-ordered dishes",
+      "payAtRestaurant": "Pay at the restaurant",
+      "estimateNote": "Estimated amount. No online payment is taken; the restaurant reviews your dishes.",
+      "foodNote": "Food note",
+      "specialRequest": "Special request",
+      "needsConfirmation": "The restaurant needs to confirm. Your booking stays pending after you send it.",
+      "timeUnavailable": "This time can no longer be booked. Go back and choose another time.",
+      "edit": "Go back and edit"
     }
   },
   "CustomerReservations": {

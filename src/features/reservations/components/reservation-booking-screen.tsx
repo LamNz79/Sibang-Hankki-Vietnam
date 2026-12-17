@@ -8,6 +8,7 @@ import { BookingDateSelector } from "@/features/reservations/components/booking-
 import { BookingGuestSelector } from "@/features/reservations/components/booking-guest-selector";
 import { BookingMenuSelector } from "@/features/reservations/components/booking-menu-selector-panel";
 import { BookingRestaurantSummary } from "@/features/reservations/components/booking-restaurant-summary";
+import { BookingReviewModal } from "@/features/reservations/components/booking-review-modal";
 import { BookingTimeSelector } from "@/features/reservations/components/booking-time-selector";
 import { ReservationRequestSuccessModal } from "@/features/reservations/components/reservation-request-success-modal";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
@@ -70,13 +71,13 @@ export function ReservationBookingScreen({
               size="lg"
               color="warmCoral"
               disabled={!booking.canSubmit}
-              onClick={booking.submit}
+              onClick={changeReservationId ? booking.submit : booking.openReview}
               loading={booking.submissionPending}
             >
               {booking.selectedTime
                 ? changeReservationId
                   ? t("submit.change")
-                  : t("submit.reservation")
+                  : t("submit.review")
                 : t("submit.selectTime")}
             </Button>
           </Box>
@@ -240,6 +241,12 @@ export function ReservationBookingScreen({
           ) : null}
         </Stack>
       </SimpleGrid>
+
+      <BookingReviewModal
+        booking={booking}
+        restaurantName={restaurant.name}
+        dateLabel={selectedDateLabel}
+      />
 
       <ReservationRequestSuccessModal
         opened={booking.successOpened}
