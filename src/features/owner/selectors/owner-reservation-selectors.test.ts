@@ -10,6 +10,8 @@ import {
   matchesOwnerReservationGuestFilters,
   matchesOwnerReservationSearch,
   selectOwnerArrivalsForDay,
+  selectOwnerPendingFrom,
+  selectRecentCustomerCancellations,
   sortOwnerReservationsPendingFirst,
 } from "@/features/owner/selectors/owner-reservation-selectors";
 import type { OwnerReservation } from "@/features/owner/types";
@@ -39,6 +41,29 @@ function createFixture(
 }
 
 describe("owner reservation selectors", () => {
+  it("lists pending requests of every day from today, nearest first", () => {
+    const pending = { reservationStatus: ReservationStatus.Pending };
+    const reservations = [
+      createFixture({ ...pending, id: "later", date: "2026-08-12" }),
+      createFixture({ ...pending, id: "today", date: "2026-08-10" }),
+      createFixture({ ...pending, id: "past", date: "2026-08-09" }),
+      createFixture({ id: "confirmed", date: "2026-08-10" }),
+    ];
+    expect(selectOwnerPendingFrom(reservations, "2026-08-10").map(({ id }) => id)).toEqual(["today", "later"]);
+  });
+
+  it("alerts only on guest cancellations of the last 24 hours for upcoming slots", () => {
+    const cancelled = { reservationStatus: ReservationStatus.Cancelled };
+    const now = new Date("2026-08-10T12:00:00+07:00");
+    const reservations = [
+      createFixture({ ...cancelled, id: "recent", cancelledByCustomerAt: "2026-08-10T04:00:00Z" }),
+      createFixture({ ...cancelled, id: "old", cancelledByCustomerAt: "2026-08-09T04:00:00Z" }),
+      createFixture({ ...cancelled, id: "slot-passed", time: "11:00", cancelledByCustomerAt: "2026-08-10T01:00:00Z" }),
+      createFixture({ ...cancelled, id: "by-restaurant" }),
+    ];
+    expect(selectRecentCustomerCancellations(reservations, now).map(({ id }) => id)).toEqual(["recent"]);
+  });
+
   it("lists only that day's guests who can still check in, earliest first", () => {
     const late = createFixture({ id: "late", time: "19:30" });
     const early = createFixture({ id: "early", time: "11:00" });

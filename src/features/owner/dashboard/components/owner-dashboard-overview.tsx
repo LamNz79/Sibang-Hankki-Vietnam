@@ -7,7 +7,6 @@ import {
   ThemeIcon,
 } from "@mantine/core";
 import {
-  IconAlertCircle,
   IconCalendarEvent,
   IconChevronRight,
 } from "@tabler/icons-react";
@@ -18,14 +17,12 @@ import { uiColors } from "@/theme";
 
 type OwnerDashboardOverviewProps = {
   summary: OwnerDashboardSummary;
-  actionRequiredReservations: OwnerReservation[];
   nextArrival?: OwnerReservation;
 };
 
 /** Service metrics and priority cards shown when the dashboard is not filtered. */
 export function OwnerDashboardOverview({
   summary,
-  actionRequiredReservations,
   nextArrival,
 }: OwnerDashboardOverviewProps) {
   const t = useTranslations("OwnerDashboard.overview");
@@ -51,42 +48,6 @@ export function OwnerDashboardOverview({
           </>
         ) : null}
       </Text>
-
-      {actionRequiredReservations.length > 0 ? (
-        <Card
-          radius="lg"
-          p="md"
-          style={{
-            background: uiColors.statusWarningSurface,
-            border: `1px solid ${uiColors.statusWarningBorder}`,
-          }}
-        >
-          <Group gap="sm" wrap="nowrap" align="flex-start">
-            <ThemeIcon size={40} radius="xl" variant="light" color="sand">
-              <IconAlertCircle size={20} />
-            </ThemeIcon>
-            <Stack gap={3} style={{ flex: 1 }}>
-              <Text fw={800} c={uiColors.statusWarningTextStrong}>
-                {t("attention.title")}
-              </Text>
-              <Text size="sm" c={uiColors.statusWarningTextStrong}>
-                {t("attention.description", {
-                  count: actionRequiredReservations.length,
-                })}
-              </Text>
-            </Stack>
-            <Link
-              href={`/owner/reservations/${actionRequiredReservations[0].id}`}
-              style={{
-                color: uiColors.statusWarningTextStrong,
-                textDecoration: "none",
-              }}
-            >
-              <IconChevronRight size={19} />
-            </Link>
-          </Group>
-        </Card>
-      ) : null}
 
       {nextArrival ? (
         <Link

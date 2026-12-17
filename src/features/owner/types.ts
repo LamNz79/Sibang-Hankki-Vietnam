@@ -71,6 +71,8 @@ export type OwnerReservation = {
   points: number;
   lastVisit?: string;
   customerResponse?: OwnerCustomerResponse;
+  /** ISO time the guest cancelled; unset when the restaurant cancelled. */
+  cancelledByCustomerAt?: string;
   requestResponse?: OwnerRequestResponse;
 };
 

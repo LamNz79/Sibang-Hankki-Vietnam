@@ -12,6 +12,9 @@
       "useridPlaceholder": "Enter your user ID",
       "fullName": "Full name",
       "fullNamePlaceholder": "Enter your name",
+      "phone": "Phone number",
+      "phonePlaceholder": "e.g. 0901234567",
+      "phoneInvalid": "Enter the full phone number, e.g. 0901234567. Numbers outside Vietnam need a country code, e.g. +82.",
       "email": "Email",
       "emailPlaceholder": "you@example.com",
       "password": "Password",
@@ -20,7 +23,8 @@
     "login": {
       "sessionNotice": "Owner and staff accounts sign in with their user ID.",
       "errorTitle": "Login failed",
-      "errorMessage": "Check your user ID and password, then try again.",
+      "errorMessage": "Incorrect user ID or password.",
+      "connectionError": "Could not connect. Please try again.",
       "title": "Welcome back",
       "subtitle": "Log in to manage your reservations.",
       "submit": "Log in",
@@ -208,7 +212,8 @@
     "unsave": "Remove from saved",
     "saved": "Restaurant saved.",
     "removed": "Restaurant removed from saved.",
-    "saveError": "Could not update your saved restaurants. Try again."
+    "saveError": "Could not update your saved restaurants. Try again.",
+    "call": "Call restaurant"
   },
   "SavedRestaurants": {
     "title": "Saved restaurants",
@@ -407,12 +412,12 @@
     },
     "success": {
       "changeTitle": "New time request sent",
-      "confirmedTitle": "Reservation confirmed",
-      "pendingTitle": "Reservation request sent",
+      "confirmedTitle": "Booking successful",
+      "pendingTitle": "Request sent, waiting for the restaurant",
       "confirmedChangeDescription": "Your current booking stays confirmed until the restaurant reviews the new time.",
       "pendingChangeDescription": "Your requested time was updated and still needs restaurant confirmation.",
-      "confirmedDescription": "Your table has been confirmed.",
-      "pendingDescription": "The restaurant will review your request and contact you if anything needs to change.",
+      "confirmedDescription": "The restaurant has accepted your booking and is holding your table.",
+      "pendingDescription": "You can follow its status in the Activity tab.",
       "changePending": "Change pending",
       "confirmed": "Confirmed",
       "pendingConfirmation": "Pending confirmation",
@@ -625,10 +630,6 @@
         "vipGuests": "{count} VIP",
         "pendingPreOrders": "{count} menu to review"
       },
-      "attention": {
-        "title": "Needs attention",
-        "description": "{count, plural, one {# reservation request needs review.} other {# reservation requests need review.}}"
-      },
       "nextArrival": "Next arrival",
       "vip": "VIP",
       "preOrder": "pre-order",
@@ -688,6 +689,12 @@
       "cancel": "Cancel",
       "submit": "Add guest",
       "added": "Walk-in guest added."
+    },
+    "alerts": {
+      "today": "Today",
+      "pendingTitle": "{count, plural, one {# request} other {# requests}} to confirm",
+      "cancelledTitle": "Recently cancelled by guests",
+      "cancelledItem": "{name} · {date}, {time} · {count, plural, one {# guest} other {# guests}}"
     }
   },
   "OwnerReservationDetails": {
@@ -2070,8 +2077,8 @@
     "close": "Close",
     "customer": {
       "home": "Home",
-      "reservations": "Reservations",
-      "my": "My",
+      "reservations": "Activity",
+      "my": "Account",
       "shop": "Shop"
     },
     "owner": {
