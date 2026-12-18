@@ -694,8 +694,7 @@
     "alerts": {
       "today": "Hôm nay",
       "pendingTitle": "{count} đơn chờ xác nhận",
-      "cancelledTitle": "Khách vừa hủy",
-      "cancelledItem": "{name} · {date}, {time} · {count} khách"
+      "cancelledTitle": "{count} đơn khách vừa hủy"
     }
   },
   "OwnerReservationDetails": {

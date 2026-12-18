@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Box, Card, Drawer, Group, Stack, Text, ThemeIcon, UnstyledButton } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconAlertCircle, IconCalendarX, IconChevronRight } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { OwnerReservationRow } from "@/features/owner/reservations";
 import type { OwnerReservation } from "@/features/owner/types";
 import { getRestaurantDateKey, restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
@@ -15,6 +15,42 @@ type OwnerDashboardAlertsProps = {
 
 /** Requests to answer and guest cancellations across all days, whichever day is open. */
 export function OwnerDashboardAlerts({ pending, cancellations }: OwnerDashboardAlertsProps) {
+  const t = useTranslations("OwnerDashboard.alerts");
+  if (pending.length === 0 && cancellations.length === 0) return null;
+
+  return (
+    <Card radius="lg" p={0} style={{ background: uiColors.surface, border: `1px solid ${uiColors.borderStrong}` }}>
+      {pending.length > 0 ? (
+        <AlertRow
+          title={t("pendingTitle", { count: pending.length })}
+          reservations={pending}
+          icon={<IconAlertCircle size={20} />}
+          iconColor="sand"
+          background={uiColors.statusWarningSurface}
+        />
+      ) : null}
+      {cancellations.length > 0 ? (
+        <AlertRow
+          title={t("cancelledTitle", { count: cancellations.length })}
+          reservations={cancellations}
+          icon={<IconCalendarX size={20} />}
+          iconColor="red"
+        />
+      ) : null}
+    </Card>
+  );
+}
+
+type AlertRowProps = {
+  title: string;
+  reservations: OwnerReservation[];
+  icon: ReactNode;
+  iconColor: string;
+  background?: string;
+};
+
+/** One alert line: the count per day, opening the bookings behind it. */
+function AlertRow({ title, reservations, icon, iconColor, background }: AlertRowProps) {
   const t = useTranslations("OwnerDashboard.alerts");
   const tNav = useTranslations("Navigation");
   const format = useFormatter();
@@ -29,67 +65,25 @@ export function OwnerDashboardAlerts({ pending, cancellations }: OwnerDashboardA
           month: "numeric",
           timeZone: restaurantTimeZone,
         });
-  const pendingDates = [...new Set(pending.map((reservation) => reservation.date))];
-  const pendingOn = (date: string) => pending.filter((reservation) => reservation.date === date);
+  const dates = [...new Set(reservations.map((reservation) => reservation.date))];
+  const on = (date: string) => reservations.filter((reservation) => reservation.date === date);
 
   return (
     <>
-      {pending.length > 0 ? (
-        <UnstyledButton
-          onClick={list.open}
-          p="md"
-          style={{
-            borderRadius: "var(--mantine-radius-lg)",
-            background: uiColors.statusWarningSurface,
-            border: `1px solid ${uiColors.statusWarningBorder}`,
-          }}
-        >
-          <Group gap="sm" wrap="nowrap">
-            <ThemeIcon size={40} radius="xl" variant="light" color="sand">
-              <IconAlertCircle size={20} />
-            </ThemeIcon>
-            <Stack gap={3} style={{ flex: 1, minWidth: 0 }}>
-              <Text fw={800} c={uiColors.statusWarningTextStrong}>
-                {t("pendingTitle", { count: pending.length })}
-              </Text>
-              <Text size="sm" c={uiColors.statusWarningTextStrong}>
-                {pendingDates.map((date) => `${dateLabel(date)}: ${pendingOn(date).length}`).join(" · ")}
-              </Text>
-            </Stack>
-            <IconChevronRight size={19} color={uiColors.statusWarningTextStrong} />
-          </Group>
-        </UnstyledButton>
-      ) : null}
-
-      {cancellations.length > 0 ? (
-        <Card radius="lg" p="md" style={{ background: uiColors.surface, border: `1px solid ${uiColors.borderStrong}` }}>
-          <Group gap="sm" wrap="nowrap" align="flex-start">
-            <ThemeIcon size={40} radius="xl" variant="light" color="red">
-              <IconCalendarX size={20} />
-            </ThemeIcon>
-            <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
-              <Text fw={800} c={uiColors.textPrimary}>{t("cancelledTitle")}</Text>
-              {cancellations.map((reservation) => (
-                <Text
-                  key={reservation.id}
-                  component={Link}
-                  href={`/owner/reservations/${reservation.id}`}
-                  size="sm"
-                  py={4}
-                  c={uiColors.textPrimary}
-                >
-                  {t("cancelledItem", {
-                    name: reservation.guestName,
-                    date: dateLabel(reservation.date),
-                    time: reservation.time,
-                    count: reservation.partySize,
-                  })}
-                </Text>
-              ))}
-            </Stack>
-          </Group>
-        </Card>
-      ) : null}
+      <UnstyledButton onClick={list.open} px="md" py="sm" style={{ background }}>
+        <Group gap="sm" wrap="nowrap">
+          <ThemeIcon size={40} radius="xl" variant={background ? "white" : "light"} color={iconColor}>
+            {icon}
+          </ThemeIcon>
+          <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
+            <Text fw={800} c={uiColors.textPrimary}>{title}</Text>
+            <Text size="sm" c={uiColors.textSecondary}>
+              {dates.map((date) => `${dateLabel(date)}: ${on(date).length}`).join(" · ")}
+            </Text>
+          </Stack>
+          <IconChevronRight size={19} color={uiColors.textSecondary} />
+        </Group>
+      </UnstyledButton>
 
       <Drawer
         opened={opened}
@@ -98,7 +92,7 @@ export function OwnerDashboardAlerts({ pending, cancellations }: OwnerDashboardA
         size="72%"
         radius="24px 24px 0 0"
         padding="md"
-        title={<Text fw={800}>{t("pendingTitle", { count: pending.length })}</Text>}
+        title={<Text fw={800}>{title}</Text>}
         closeButtonProps={{ "aria-label": tNav("close") }}
         styles={{
           content: {
@@ -110,10 +104,10 @@ export function OwnerDashboardAlerts({ pending, cancellations }: OwnerDashboardA
         }}
       >
         <Stack gap="lg" pb="md">
-          {pendingDates.map((date) => (
+          {dates.map((date) => (
             <Box key={date}>
               <Text size="sm" fw={700} c={uiColors.textSecondary}>{dateLabel(date)}</Text>
-              {pendingOn(date).map((reservation) => (
+              {on(date).map((reservation) => (
                 <OwnerReservationRow key={reservation.id} reservation={reservation} compact />
               ))}
             </Box>

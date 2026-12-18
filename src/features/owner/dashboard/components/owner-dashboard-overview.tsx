@@ -56,20 +56,20 @@ export function OwnerDashboardOverview({
         >
           <Card
             radius="lg"
-            p="lg"
+            p="md"
             style={{
               background: uiColors.brandPrimarySoft,
               border: `1px solid ${uiColors.borderStrong}`,
             }}
           >
-            <Group wrap="nowrap">
+            <Group gap="sm" wrap="nowrap">
               <ThemeIcon
-                size={46}
+                size={40}
                 radius="xl"
-                variant="light"
+                variant="white"
                 color="warmCoral"
               >
-                <IconCalendarEvent size={22} />
+                <IconCalendarEvent size={20} />
               </ThemeIcon>
               <Stack gap={1} style={{ flex: 1 }}>
                 <Text size="xs" c={uiColors.textSecondary}>

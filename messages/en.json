@@ -694,8 +694,7 @@
     "alerts": {
       "today": "Today",
       "pendingTitle": "{count, plural, one {# request} other {# requests}} to confirm",
-      "cancelledTitle": "Recently cancelled by guests",
-      "cancelledItem": "{name} · {date}, {time} · {count, plural, one {# guest} other {# guests}}"
+      "cancelledTitle": "{count, plural, one {# booking} other {# bookings}} just cancelled by guests"
     }
   },
   "OwnerReservationDetails": {

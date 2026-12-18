@@ -49,6 +49,13 @@ export function OwnerDashboardScreen() {
         }
       >
         <Stack gap="lg">
+          {!dashboard.reservationsLoading && !dashboard.reservationsError ? (
+            <OwnerDashboardAlerts
+              pending={dashboard.pendingReservations}
+              cancellations={dashboard.customerCancellations}
+            />
+          ) : null}
+
           <OwnerDashboardToolbar
             dateLabel={dateLabel}
             selectedDate={dashboard.selectedDate}
@@ -78,13 +85,6 @@ export function OwnerDashboardScreen() {
                 {t("loadError.retry")}
               </Button>
             </Alert>
-          ) : null}
-
-          {!dashboard.reservationsLoading && !dashboard.reservationsError ? (
-            <OwnerDashboardAlerts
-              pending={dashboard.pendingReservations}
-              cancellations={dashboard.customerCancellations}
-            />
           ) : null}
 
           {!dashboard.reservationsLoading &&

@@ -694,8 +694,7 @@
     "alerts": {
       "today": "오늘",
       "pendingTitle": "확인 대기 예약 {count}건",
-      "cancelledTitle": "고객이 최근 취소한 예약",
-      "cancelledItem": "{name} · {date} {time} · {count}명"
+      "cancelledTitle": "고객이 최근 취소한 예약 {count}건"
     }
   },
   "OwnerReservationDetails": {
