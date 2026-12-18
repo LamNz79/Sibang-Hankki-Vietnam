@@ -4,6 +4,7 @@ import {
   VisitStatus,
   type ReservationDisplayStatus,
 } from "@/features/reservations/types";
+import { getRestaurantDateTimeKey } from "@/lib/date-time";
 
 /** Filter values supported by the owner reservation status control. */
 export type OwnerReservationFilter = "all" | ReservationDisplayStatus;
@@ -99,6 +100,32 @@ export function isOwnerReservationActionRequired(
     reservation.customerResponse?.kind === "change-request" ||
     reservation.customerResponse?.kind === "declined-alternative"
   );
+}
+
+function bySlot(first: OwnerReservation, second: OwnerReservation) {
+  return `${first.date}T${first.time}`.localeCompare(`${second.date}T${second.time}`);
+}
+
+/** Requests waiting for an answer from today onwards, nearest first. */
+export function selectOwnerPendingFrom(reservations: OwnerReservation[], today: string) {
+  return reservations
+    .filter((reservation) => reservation.date >= today && isOwnerReservationActionRequired(reservation))
+    .sort(bySlot);
+}
+
+const CANCELLATION_ALERT_MS = 24 * 60 * 60 * 1000;
+
+/** Upcoming reservations the guest (not the restaurant) cancelled in the last 24 hours. */
+export function selectRecentCustomerCancellations(reservations: OwnerReservation[], now: Date) {
+  const nowKey = getRestaurantDateTimeKey(now);
+  return reservations
+    .filter(
+      (reservation) =>
+        reservation.cancelledByCustomerAt &&
+        now.getTime() - Date.parse(reservation.cancelledByCustomerAt) < CANCELLATION_ALERT_MS &&
+        `${reservation.date}T${reservation.time}` >= nowKey,
+    )
+    .sort(bySlot);
 }
 
 /** Excludes reservation requests that have already been declined. */

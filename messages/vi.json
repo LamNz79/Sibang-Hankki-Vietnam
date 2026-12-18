@@ -12,6 +12,9 @@
       "useridPlaceholder": "Nhập tên đăng nhập",
       "fullName": "Họ và tên",
       "fullNamePlaceholder": "Nhập họ và tên",
+      "phone": "Số điện thoại",
+      "phonePlaceholder": "Ví dụ 0901234567",
+      "phoneInvalid": "Hãy nhập đủ số điện thoại, ví dụ 0901234567. Số nước ngoài cần có mã quốc gia, ví dụ +82.",
       "email": "Email",
       "emailPlaceholder": "ban@example.com",
       "password": "Mật khẩu",
@@ -20,7 +23,8 @@
     "login": {
       "sessionNotice": "Tài khoản chủ nhà hàng và nhân viên đăng nhập bằng tên đăng nhập.",
       "errorTitle": "Đăng nhập thất bại",
-      "errorMessage": "Kiểm tra tên đăng nhập và mật khẩu rồi thử lại.",
+      "errorMessage": "Tên đăng nhập hoặc mật khẩu không đúng.",
+      "connectionError": "Không thể kết nối. Vui lòng thử lại.",
       "title": "Chào mừng bạn quay lại",
       "subtitle": "Đăng nhập để quản lý đặt bàn.",
       "submit": "Đăng nhập",
@@ -208,7 +212,8 @@
     "unsave": "Bỏ khỏi danh sách đã lưu",
     "saved": "Đã lưu nhà hàng.",
     "removed": "Đã bỏ nhà hàng khỏi danh sách đã lưu.",
-    "saveError": "Không thể cập nhật danh sách đã lưu. Hãy thử lại."
+    "saveError": "Không thể cập nhật danh sách đã lưu. Hãy thử lại.",
+    "call": "Gọi nhà hàng"
   },
   "SavedRestaurants": {
     "title": "Nhà hàng đã lưu",
@@ -407,12 +412,12 @@
     },
     "success": {
       "changeTitle": "Đã gửi yêu cầu giờ mới",
-      "confirmedTitle": "Đã xác nhận đặt bàn",
-      "pendingTitle": "Đã gửi yêu cầu đặt bàn",
+      "confirmedTitle": "Đặt bàn thành công",
+      "pendingTitle": "Đã gửi yêu cầu, chờ nhà hàng xác nhận",
       "confirmedChangeDescription": "Đặt bàn hiện tại vẫn được xác nhận cho đến khi nhà hàng xem xét giờ mới.",
       "pendingChangeDescription": "Giờ yêu cầu đã được cập nhật và vẫn cần nhà hàng xác nhận.",
-      "confirmedDescription": "Bàn của bạn đã được xác nhận.",
-      "pendingDescription": "Nhà hàng sẽ xem xét yêu cầu và liên hệ nếu cần thay đổi.",
+      "confirmedDescription": "Nhà hàng đã nhận đặt bàn và giữ bàn cho bạn.",
+      "pendingDescription": "Bạn có thể theo dõi trạng thái trong mục Hoạt động.",
       "changePending": "Đang chờ đổi giờ",
       "confirmed": "Đã xác nhận",
       "pendingConfirmation": "Chờ xác nhận",
@@ -422,6 +427,7 @@
     },
     "review": {
       "title": "Xem lại đơn đặt bàn",
+      "email": "Email",
       "dishes": "Món đặt trước",
       "payAtRestaurant": "Trả tại nhà hàng",
       "estimateNote": "Số tiền tạm tính. Không thu tiền trực tuyến; nhà hàng sẽ xem xét các món bạn chọn.",
@@ -625,10 +631,6 @@
         "vipGuests": "{count} VIP",
         "pendingPreOrders": "{count} chờ duyệt món"
       },
-      "attention": {
-        "title": "Cần xử lý",
-        "description": "Có {count} yêu cầu đặt bàn cần xem xét."
-      },
       "nextArrival": "Khách sắp đến",
       "vip": "VIP",
       "preOrder": "đặt món trước",
@@ -688,6 +690,11 @@
       "cancel": "Hủy",
       "submit": "Thêm khách",
       "added": "Đã thêm khách vãng lai."
+    },
+    "alerts": {
+      "today": "Hôm nay",
+      "pendingTitle": "{count} đơn chờ xác nhận",
+      "cancelledTitle": "{count} đơn khách vừa hủy"
     }
   },
   "OwnerReservationDetails": {
@@ -2070,8 +2077,8 @@
     "close": "Đóng",
     "customer": {
       "home": "Trang chủ",
-      "reservations": "Đặt bàn",
-      "my": "Cá nhân",
+      "reservations": "Hoạt động",
+      "my": "Tài khoản",
       "shop": "Mua sắm"
     },
     "owner": {

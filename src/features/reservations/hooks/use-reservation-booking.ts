@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import dayjs from "dayjs";
+import { getCustomerProfile } from "@/features/account/data/customer-profile";
 import type { RestaurantRecord } from "@/features/restaurants/data/types";
 import {
   saveReservation,
@@ -77,9 +78,19 @@ export function useReservationBooking({
     initial.guests ?? bookingPolicy.minimumPartySize,
   );
   const [selectedTime, setSelectedTime] = useState<string | null>(initial.time ?? null);
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
-  const [customerEmail, setCustomerEmail] = useState("");
+  // null = not typed yet, so a signed-in customer's profile fills the field.
+  const [typedName, setCustomerName] = useState<string | null>(null);
+  const [typedPhone, setCustomerPhone] = useState<string | null>(null);
+  const [typedEmail, setCustomerEmail] = useState<string | null>(null);
+  const profile = useQuery({
+    queryKey: ["customer-profile"],
+    queryFn: ({ signal }) => getCustomerProfile(signal),
+    retry: false,
+    enabled: !changeReservationId,
+  }).data;
+  const customerName = typedName ?? profile?.name ?? "";
+  const customerPhone = typedPhone ?? profile?.phone ?? "";
+  const customerEmail = typedEmail ?? profile?.email ?? "";
   const [specialRequest, setSpecialRequest] = useState("");
   const [preOrderNote, setPreOrderNote] = useState("");
   const [preOrderQuantities, setPreOrderQuantities] = useState<

@@ -7,11 +7,12 @@ import {
   canOwnerReservationCheckIn,
   countOwnerReservationGuestFilter,
   countOwnerReservationStatus,
-  isOwnerReservationActionRequired,
   isOwnerReservationActive,
   matchesOwnerReservationGuestFilters,
   matchesOwnerReservationSearch,
   matchesOwnerReservationStatus,
+  selectOwnerPendingFrom,
+  selectRecentCustomerCancellations,
   sortOwnerReservationsPendingFirst,
   type OwnerGuestFilter,
   type OwnerReservationFilter,
@@ -93,9 +94,8 @@ export function useOwnerDashboard() {
     [guestFilters, reservationsMatchingSearch, statusFilter],
   );
 
-  const actionRequiredReservations = reservationsForSelectedDate.filter(
-    isOwnerReservationActionRequired,
-  );
+  const pendingReservations = selectOwnerPendingFrom(ownerReservations, getRestaurantDateKey());
+  const customerCancellations = selectRecentCustomerCancellations(ownerReservations, new Date());
   const activeReservations = reservationsForSelectedDate.filter(
     isOwnerReservationActive,
   );
@@ -161,7 +161,8 @@ export function useOwnerDashboard() {
     activeFilterCount,
     isRefining,
     filteredReservations,
-    actionRequiredReservations,
+    pendingReservations,
+    customerCancellations,
     nextArrival,
     summary,
     getStatusCount: (filter: OwnerReservationFilter) =>

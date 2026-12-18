@@ -57,6 +57,8 @@ export type RestaurantRecord = RestaurantSummary & {
   priceRangeLabel: string;
   openHours: string;
   address: string;
+  /** Public hotline; absent when the restaurant has none (or on an older API). */
+  phone?: string | null;
   tags: string[];
   galleryCount: number;
   galleryImages: { imageUrl: string; imageAlt: string | null }[];
