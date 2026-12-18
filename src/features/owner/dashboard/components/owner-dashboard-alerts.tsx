@@ -98,6 +98,8 @@ function AlertRow({ title, reservations, icon, iconColor, background }: AlertRow
           content: {
             width: "100%",
             maxWidth: 560,
+            marginLeft: "auto",
+            marginRight: "auto",
             left: "50%",
             transform: "translateX(-50%)",
           },
