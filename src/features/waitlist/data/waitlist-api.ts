@@ -1,4 +1,4 @@
-import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
+import { apiErrorCode, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import type {
   MemberTokenRecord,
@@ -32,10 +32,4 @@ export const waitlistApi = {
     apiSend<WaitlistStaffEntryRecord>("POST", apiEndpoints.ownerWaitlistEntryAction(id, action)),
 };
 
-/** The waitlist `code` of an ApiError body, or null for anything else (network, 5xx, other features). */
-export function waitlistErrorCode(error: unknown): WaitlistErrorCode | null {
-  if (!(error instanceof ApiError)) return null;
-  const body = error.body;
-  const code = typeof body === "object" && body !== null && "code" in body ? body.code : null;
-  return typeof code === "string" && code.startsWith("WAITLIST_") ? (code as WaitlistErrorCode) : null;
-}
+export const waitlistErrorCode = (error: unknown) => apiErrorCode<WaitlistErrorCode>(error, "WAITLIST_");

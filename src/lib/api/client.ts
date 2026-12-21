@@ -64,3 +64,11 @@ export async function apiSend<T>(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
 }
+
+/** The backend's error `code` (e.g. "COUPON_EXPIRED") when it starts with `prefix`; null for network errors, 5xx and other codes. */
+export function apiErrorCode<C extends string = string>(error: unknown, prefix = ""): C | null {
+  if (!(error instanceof ApiError)) return null;
+  const body = error.body;
+  const code = typeof body === "object" && body !== null && "code" in body ? body.code : null;
+  return typeof code === "string" && code.startsWith(prefix) ? (code as C) : null;
+}

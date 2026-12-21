@@ -3,27 +3,17 @@
 import Link from "next/link";
 import { notFound, useRouter } from "next/navigation";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { Alert, Box, Button, Divider, Group, Loader, Radio, SegmentedControl, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Alert, Box, Button, Divider, Group, Radio, SegmentedControl, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconChevronRight, IconTicket, IconToolsKitchen2 } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
-import { PrimaryActionButton, StatusBadge, SurfaceCard } from "@/components/ui";
+import { PrimaryActionButton, QueryState, StatusBadge, SurfaceCard } from "@/components/ui";
 import { useCustomerReservationState } from "@/features/reservations/hooks/use-customer-reservations";
 import { uiColors, uiRadii } from "@/theme";
 import { couponErrorCode } from "../data/coupon-api";
 import { couponIneligibleReason, type Coupon, type CouponFunder, type CouponStatus } from "../domain/coupons";
 import { useAttachCoupon, useMyCoupon, useMyCoupons } from "../hooks/use-coupons";
 import { useCouponFormat } from "./coupon-format";
-
-function QueryState({ isError }: { isError: boolean }) {
-  const t = useTranslations("Coupons");
-  return isError ? (
-    <Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>
-  ) : (
-    <Group justify="center" py="xl"><Loader color="warmCoral" /></Group>
-  );
-}
 
 export const funderStyle: Record<CouponFunder, { icon: typeof IconTicket; color: string; surface: string }> = {
   restaurant: { icon: IconToolsKitchen2, color: uiColors.brandPrimary, surface: uiColors.brandPrimarySubtle },
@@ -61,7 +51,7 @@ export function CouponWalletScreen() {
       />
 
       {isPending || isError ? (
-        <QueryState isError={isError} />
+        <QueryState isError={isError} errorText={t("loadError")} />
       ) : visible.length === 0 ? (
         <Stack align="center" gap="xs" py="md">
           <Text ta="center" c={uiColors.textSecondary}>{t("wallet.empty")}</Text>
@@ -128,7 +118,7 @@ export function CouponDetailScreen({ couponId }: { couponId: string }) {
   if (isPending || isError || !coupon) {
     return (
       <MobileShell title={t("wallet.title")} backHref="/my/coupons" bottomNav={<BottomNav activePath="/my" />}>
-        <QueryState isError={isError} />
+        <QueryState isError={isError} errorText={t("loadError")} />
       </MobileShell>
     );
   }
@@ -222,7 +212,7 @@ export function ApplyCouponScreen({ reservationId }: { reservationId: string }) 
   if (isLoading || coupons.isPending || coupons.isError) {
     return (
       <MobileShell title={t("apply.title")} backHref={backHref} bottomNav={<BottomNav activePath="/reservations" />}>
-        <QueryState isError={coupons.isError} />
+        <QueryState isError={coupons.isError} errorText={t("loadError")} />
       </MobileShell>
     );
   }

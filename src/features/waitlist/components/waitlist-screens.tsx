@@ -26,7 +26,7 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
-import { PrimaryActionButton, StatusBadge, SurfaceCard } from "@/components/ui";
+import { PrimaryActionButton, QueryState, StatusBadge, SurfaceCard } from "@/components/ui";
 import { LanguageSelect } from "@/features/i18n";
 import { useOwnerRestaurantContext } from "@/features/owner/hooks/use-owner-restaurant-context";
 import { ApiError } from "@/lib/api/client";
@@ -46,15 +46,6 @@ import {
 import { QrScanBox } from "./qr-scan-box";
 
 const isSignedOut = (error: unknown) => error instanceof ApiError && (error.status === 401 || error.status === 403);
-
-function QueryState({ isError }: { isError: boolean }) {
-  const t = useTranslations("Waitlist");
-  return isError ? (
-    <Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>
-  ) : (
-    <Group justify="center" py="xl"><Loader color="warmCoral" /></Group>
-  );
-}
 
 function SignInPrompt() {
   const t = useTranslations("Waitlist");
@@ -78,6 +69,7 @@ const registerErrorKeys = {
 /** Venue tablet, signed in with an OWNER or STAFF account of the restaurant. */
 export function VenueWaitlistScreen() {
   const t = useTranslations("Waitlist.venue");
+  const tWaitlist = useTranslations("Waitlist");
   const { query: context } = useOwnerRestaurantContext();
   const slug = context.data?.slug;
   const [method, setMethod] = useState<"phone" | "qr" | null>(null);
@@ -145,7 +137,7 @@ export function VenueWaitlistScreen() {
           </Button>
         </>
       ) : !summary.data ? (
-        <QueryState isError={loadError} />
+        <QueryState isError={loadError} errorText={tWaitlist("loadError")} />
       ) : (
         <>
           <Paper p="md" radius="lg" withBorder style={{ background: uiColors.brandPrimarySubtle }}>
@@ -229,6 +221,7 @@ export function VenueWaitlistScreen() {
 /** /waitlist: the customer's member QR for the venue tablet, and their active tickets. */
 export function CustomerWaitlistHomeScreen() {
   const t = useTranslations("Waitlist.mine");
+  const tWaitlist = useTranslations("Waitlist");
   const [showQr, setShowQr] = useState(false);
   const tickets = useMyActiveWaitlist();
   const token = useMemberToken(showQr);
@@ -275,7 +268,7 @@ export function CustomerWaitlistHomeScreen() {
               <Text size="sm" c={uiColors.textSecondary}>{t("empty")}</Text>
             )
           ) : (
-            <QueryState isError={tickets.isError} />
+            <QueryState isError={tickets.isError} errorText={tWaitlist("loadError")} />
           )}
         </>
       )}
@@ -286,6 +279,7 @@ export function CustomerWaitlistHomeScreen() {
 /** /waitlist/{entryId}: one ticket, refreshed until it closes. */
 export function CustomerWaitlistScreen({ entryId }: { entryId: string }) {
   const t = useTranslations("Waitlist.ticket");
+  const tWaitlist = useTranslations("Waitlist");
   const { data: ticket, error, isError } = useWaitlistEntry(entryId);
   const cancel = useCancelMyWaitlistEntry(entryId);
   const [confirming, setConfirming] = useState(false);
@@ -298,7 +292,7 @@ export function CustomerWaitlistScreen({ entryId }: { entryId: string }) {
   if (!ticket) {
     if (isSignedOut(error)) return shell(<SignInPrompt />);
     if (error instanceof ApiError && error.status === 404) return shell(<Text ta="center">{t("notFound")}</Text>);
-    return shell(<QueryState isError={isError} />);
+    return shell(<QueryState isError={isError} errorText={tWaitlist("loadError")} />);
   }
 
   return shell(

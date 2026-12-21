@@ -1,4 +1,4 @@
-import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
+import { apiErrorCode, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import type { AdminCommunityPostRecord, CommunityErrorCode, CommunityPostCommand, CommunityPostRecord } from "./contract";
 
@@ -17,10 +17,4 @@ export const communityApi = {
       : apiSend<AdminCommunityPostRecord>("POST", apiEndpoints.adminCommunityPosts, command),
 };
 
-/** The COMMUNITY_* code from an ApiError body, or null for anything else. */
-export function communityErrorCode(error: unknown): CommunityErrorCode | null {
-  if (!(error instanceof ApiError)) return null;
-  const body = error.body;
-  const code = typeof body === "object" && body !== null && "code" in body ? body.code : null;
-  return typeof code === "string" && code.startsWith("COMMUNITY_") ? (code as CommunityErrorCode) : null;
-}
+export const communityErrorCode = (error: unknown) => apiErrorCode<CommunityErrorCode>(error, "COMMUNITY_");

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Button, Divider, Group, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Button, Divider, Group, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconCake } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
-import { StatusBadge, SurfaceCard } from "@/components/ui";
+import { QueryState, StatusBadge, SurfaceCard } from "@/components/ui";
 import { useCouponFormat } from "@/features/coupons/components/coupon-format";
 import { uiColors, uiRadii } from "@/theme";
 import { useMyRewards } from "../hooks/use-rewards";
@@ -33,8 +33,7 @@ export function BirthdayRewardScreen() {
     </MobileShell>
   );
 
-  if (isPending) return shell(<Group justify="center" py="xl"><Loader color="warmCoral" /></Group>);
-  if (isError) return shell(<Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>);
+  if (isPending || isError) return shell(<QueryState isError={isError} errorText={t("loadError")} />);
   if (!reward) return shell(<Text ta="center" c={uiColors.textSecondary}>{t("birthday.none")}</Text>);
 
   const available = reward.status === "AVAILABLE";

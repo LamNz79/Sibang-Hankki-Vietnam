@@ -10,20 +10,22 @@ export function useCouponFormat() {
   const locale = useLocale();
   const money = (value: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "VND", maximumFractionDigits: 0 }).format(value);
-  const date = (value: string) =>
+  const date = (value: string, withYear = true) =>
     new Intl.DateTimeFormat(locale, {
       day: "numeric",
       month: "short",
-      year: "numeric",
+      ...(withYear ? { year: "numeric" } : {}),
       timeZone: restaurantTimeZone,
     }).format(new Date(value));
   // validUntil is exclusive; show the last moment that still counts.
-  const lastDay = (validUntil: string) => date(new Date(Date.parse(validUntil) - 1).toISOString());
+  const lastDay = (validUntil: string, withYear = true) =>
+    date(new Date(Date.parse(validUntil) - 1).toISOString(), withYear);
 
   return {
     t,
     money,
     date,
+    lastDay,
     discount: (discount: CouponDiscount) =>
       discount.type === "amount"
         ? t("discount.amount", { amount: money(discount.value) })

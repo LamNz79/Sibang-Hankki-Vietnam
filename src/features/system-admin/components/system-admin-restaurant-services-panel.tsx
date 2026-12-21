@@ -9,7 +9,7 @@ import {
   updateSystemAdminServiceSettings,
   type RestaurantServiceSettings,
 } from "@/features/restaurants/data/service-settings";
-import { ApiError } from "@/lib/api/client";
+import { apiErrorCode } from "@/lib/api/client";
 import { uiColors } from "@/theme";
 
 /** Turns restaurant services on or off; the server enforces activation gates. */
@@ -30,8 +30,7 @@ export function SystemAdminRestaurantServicesPanel({ id }: { id: string }) {
     },
   });
   // 409 from an activation gate; the body code says which service was blocked.
-  const errorBody = mutation.error instanceof ApiError ? mutation.error.body : undefined;
-  const errorCode = typeof errorBody === "object" && errorBody !== null && "code" in errorBody ? errorBody.code : null;
+  const errorCode = apiErrorCode(mutation.error);
   const errorKey = errorCode === "WAITLIST_ACTIVATION_GATE"
     ? "waitlistGateBlocked"
     : errorCode === "PRE_ORDER_NO_AVAILABLE_MENU" ? "gateBlocked" : "saveError";

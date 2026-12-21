@@ -1,4 +1,4 @@
-import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
+import { apiErrorCode, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import type {
   CouponErrorCode,
@@ -45,10 +45,4 @@ export const couponApi = {
     apiFetch<CouponSettlementRecord>(apiEndpoints.adminCouponSettlement(month), { ...read, signal }),
 };
 
-/** The COUPON_* code from an ApiError body, or null for anything else. */
-export function couponErrorCode(error: unknown): CouponErrorCode | null {
-  if (!(error instanceof ApiError)) return null;
-  const body = error.body;
-  const code = typeof body === "object" && body !== null && "code" in body ? body.code : null;
-  return typeof code === "string" && code.startsWith("COUPON_") ? (code as CouponErrorCode) : null;
-}
+export const couponErrorCode = (error: unknown) => apiErrorCode<CouponErrorCode>(error, "COUPON_");
