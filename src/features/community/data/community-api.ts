@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { ApiError, apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import type { AdminCommunityPostRecord, CommunityErrorCode, CommunityPostCommand, CommunityPostRecord } from "./contract";
 
@@ -12,14 +11,10 @@ export const communityApi = {
   adminPosts: (signal?: AbortSignal) =>
     apiFetch<AdminCommunityPostRecord[]>(apiEndpoints.adminCommunityPosts, { ...read, signal }),
 
-  async savePost(id: string | null, command: CommunityPostCommand) {
-    const csrf = await getCsrfToken();
-    return apiFetch<AdminCommunityPostRecord>(id ? apiEndpoints.adminCommunityPost(id) : apiEndpoints.adminCommunityPosts, {
-      method: id ? "PUT" : "POST",
-      headers: { [csrf.headerName]: csrf.token },
-      body: JSON.stringify(command),
-    });
-  },
+  savePost: (id: string | null, command: CommunityPostCommand) =>
+    id
+      ? apiSend<AdminCommunityPostRecord>("PUT", apiEndpoints.adminCommunityPost(id), command)
+      : apiSend<AdminCommunityPostRecord>("POST", apiEndpoints.adminCommunityPosts, command),
 };
 
 /** The COMMUNITY_* code from an ApiError body, or null for anything else. */

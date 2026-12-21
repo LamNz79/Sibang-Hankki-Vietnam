@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type RestaurantImage = {
@@ -24,18 +23,9 @@ export const getOwnerMedia = (signal?: AbortSignal, restaurantId?: string) =>
     { cache: "no-store", signal },
   );
 
-async function mutate<T>(path: string, method: "POST" | "PUT" | "DELETE", body?: unknown) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-}
-
 export const createRestaurantImage = (input: RestaurantImageInput, restaurantId?: string) =>
-  mutate<RestaurantImage>(mediaPaths(restaurantId).collection, "POST", input);
+  apiSend<RestaurantImage>("POST", mediaPaths(restaurantId).collection, input);
 export const updateRestaurantImage = ({ id, ...input }: RestaurantImage, restaurantId?: string) =>
-  mutate<RestaurantImage>(mediaPaths(restaurantId).item(id), "PUT", input);
+  apiSend<RestaurantImage>("PUT", mediaPaths(restaurantId).item(id), input);
 export const deleteRestaurantImage = (id: string, restaurantId?: string) =>
-  mutate<void>(mediaPaths(restaurantId).item(id), "DELETE");
+  apiSend<void>("DELETE", mediaPaths(restaurantId).item(id));

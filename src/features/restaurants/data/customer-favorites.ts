@@ -1,6 +1,5 @@
-import { getCsrfToken } from "@/features/auth/data/session";
 import type { RestaurantSummary } from "@/features/restaurants/data/api";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export function getCustomerFavorites(signal?: AbortSignal) {
@@ -10,18 +9,10 @@ export function getCustomerFavorites(signal?: AbortSignal) {
   });
 }
 
-async function updateCustomerFavorite(slug: string, method: "PUT" | "DELETE") {
-  const csrf = await getCsrfToken();
-  return apiFetch<void>(apiEndpoints.customerFavorite(slug), {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-  });
-}
-
 export function saveCustomerFavorite(slug: string) {
-  return updateCustomerFavorite(slug, "PUT");
+  return apiSend<void>("PUT", apiEndpoints.customerFavorite(slug));
 }
 
 export function removeCustomerFavorite(slug: string) {
-  return updateCustomerFavorite(slug, "DELETE");
+  return apiSend<void>("DELETE", apiEndpoints.customerFavorite(slug));
 }

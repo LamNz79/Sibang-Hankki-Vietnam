@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type CustomerProfile = {
@@ -19,11 +18,6 @@ export function getCustomerProfile(signal?: AbortSignal) {
   });
 }
 
-export async function updateCustomerProfile(profile: CustomerProfileUpdate) {
-  const csrf = await getCsrfToken();
-  return apiFetch<CustomerProfile>(apiEndpoints.customerProfile, {
-    method: "PUT",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify(profile),
-  });
+export function updateCustomerProfile(profile: CustomerProfileUpdate) {
+  return apiSend<CustomerProfile>("PUT", apiEndpoints.customerProfile, profile);
 }

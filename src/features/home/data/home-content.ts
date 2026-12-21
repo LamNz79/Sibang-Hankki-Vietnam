@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type PublicHeroBanner = {
@@ -59,22 +58,13 @@ export function getSystemAdminHomeContent(signal?: AbortSignal) {
   });
 }
 
-async function put<T>(path: string, body: unknown) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method: "PUT",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify(body),
-  });
-}
-
 export function updateSystemAdminHeroBanner(input: AdminHeroBanner) {
-  return put<AdminHeroBanner>(apiEndpoints.systemAdminHomeContentHero, input);
+  return apiSend<AdminHeroBanner>("PUT", apiEndpoints.systemAdminHomeContentHero, input);
 }
 
 export function updateSystemAdminCityImage(input: AdminCityImage) {
   const { provinceCode, ...body } = input;
-  return put<AdminCityImage>(
+  return apiSend<AdminCityImage>("PUT", 
     apiEndpoints.systemAdminHomeContentCity(provinceCode),
     body,
   );

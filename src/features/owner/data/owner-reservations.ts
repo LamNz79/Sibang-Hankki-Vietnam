@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
-import { getCsrfToken } from "@/features/auth/data/session";
 import type { ReservationCouponRecord } from "@/features/coupons/data/contract";
 import type { OwnerReservation } from "@/features/owner/types";
 import {
@@ -9,7 +8,7 @@ import {
   VisitStatus,
   type ReservationPreOrder,
 } from "@/features/reservations/types";
-import { ApiError, apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import { createRandomId } from "@/lib/random-id";
 
@@ -230,18 +229,9 @@ export async function getOwnerReservation(id: string, signal?: AbortSignal) {
 }
 
 export async function createOwnerWalkIn(input: CreateOwnerWalkIn) {
-  const csrf = await getCsrfToken();
-  const record = await apiFetch<OwnerReservationRecord>(
-    apiEndpoints.ownerWalkIns,
-    {
-      method: "POST",
-      headers: {
-        [csrf.headerName]: csrf.token,
-        "Idempotency-Key": createRandomId(),
-      },
-      body: JSON.stringify(input),
-    },
-  );
+  const record = await apiSend<OwnerReservationRecord>("POST", apiEndpoints.ownerWalkIns, input, {
+    "Idempotency-Key": createRandomId(),
+  });
   return toOwnerReservation(record);
 }
 
@@ -249,13 +239,7 @@ async function postOwnerReservation(
   path: string,
   body?: unknown,
 ) {
-  const csrf = await getCsrfToken();
-  const record = await apiFetch<OwnerReservationRecord>(path, {
-    method: "POST",
-    headers: { [csrf.headerName]: csrf.token },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  return toOwnerReservation(record);
+  return toOwnerReservation(await apiSend<OwnerReservationRecord>("POST", path, body));
 }
 
 export function proposeAlternativeOwnerReservation(

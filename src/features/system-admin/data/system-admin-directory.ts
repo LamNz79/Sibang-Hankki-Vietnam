@@ -1,6 +1,5 @@
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
-import { getCsrfToken } from "@/features/auth/data/session";
 
 export type SystemAdminUserRole = "CUSTOMER" | "OWNER" | "STAFF" | "ADMIN";
 export type SystemAdminUserStatus = "ACTIVE" | "SUSPENDED" | "CLOSED";
@@ -193,109 +192,43 @@ export function getSystemAdminRestaurantAssignments(
   );
 }
 
-async function writeRestaurant<T>(
-  path: string,
-  method: "POST" | "PUT" | "DELETE",
-  input?: SystemAdminRestaurantInput,
-) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-    ...(input ? { body: JSON.stringify(input) } : {}),
-  });
-}
-
-async function writeUser<T>(
-  path: string,
-  method: "POST" | "PUT",
-  input: SystemAdminUserCreateInput | SystemAdminUserUpdateInput,
-) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify(input),
-  });
-}
-
 export function createSystemAdminUser(input: SystemAdminUserCreateInput) {
-  return writeUser<SystemAdminUser>(apiEndpoints.systemAdminUsers, "POST", input);
+  return apiSend<SystemAdminUser>("POST", apiEndpoints.systemAdminUsers, input);
 }
 
 export function updateSystemAdminUser(id: string, input: SystemAdminUserUpdateInput) {
-  return writeUser<SystemAdminUser>(apiEndpoints.systemAdminUser(id), "PUT", input);
+  return apiSend<SystemAdminUser>("PUT", apiEndpoints.systemAdminUser(id), input);
 }
 
-export async function setSystemAdminCustomerBirthDate(id: string, birthDate: string) {
-  const csrf = await getCsrfToken();
-  return apiFetch<void>(apiEndpoints.adminCustomerBirthDate(id), {
-    method: "PUT",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify({ birthDate }),
-  });
+export function setSystemAdminCustomerBirthDate(id: string, birthDate: string) {
+  return apiSend<void>("PUT", apiEndpoints.adminCustomerBirthDate(id), { birthDate });
 }
 
-export async function resetSystemAdminUserPassword(id: string, newPassword: string) {
-  const csrf = await getCsrfToken();
-  return apiFetch<void>(apiEndpoints.systemAdminUserPassword(id), {
-    method: "PATCH",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify({ newPassword }),
-  });
+export function resetSystemAdminUserPassword(id: string, newPassword: string) {
+  return apiSend<void>("PATCH", apiEndpoints.systemAdminUserPassword(id), { newPassword });
 }
 
 export function createSystemAdminRestaurant(input: SystemAdminRestaurantInput) {
-  return writeRestaurant<SystemAdminRestaurantDetail>(
-    apiEndpoints.systemAdminRestaurants,
-    "POST",
-    input,
-  );
+  return apiSend<SystemAdminRestaurantDetail>("POST", apiEndpoints.systemAdminRestaurants, input);
 }
 
 export function updateSystemAdminRestaurant(
   id: string,
   input: SystemAdminRestaurantInput,
 ) {
-  return writeRestaurant<SystemAdminRestaurantDetail>(
-    apiEndpoints.systemAdminRestaurant(id),
-    "PUT",
-    input,
-  );
+  return apiSend<SystemAdminRestaurantDetail>("PUT", apiEndpoints.systemAdminRestaurant(id), input);
 }
 
 export function archiveSystemAdminRestaurant(id: string) {
-  return writeRestaurant<void>(apiEndpoints.systemAdminRestaurant(id), "DELETE");
-}
-
-async function updateStatus<T>(path: string, status: string) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method: "PATCH",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify({ status }),
-  });
-}
-
-async function writeRestaurantAssignment<T>(
-  path: string,
-  method: "POST" | "PUT" | "DELETE",
-  input?: SystemAdminRestaurantAssignmentInput,
-) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-    ...(input ? { body: JSON.stringify(input) } : {}),
-  });
+  return apiSend<void>("DELETE", apiEndpoints.systemAdminRestaurant(id));
 }
 
 export function createSystemAdminRestaurantAssignment(
   input: SystemAdminRestaurantAssignmentInput,
 ) {
-  return writeRestaurantAssignment<SystemAdminRestaurantAssignment>(
-    apiEndpoints.systemAdminRestaurantAssignments,
+  return apiSend<SystemAdminRestaurantAssignment>(
     "POST",
+    apiEndpoints.systemAdminRestaurantAssignments,
     input,
   );
 }
@@ -304,28 +237,22 @@ export function updateSystemAdminRestaurantAssignment(
   userId: string,
   input: SystemAdminRestaurantAssignmentInput,
 ) {
-  return writeRestaurantAssignment<SystemAdminRestaurantAssignment>(
-    apiEndpoints.systemAdminRestaurantAssignment(userId),
+  return apiSend<SystemAdminRestaurantAssignment>(
     "PUT",
+    apiEndpoints.systemAdminRestaurantAssignment(userId),
     input,
   );
 }
 
 export function removeSystemAdminRestaurantAssignment(userId: string) {
-  return writeRestaurantAssignment<void>(
-    apiEndpoints.systemAdminRestaurantAssignment(userId),
-    "DELETE",
-  );
+  return apiSend<void>("DELETE", apiEndpoints.systemAdminRestaurantAssignment(userId));
 }
 
 export function updateSystemAdminUserStatus(
   id: string,
   status: Extract<SystemAdminUserStatus, "ACTIVE" | "SUSPENDED">,
 ) {
-  return updateStatus<SystemAdminUser>(
-    apiEndpoints.systemAdminUserStatus(id),
-    status,
-  );
+  return apiSend<SystemAdminUser>("PATCH", apiEndpoints.systemAdminUserStatus(id), { status });
 }
 
 export function updateSystemAdminRestaurantStatus(
@@ -335,8 +262,5 @@ export function updateSystemAdminRestaurantStatus(
     "PENDING" | "ACTIVE" | "CHANGES_REQUESTED" | "SUSPENDED"
   >,
 ) {
-  return updateStatus<SystemAdminRestaurant>(
-    apiEndpoints.systemAdminRestaurantStatus(id),
-    status,
-  );
+  return apiSend<SystemAdminRestaurant>("PATCH", apiEndpoints.systemAdminRestaurantStatus(id), { status });
 }
