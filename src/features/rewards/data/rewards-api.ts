@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { ApiError, apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import type {
   BirthdayRuleCommand,
@@ -10,28 +9,23 @@ import type {
   RewardsSummaryRecord,
 } from "./contract";
 
-async function put<T>(path: string, body: unknown) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, { method: "PUT", headers: { [csrf.headerName]: csrf.token }, body: JSON.stringify(body) });
-}
-
 const read = { cache: "no-store" } as const;
 
 export const rewardsApi = {
   myRewards: (signal?: AbortSignal) =>
     apiFetch<RewardsSummaryRecord>(apiEndpoints.customerRewards, { ...read, signal }),
-  setBirthDate: (birthDate: string) => put<void>(apiEndpoints.customerBirthDate, { birthDate }),
+  setBirthDate: (birthDate: string) => apiSend<void>("PUT", apiEndpoints.customerBirthDate, { birthDate }),
 
   // A 204 comes back as undefined: no program / no birthday coupon yet.
   ownerProgram: async (signal?: AbortSignal) =>
     (await apiFetch<RewardProgramRecord | undefined>(apiEndpoints.ownerRewardProgram, { ...read, signal })) ?? null,
   saveOwnerProgram: (command: RewardProgramCommand) =>
-    put<RewardProgramRecord>(apiEndpoints.ownerRewardProgram, command),
+    apiSend<RewardProgramRecord>("PUT", apiEndpoints.ownerRewardProgram, command),
 
   birthdayRule: async (signal?: AbortSignal) =>
     (await apiFetch<BirthdayRuleRecord | undefined>(apiEndpoints.adminBirthdayReward, { ...read, signal })) ?? null,
   saveBirthdayRule: (command: BirthdayRuleCommand) =>
-    put<BirthdayRuleRecord>(apiEndpoints.adminBirthdayReward, command),
+    apiSend<BirthdayRuleRecord>("PUT", apiEndpoints.adminBirthdayReward, command),
 };
 
 /** The REWARD_* code from an ApiError body, or null for anything else. */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type QueryClient, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getRestaurants } from "@/features/restaurants/data/api";
 import {
   cancelCustomerReservation,
@@ -51,6 +51,19 @@ export function getAccountReservationsRefreshInterval(
   return data === null || isUnauthorized(error)
     ? false
     : RESERVATION_REFRESH_MS;
+}
+
+/** Puts a changed reservation in every cache the screens read, so the list and the detail page agree. */
+export function storeUpdatedReservation(queryClient: QueryClient, updated: CustomerReservation) {
+  queryClient.setQueryData(["customer-reservations", updated.id], updated);
+  // The detail page prefers this entry for account bookings; only they have a query behind it.
+  if (updated.accountLinked) {
+    queryClient.setQueryData(["customer-account-reservations", updated.id], updated);
+  }
+  queryClient.setQueryData<CustomerReservation[] | null>(
+    ["customer-account-reservations"],
+    (reservations) => reservations?.map((item) => (item.id === updated.id ? updated : item)) ?? reservations,
+  );
 }
 
 /**
@@ -149,23 +162,7 @@ export function useRespondToAlternativeProposal(
       if (!reservation) throw new Error("Reservation is unavailable");
       return respondToAlternativeProposal(reservation, action);
     },
-    onSuccess: (updated) => {
-      queryClient.setQueryData(
-        ["customer-reservations", updated.id],
-        updated,
-      );
-      queryClient.setQueryData(
-        ["customer-account-reservations", updated.id],
-        updated,
-      );
-      queryClient.setQueryData<CustomerReservation[] | null>(
-        ["customer-account-reservations"],
-        (reservations) =>
-          reservations?.map((item) =>
-            item.id === updated.id ? updated : item,
-          ) ?? reservations,
-      );
-    },
+    onSuccess: (updated) => storeUpdatedReservation(queryClient, updated),
   });
 }
 
@@ -180,18 +177,7 @@ export function useRequestAnotherTime(
     },
     onSuccess: (updated) => {
       if (updated.managementToken) saveReservation(updated);
-      queryClient.setQueryData(["customer-reservations", updated.id], updated);
-      queryClient.setQueryData(
-        ["customer-account-reservations", updated.id],
-        updated,
-      );
-      queryClient.setQueryData<CustomerReservation[] | null>(
-        ["customer-account-reservations"],
-        (reservations) =>
-          reservations?.map((item) =>
-            item.id === updated.id ? updated : item,
-          ) ?? reservations,
-      );
+      storeUpdatedReservation(queryClient, updated);
     },
   });
 }
@@ -215,18 +201,7 @@ export function useRequestReservationChange(
     },
     onSuccess: (updated) => {
       if (updated.managementToken) saveReservation(updated);
-      queryClient.setQueryData(["customer-reservations", updated.id], updated);
-      queryClient.setQueryData(
-        ["customer-account-reservations", updated.id],
-        updated,
-      );
-      queryClient.setQueryData<CustomerReservation[] | null>(
-        ["customer-account-reservations"],
-        (reservations) =>
-          reservations?.map((item) =>
-            item.id === updated.id ? updated : item,
-          ) ?? reservations,
-      );
+      storeUpdatedReservation(queryClient, updated);
     },
   });
 }
@@ -241,21 +216,9 @@ export function useCancelCustomerReservation(
       return cancelCustomerReservation(reservation);
     },
     onSuccess: (cancelled) => {
-      queryClient.setQueryData(
-        ["customer-reservations", cancelled.id],
-        cancelled,
-      );
-      queryClient.setQueryData(
-        ["customer-account-reservations", cancelled.id],
-        cancelled,
-      );
-      queryClient.setQueryData<CustomerReservation[] | null>(
-        ["customer-account-reservations"],
-        (reservations) =>
-          reservations?.map((reservation) =>
-            reservation.id === cancelled.id ? cancelled : reservation,
-          ) ?? reservations,
-      );
+      storeUpdatedReservation(queryClient, cancelled);
+      // Cancelling releases an attached coupon back to the wallet.
+      return queryClient.invalidateQueries({ queryKey: ["coupons", "mine"] });
     },
   });
 }

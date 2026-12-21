@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type MenuCategory = { id: string; name: string; displayOrder: number };
@@ -34,24 +33,15 @@ const menuPaths = (restaurantId?: string) => restaurantId ? {
 export const getOwnerMenu = (signal?: AbortSignal, restaurantId?: string) =>
   apiFetch<OwnerMenu>(menuPaths(restaurantId).menu, { cache: "no-store", signal });
 
-async function mutate<T>(path: string, method: "POST" | "PUT" | "DELETE", body?: unknown) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-}
-
 export const createCategory = (input: CategoryInput, restaurantId?: string) =>
-  mutate<MenuCategory>(menuPaths(restaurantId).categories, "POST", input);
+  apiSend<MenuCategory>("POST", menuPaths(restaurantId).categories, input);
 export const updateCategory = ({ id, ...input }: MenuCategory, restaurantId?: string) =>
-  mutate<MenuCategory>(menuPaths(restaurantId).category(id), "PUT", input);
+  apiSend<MenuCategory>("PUT", menuPaths(restaurantId).category(id), input);
 export const deleteCategory = (id: string, restaurantId?: string) =>
-  mutate<void>(menuPaths(restaurantId).category(id), "DELETE");
+  apiSend<void>("DELETE", menuPaths(restaurantId).category(id));
 export const createItem = (input: ItemInput, restaurantId?: string) =>
-  mutate<MenuItem>(menuPaths(restaurantId).items, "POST", input);
+  apiSend<MenuItem>("POST", menuPaths(restaurantId).items, input);
 export const updateItem = ({ id, ...input }: MenuItem, restaurantId?: string) =>
-  mutate<MenuItem>(menuPaths(restaurantId).item(id), "PUT", input);
+  apiSend<MenuItem>("PUT", menuPaths(restaurantId).item(id), input);
 export const deleteItem = (id: string, restaurantId?: string) =>
-  mutate<void>(menuPaths(restaurantId).item(id), "DELETE");
+  apiSend<void>("DELETE", menuPaths(restaurantId).item(id));

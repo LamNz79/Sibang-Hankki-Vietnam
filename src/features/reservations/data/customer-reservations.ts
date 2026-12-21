@@ -3,10 +3,9 @@ import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
 import type { CustomerReservation, ReservationPreOrder } from "@/features/reservations/types";
 import { ReservationStatus, VisitStatus } from "@/features/reservations/types";
-import { getCsrfToken } from "@/features/auth/data/session";
 import type { ReservationCouponRecord } from "@/features/coupons/data/contract";
 import type { RestaurantSummary } from "@/features/restaurants/data/api";
-import { ApiError, apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 dayjs.extend(utc);
@@ -230,17 +229,9 @@ export async function respondToAlternativeProposal(
   if (!proposalId) throw new Error("Reservation proposal is unavailable");
 
   if (reservation.accountLinked) {
-    const csrf = await getCsrfToken();
-    const record = await apiFetch<CustomerReservationRecord>(
-      apiEndpoints.respondToCustomerAccountReservationProposal(
-        reservation.id,
-        proposalId,
-        action,
-      ),
-      {
-        method: "POST",
-        headers: { [csrf.headerName]: csrf.token },
-      },
+    const record = await apiSend<CustomerReservationRecord>(
+      "POST",
+      apiEndpoints.respondToCustomerAccountReservationProposal(reservation.id, proposalId, action),
     );
     return mergeCustomerReservation(reservation, record);
   }
@@ -272,19 +263,12 @@ export async function requestAnotherTime(
   const proposalId = reservation.alternativeProposal?.id;
   if (!proposalId) throw new Error("Reservation proposal is unavailable");
 
-  const body = JSON.stringify({ requestedDate, requestedTime });
+  const input = { requestedDate, requestedTime };
   if (reservation.accountLinked) {
-    const csrf = await getCsrfToken();
-    const record = await apiFetch<CustomerReservationRecord>(
-      apiEndpoints.requestAnotherTimeForCustomerAccountReservation(
-        reservation.id,
-        proposalId,
-      ),
-      {
-        method: "POST",
-        headers: { [csrf.headerName]: csrf.token },
-        body,
-      },
+    const record = await apiSend<CustomerReservationRecord>(
+      "POST",
+      apiEndpoints.requestAnotherTimeForCustomerAccountReservation(reservation.id, proposalId),
+      input,
     );
     return mergeCustomerReservation(reservation, record);
   }
@@ -302,7 +286,7 @@ export async function requestAnotherTime(
       headers: {
         "X-Reservation-Management-Token": reservation.managementToken,
       },
-      body,
+      body: JSON.stringify(input),
     },
   );
   return mergeCustomerReservation(reservation, record);
@@ -314,16 +298,12 @@ export async function requestReservationChange(
   requestedTime: string,
   message?: string,
 ) {
-  const body = JSON.stringify({ requestedDate, requestedTime, message });
+  const input = { requestedDate, requestedTime, message };
   if (reservation.accountLinked) {
-    const csrf = await getCsrfToken();
-    const record = await apiFetch<CustomerReservationRecord>(
+    const record = await apiSend<CustomerReservationRecord>(
+      "POST",
       apiEndpoints.requestCustomerAccountReservationChange(reservation.id),
-      {
-        method: "POST",
-        headers: { [csrf.headerName]: csrf.token },
-        body,
-      },
+      input,
     );
     return mergeCustomerReservation(reservation, record);
   }
@@ -338,7 +318,7 @@ export async function requestReservationChange(
       headers: {
         "X-Reservation-Management-Token": reservation.managementToken,
       },
-      body,
+      body: JSON.stringify(input),
     },
   );
   return mergeCustomerReservation(reservation, record);
@@ -346,13 +326,9 @@ export async function requestReservationChange(
 
 export async function cancelCustomerReservation(stored: CustomerReservation) {
   if (stored.accountLinked) {
-    const csrf = await getCsrfToken();
-    const record = await apiFetch<CustomerReservationRecord>(
+    const record = await apiSend<CustomerReservationRecord>(
+      "POST",
       apiEndpoints.cancelCustomerAccountReservation(stored.id),
-      {
-        method: "POST",
-        headers: { [csrf.headerName]: csrf.token },
-      },
     );
     return mergeCustomerReservation(stored, record);
   }
@@ -382,13 +358,9 @@ export async function issueCustomerCheckInToken(
   reservation: CustomerReservation,
 ) {
   if (reservation.accountLinked) {
-    const csrf = await getCsrfToken();
-    const response = await apiFetch<CheckInTokenResponse>(
+    const response = await apiSend<CheckInTokenResponse>(
+      "POST",
       apiEndpoints.customerAccountReservationCheckInToken(reservation.id),
-      {
-        method: "POST",
-        headers: { [csrf.headerName]: csrf.token },
-      },
     );
     return response.checkInToken;
   }

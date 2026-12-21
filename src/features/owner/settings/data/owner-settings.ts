@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type ConfirmationMode = "AUTO" | "MANUAL" | "HYBRID";
@@ -43,11 +42,6 @@ export function getOwnerSettings(signal?: AbortSignal) {
   });
 }
 
-export async function updateOwnerSettings(settings: OwnerSettingsUpdate) {
-  const csrf = await getCsrfToken();
-  return apiFetch<OwnerSettings>(apiEndpoints.ownerSettings, {
-    method: "PUT",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify(settings),
-  });
+export function updateOwnerSettings(settings: OwnerSettingsUpdate) {
+  return apiSend<OwnerSettings>("PUT", apiEndpoints.ownerSettings, settings);
 }

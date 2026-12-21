@@ -1,5 +1,4 @@
-import { getCsrfToken } from "@/features/auth/data/session";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type DisplayDensity = "COMFORTABLE" | "COMPACT";
@@ -29,19 +28,10 @@ export function getAccountPreferences(signal?: AbortSignal) {
   });
 }
 
-export async function updateAccountPreferences(input: AccountPreferences) {
-  const csrf = await getCsrfToken();
-  return apiFetch<AccountPreferences>(apiEndpoints.accountPreferences, {
-    method: "PUT",
-    headers: { [csrf.headerName]: csrf.token },
-    body: JSON.stringify(input),
-  });
+export function updateAccountPreferences(input: AccountPreferences) {
+  return apiSend<AccountPreferences>("PUT", apiEndpoints.accountPreferences, input);
 }
 
-export async function resetAccountPreferences() {
-  const csrf = await getCsrfToken();
-  return apiFetch<void>(apiEndpoints.accountPreferences, {
-    method: "DELETE",
-    headers: { [csrf.headerName]: csrf.token },
-  });
+export function resetAccountPreferences() {
+  return apiSend<void>("DELETE", apiEndpoints.accountPreferences);
 }

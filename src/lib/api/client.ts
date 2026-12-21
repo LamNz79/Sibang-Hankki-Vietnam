@@ -1,4 +1,6 @@
 // src/lib/api/client.ts
+import { apiEndpoints } from "./endpoints";
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -37,4 +39,28 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   }
 
   return (res.status === 204 ? undefined : await res.json()) as T;
+}
+export type CsrfToken = {
+  headerName: string;
+  parameterName: string;
+  token: string;
+};
+
+export function getCsrfToken() {
+  return apiFetch<CsrfToken>(apiEndpoints.authCsrf, { cache: "no-store" });
+}
+
+/** A write the backend guards with CSRF: fetches a fresh token, then sends `body` (if any) as JSON. */
+export async function apiSend<T>(
+  method: "POST" | "PUT" | "PATCH" | "DELETE",
+  path: string,
+  body?: unknown,
+  headers?: Record<string, string>,
+): Promise<T> {
+  const csrf = await getCsrfToken();
+  return apiFetch<T>(path, {
+    method,
+    headers: { ...headers, [csrf.headerName]: csrf.token },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
 }

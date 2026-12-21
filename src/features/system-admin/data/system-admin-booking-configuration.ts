@@ -1,11 +1,10 @@
-import { getCsrfToken } from "@/features/auth/data/session";
 import type {
   BusinessHour,
   BusinessHoursUpdate,
   SlotRegeneration,
 } from "@/features/owner/settings/data/business-hours";
 import type { ConfirmationMode } from "@/features/owner/settings/data/owner-settings";
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 
 export type SystemAdminBookingSettings = {
@@ -22,15 +21,6 @@ export type SystemAdminBookingSettings = {
   noShowGraceMinutes: number | null;
 };
 
-async function write<T>(path: string, method: "PUT" | "POST", body?: unknown) {
-  const csrf = await getCsrfToken();
-  return apiFetch<T>(path, {
-    method,
-    headers: { [csrf.headerName]: csrf.token },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-}
-
 export function getSystemAdminBookingSettings(id: string, signal?: AbortSignal) {
   return apiFetch<SystemAdminBookingSettings>(
     apiEndpoints.systemAdminRestaurantBookingSettings(id),
@@ -42,9 +32,9 @@ export function updateSystemAdminBookingSettings(
   id: string,
   settings: SystemAdminBookingSettings,
 ) {
-  return write<SystemAdminBookingSettings>(
-    apiEndpoints.systemAdminRestaurantBookingSettings(id),
+  return apiSend<SystemAdminBookingSettings>(
     "PUT",
+    apiEndpoints.systemAdminRestaurantBookingSettings(id),
     settings,
   );
 }
@@ -57,16 +47,16 @@ export function getSystemAdminBusinessHours(id: string, signal?: AbortSignal) {
 }
 
 export function updateSystemAdminBusinessHours(id: string, hours: BusinessHour[]) {
-  return write<BusinessHoursUpdate>(
-    apiEndpoints.systemAdminRestaurantBusinessHours(id),
+  return apiSend<BusinessHoursUpdate>(
     "PUT",
+    apiEndpoints.systemAdminRestaurantBusinessHours(id),
     { hours },
   );
 }
 
 export function regenerateSystemAdminRestaurantSlots(id: string) {
-  return write<SlotRegeneration>(
-    apiEndpoints.regenerateSystemAdminRestaurantSlots(id),
+  return apiSend<SlotRegeneration>(
     "POST",
+    apiEndpoints.regenerateSystemAdminRestaurantSlots(id),
   );
 }
