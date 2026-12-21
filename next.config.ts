@@ -20,7 +20,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const backend = process.env.API_BASE_URL ?? "http://localhost:8080";
-    return ["auth", "account", "customer", "owner", "admin", "venue", "locations", "restaurants"].map((scope) => ({
+    // Every top-level /api path in src/lib/api/endpoints.ts except "reservations", which has its own route handler.
+    return ["auth", "account", "customer", "owner", "admin", "venue", "locations", "restaurants", "home-content"].map((scope) => ({
       source: `/api/${scope}/:path*`,
       destination: `${backend}/api/${scope}/:path*`,
     }));
