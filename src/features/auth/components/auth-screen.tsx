@@ -20,6 +20,7 @@ import { IconArrowLeft, IconToolsKitchen3 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { login, registerCustomer } from "@/features/auth/data/session";
+import { isValidPhone } from "@/features/reservations/domain/phone";
 import { LanguageSelect } from "@/features/i18n";
 import { ApiError } from "@/lib/api/client";
 import { uiColors, uiShadows } from "@/theme";
@@ -33,6 +34,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   const isSignUp = mode === "signUp";
   const alternateHref = isSignUp ? "/login" : "/sign-up";
   const [submitting, setSubmitting] = useState(false);
+  const [phoneInvalid, setPhoneInvalid] = useState(false);
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -52,11 +54,15 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
               ? "/owner"
               : "/",
         );
-      } catch {
+      } catch (error) {
         notifications.show({
           color: "red",
           title: t("login.errorTitle"),
-          message: t("login.errorMessage"),
+          message: t(
+            error instanceof ApiError && error.status === 401
+              ? "login.errorMessage"
+              : "login.connectionError",
+          ),
         });
       } finally {
         setSubmitting(false);
@@ -65,12 +71,19 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
     }
 
     const form = new FormData(event.currentTarget);
+    const phone = String(form.get("phone") ?? "").trim();
+    if (!isValidPhone(phone)) {
+      setPhoneInvalid(true);
+      (event.currentTarget.elements.namedItem("phone") as HTMLInputElement).focus();
+      return;
+    }
     setSubmitting(true);
     try {
       await registerCustomer({
         userid: String(form.get("userid") ?? ""),
         email: String(form.get("email") ?? ""),
         name: String(form.get("fullName") ?? ""),
+        phone,
         password: String(form.get("password") ?? ""),
       });
       notifications.show({
@@ -155,6 +168,19 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
                     label={t("fields.fullName")}
                     placeholder={t("fields.fullNamePlaceholder")}
                     autoComplete="name"
+                    required
+                  />
+                ) : null}
+                {isSignUp ? (
+                  <TextInput
+                    name="phone"
+                    type="tel"
+                    label={t("fields.phone")}
+                    placeholder={t("fields.phonePlaceholder")}
+                    autoComplete="tel"
+                    maxLength={30}
+                    error={phoneInvalid ? t("fields.phoneInvalid") : undefined}
+                    onChange={() => setPhoneInvalid(false)}
                     required
                   />
                 ) : null}

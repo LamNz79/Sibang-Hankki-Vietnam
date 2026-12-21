@@ -32,6 +32,7 @@ type OwnerReservationRecord = {
   coupon?: ReservationCouponRecord | null;
   createdAt: string;
   updatedAt: string;
+  cancelledByCustomerAt?: string | null;
   alternativeProposal?: {
     id: string;
     startsAt: string;
@@ -187,6 +188,7 @@ export function toOwnerReservation(record: OwnerReservationRecord): OwnerReserva
     visits: 0,
     points: 0,
     customerResponse,
+    cancelledByCustomerAt: record.cancelledByCustomerAt ?? undefined,
   };
 }
 

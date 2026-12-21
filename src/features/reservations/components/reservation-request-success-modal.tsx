@@ -52,13 +52,13 @@ export function ReservationRequestSuccessModal({
       opened={opened}
       onClose={onClose}
       centered
+      size={528}
       title={null}
       radius="xl"
       padding="xl"
       overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
       styles={{
         inner: { padding: 16 },
-        content: { width: "100%", maxWidth: 528 },
         body: { paddingTop: 8 },
       }}
     >

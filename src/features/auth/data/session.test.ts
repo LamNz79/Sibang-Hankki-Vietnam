@@ -13,6 +13,7 @@ describe("customer registration", () => {
       userid: "customer01",
       email: "customer@example.com",
       name: "Customer Name",
+      phone: "0901234567",
       password: " Customer@2026 ",
     };
     const customer = {

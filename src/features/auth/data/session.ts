@@ -12,10 +12,11 @@ export type CustomerRegistration = {
   userid: string;
   email: string;
   name: string;
+  phone: string;
   password: string;
 };
 
-export type RegisteredCustomer = Omit<CustomerRegistration, "password"> & {
+export type RegisteredCustomer = Omit<CustomerRegistration, "phone" | "password"> & {
   id: string;
   role: "CUSTOMER";
 };

@@ -267,11 +267,11 @@ export function CustomerAlternativeProposalCard({
         opened={declineOpened}
         onClose={() => setDeclineOpened(false)}
         centered
+        size={528}
         radius="xl"
         title={<Text fw={800}>{t("declineTitle")}</Text>}
         styles={{
           inner: { padding: 16 },
-          content: { width: "100%", maxWidth: 528 },
         }}
       >
         <Stack gap="lg">

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { ActionIcon, Badge, Box, Button, Card, Group, Image, Modal, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconCash, IconClock, IconExternalLink, IconHeart, IconMapPin, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
+import { IconCash, IconClock, IconExternalLink, IconHeart, IconMapPin, IconPhone, IconPhoto, IconToolsKitchen2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { MobileShell } from "@/components/layout/customer";
 import { RestaurantNewsSection } from "@/features/community/components/restaurant-news-section";
@@ -205,6 +205,15 @@ export function RestaurantDetailsScreen({
             </Stack>
           </Group>
         </Box>
+        {restaurant.phone ? (
+          <Group gap="sm" wrap="nowrap" px="md" py="sm" style={{ borderTop: `1px solid ${uiColors.border}` }}>
+            <IconPhone size={18} color={uiColors.textSecondary} style={{ flexShrink: 0 }} />
+            <Text size="sm" fw={650} c={uiColors.textPrimary} style={{ flex: 1, minWidth: 0 }}>{restaurant.phone}</Text>
+            <Button component="a" href={`tel:${restaurant.phone.replace(/[^\d+]/g, "")}`} variant="light" color="warmCoral" radius="md" size="xs">
+              {t("call")}
+            </Button>
+          </Group>
+        ) : null}
       </Card>
 
       <Card radius="lg" p="lg" style={{ border: `1px solid ${uiColors.border}`, background: uiColors.brandPrimarySoft }}>

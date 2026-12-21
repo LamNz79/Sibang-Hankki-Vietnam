@@ -5,6 +5,7 @@ import { Alert, Button, Loader, Stack } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { PrimaryActionButton } from "@/components/ui";
+import { OwnerDashboardAlerts } from "@/features/owner/dashboard/components/owner-dashboard-alerts";
 import { OwnerDashboardOverview } from "@/features/owner/dashboard/components/owner-dashboard-overview";
 import { OwnerDashboardToolbar } from "@/features/owner/dashboard/components/owner-dashboard-toolbar";
 import { OwnerFilterDrawer } from "@/features/owner/dashboard/components/owner-filter-drawer";
@@ -48,6 +49,13 @@ export function OwnerDashboardScreen() {
         }
       >
         <Stack gap="lg">
+          {!dashboard.reservationsLoading && !dashboard.reservationsError ? (
+            <OwnerDashboardAlerts
+              pending={dashboard.pendingReservations}
+              cancellations={dashboard.customerCancellations}
+            />
+          ) : null}
+
           <OwnerDashboardToolbar
             dateLabel={dateLabel}
             selectedDate={dashboard.selectedDate}
@@ -84,9 +92,6 @@ export function OwnerDashboardScreen() {
           !dashboard.isRefining ? (
             <OwnerDashboardOverview
               summary={dashboard.summary}
-              actionRequiredReservations={
-                dashboard.actionRequiredReservations
-              }
               nextArrival={dashboard.nextArrival}
             />
           ) : null}

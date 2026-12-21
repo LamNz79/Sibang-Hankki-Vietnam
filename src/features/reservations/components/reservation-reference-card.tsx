@@ -37,11 +37,11 @@ export function ReservationReferenceCard({
       }}
     >
       <Group justify="space-between" wrap="nowrap">
-        <Stack gap={2}>
+        <Stack gap={2} miw={0}>
           <Text size="xs" c={uiColors.textSecondary}>
             {t("label")}
           </Text>
-          <Text fw={800} c={uiColors.textPrimary}>
+          <Text fw={800} c={uiColors.textPrimary} style={{ overflowWrap: "anywhere" }}>
             {reference}
           </Text>
         </Stack>
