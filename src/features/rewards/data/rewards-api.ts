@@ -1,4 +1,4 @@
-import { ApiError, apiFetch, apiSend } from "@/lib/api/client";
+import { apiErrorCode, apiFetch, apiSend } from "@/lib/api/client";
 import { apiEndpoints } from "@/lib/api/endpoints";
 import type {
   BirthdayRuleCommand,
@@ -28,10 +28,4 @@ export const rewardsApi = {
     apiSend<BirthdayRuleRecord>("PUT", apiEndpoints.adminBirthdayReward, command),
 };
 
-/** The REWARD_* code from an ApiError body, or null for anything else. */
-export function rewardErrorCode(error: unknown): RewardErrorCode | null {
-  if (!(error instanceof ApiError)) return null;
-  const body = error.body;
-  const code = typeof body === "object" && body !== null && "code" in body ? body.code : null;
-  return typeof code === "string" && code.startsWith("REWARD_") ? (code as RewardErrorCode) : null;
-}
+export const rewardErrorCode = (error: unknown) => apiErrorCode<RewardErrorCode>(error, "REWARD_");

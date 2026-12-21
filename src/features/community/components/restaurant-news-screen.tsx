@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Group, Loader, SegmentedControl, Text, Title } from "@mantine/core";
+import { Button, Group, SegmentedControl, Text, Title } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
+import { QueryState } from "@/components/ui";
 import { useSaveRestaurantAction } from "@/features/restaurants/hooks/use-save-restaurant-action";
 import { uiColors } from "@/theme";
 import type { CommunityPostTypeCode } from "../data/contract";
@@ -45,10 +46,8 @@ export function RestaurantNewsScreen({ restaurant }: { restaurant: { slug: strin
           { value: "OFFER", label: t("type.OFFER") },
         ]}
       />
-      {posts.isError ? (
-        <Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>
-      ) : !visible ? (
-        <Group justify="center" py="xl"><Loader color="warmCoral" /></Group>
+      {posts.isError || !visible ? (
+        <QueryState isError={posts.isError} errorText={t("loadError")} />
       ) : visible.length === 0 ? (
         <Text ta="center" c={uiColors.textSecondary} py="lg">{t("empty")}</Text>
       ) : (

@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import { Anchor, Box, Group, Loader, Progress, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { useTranslations } from "next-intl";
+import { Anchor, Box, Group, Progress, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconCake, IconCheck, IconChevronRight, IconGift, IconRotate, IconStarFilled } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
-import { SectionTitle, StatusBadge, SurfaceCard } from "@/components/ui";
+import { QueryState, SectionTitle, StatusBadge, SurfaceCard } from "@/components/ui";
 import { useCouponFormat } from "@/features/coupons/components/coupon-format";
 import type { Coupon } from "@/features/coupons/domain/coupons";
 import { useMyCoupons } from "@/features/coupons/hooks/use-coupons";
-import { restaurantTimeZone } from "@/lib/date-time";
 import { uiColors } from "@/theme";
 import type { RewardActivityTypeCode, StampCardRecord } from "../data/contract";
 import { stampSlots, unusedRewards, visitsRemaining } from "../domain/rewards";
@@ -93,28 +92,15 @@ function StampCard({ card, rewards }: { card: StampCardRecord; rewards: Coupon[]
 
 export function RewardsScreen() {
   const t = useTranslations("Rewards");
-  const locale = useLocale();
+  const { date, lastDay } = useCouponFormat();
   const { data, isPending, isError } = useMyRewards();
   const wallet = useMyCoupons();
   const rewards = unusedRewards(data?.recentActivity ?? [], wallet.data ?? []);
-  const date = (value: string, withYear = false) =>
-    new Intl.DateTimeFormat(locale, {
-      day: "numeric",
-      month: "short",
-      timeZone: restaurantTimeZone,
-      ...(withYear ? { year: "numeric" } : {}),
-    }).format(new Date(value));
-  // validUntil is exclusive; show the last day that still counts.
-  const lastDay = (validUntil: string) => date(new Date(Date.parse(validUntil) - 1).toISOString());
 
   return (
     <MobileShell title={t("title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
       {isPending || isError ? (
-        isError ? (
-          <Text ta="center" c={uiColors.textSecondary}>{t("loadError")}</Text>
-        ) : (
-          <Group justify="center" py="xl"><Loader color="warmCoral" /></Group>
-        )
+        <QueryState isError={isError} errorText={t("loadError")} />
       ) : (
         <>
           <Title order={2}>{t("heading")}</Title>
@@ -141,7 +127,7 @@ export function RewardsScreen() {
                     <Text size="xs" fw={800} tt="uppercase" c={uiColors.accentVipText}>{t("birthday.label")}</Text>
                     <Text fw={800}>{data.birthdayReward.title}</Text>
                     <Text size="sm" c={uiColors.textSecondary}>
-                      {t("birthday.available", { from: date(data.birthdayReward.validFrom), until: lastDay(data.birthdayReward.validUntil) })}
+                      {t("birthday.available", { from: date(data.birthdayReward.validFrom, false), until: lastDay(data.birthdayReward.validUntil, false) })}
                     </Text>
                     <Group gap={6}>
                       <StatusBadge tone="success">{t("birthday.saved")}</StatusBadge>
@@ -184,7 +170,7 @@ export function RewardsScreen() {
                     <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
                       <Text size="sm" fw={700}>{t(`activity.${item.type}.title`)}</Text>
                       <Text size="xs" c={uiColors.textSecondary}>
-                        {item.restaurantName} · {date(item.occurredAt, true)}
+                        {item.restaurantName} · {date(item.occurredAt)}
                       </Text>
                     </Stack>
                     {item.type === "REWARD_ISSUED" ? (
