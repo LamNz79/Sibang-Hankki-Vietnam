@@ -15,6 +15,7 @@ import {
 import { useDisclosure } from "@mantine/hooks";
 import {
   IconCalendarEvent,
+  IconGift,
   IconLayoutDashboard,
   IconPhoto,
   IconToolsKitchen2,
@@ -37,6 +38,7 @@ const adminNavigation = [
   { href: "/admin/menu", labelKey: "menu", icon: IconToolsKitchen2, ownerOnly: true },
   { href: "/admin/media", labelKey: "media", icon: IconPhoto, ownerOnly: true },
   { href: "/admin/coupons", labelKey: "coupons", icon: IconTicket, ownerOnly: true },
+  { href: "/admin/rewards", labelKey: "rewards", icon: IconGift, ownerOnly: true },
   { href: "/admin/settings", labelKey: "settings", icon: IconSettings, ownerOnly: true },
 ] as const;
 
