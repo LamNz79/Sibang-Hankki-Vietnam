@@ -26,10 +26,10 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
-import { PrimaryActionButton, QueryState, StatusBadge, SurfaceCard } from "@/components/ui";
+import { PrimaryActionButton, QueryState, SignInPrompt, StatusBadge, SurfaceCard } from "@/components/ui";
 import { LanguageSelect } from "@/features/i18n";
 import { useOwnerRestaurantContext } from "@/features/owner/hooks/use-owner-restaurant-context";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, isSignedOut } from "@/lib/api/client";
 import { createRandomId } from "@/lib/random-id";
 import { uiColors } from "@/theme";
 import type { WaitlistTicket } from "../domain/waitlist";
@@ -44,20 +44,6 @@ import {
   useWaitlistEntry,
 } from "../hooks/use-waitlist";
 import { QrScanBox } from "./qr-scan-box";
-
-const isSignedOut = (error: unknown) => error instanceof ApiError && (error.status === 401 || error.status === 403);
-
-function SignInPrompt() {
-  const t = useTranslations("Waitlist");
-  return (
-    <SurfaceCard p="lg">
-      <Stack align="center" gap="sm">
-        <Text ta="center">{t("signIn")}</Text>
-        <Button component={Link} href="/login" variant="light" color="warmCoral">{t("signInAction")}</Button>
-      </Stack>
-    </SurfaceCard>
-  );
-}
 
 const registerErrorKeys = {
   WAITLIST_ALREADY_QUEUED: "alreadyQueued",
@@ -230,7 +216,7 @@ export function CustomerWaitlistHomeScreen() {
   return (
     <MobileShell title={t("title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
       {signedOut ? (
-        <SignInPrompt />
+        <SignInPrompt text={tWaitlist("signIn")} />
       ) : (
         <>
           <SurfaceCard p="lg">
@@ -290,7 +276,7 @@ export function CustomerWaitlistScreen({ entryId }: { entryId: string }) {
   );
 
   if (!ticket) {
-    if (isSignedOut(error)) return shell(<SignInPrompt />);
+    if (isSignedOut(error)) return shell(<SignInPrompt text={tWaitlist("signIn")} />);
     if (error instanceof ApiError && error.status === 404) return shell(<Text ta="center">{t("notFound")}</Text>);
     return shell(<QueryState isError={isError} errorText={tWaitlist("loadError")} />);
   }

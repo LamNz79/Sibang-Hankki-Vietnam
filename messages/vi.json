@@ -2027,7 +2027,6 @@
     },
     "loadError": "Không tải được hàng chờ. Vui lòng thử lại.",
     "signIn": "Đăng nhập để xem QR thành viên và phiếu chờ của bạn.",
-    "signInAction": "Đăng nhập",
     "mine": {
       "title": "Hàng chờ",
       "qrTitle": "QR thành viên của tôi",
@@ -2305,6 +2304,7 @@
     }
   },
   "Coupons": {
+    "signIn": "Đăng nhập để xem coupon của bạn.",
     "wallet": {
       "title": "Coupon của tôi",
       "available": "Dùng được {count}",
@@ -2524,6 +2524,7 @@
     "notFoundDescription": "Trang này không tồn tại hoặc đã được chuyển đi."
   },
   "Rewards": {
+    "signIn": "Đăng nhập để xem phần thưởng của bạn.",
     "title": "Phần thưởng của tôi",
     "heading": "Quán quen của bạn",
     "card": "Thẻ tem",

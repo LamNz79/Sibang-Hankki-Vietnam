@@ -30,7 +30,7 @@ export function CouponWalletScreen() {
   const f = useCouponFormat();
   const { t } = f;
   const [tab, setTab] = useState<WalletTab>("available");
-  const { data: coupons = [], isPending, isError } = useMyCoupons();
+  const { data: coupons = [], isPending, isError, error } = useMyCoupons();
   const visible = coupons.filter((coupon) => tabOf(coupon.status) === tab);
 
   return (
@@ -51,7 +51,7 @@ export function CouponWalletScreen() {
       />
 
       {isPending || isError ? (
-        <QueryState isError={isError} errorText={t("loadError")} />
+        <QueryState isError={isError} errorText={t("loadError")} error={error} signInText={t("signIn")} />
       ) : visible.length === 0 ? (
         <Stack align="center" gap="xs" py="md">
           <Text ta="center" c={uiColors.textSecondary}>{t("wallet.empty")}</Text>
@@ -113,12 +113,12 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 export function CouponDetailScreen({ couponId }: { couponId: string }) {
   const f = useCouponFormat();
   const { t, money } = f;
-  const { data: coupon, isPending, isError } = useMyCoupon(couponId);
+  const { data: coupon, isPending, isError, error } = useMyCoupon(couponId);
   if (coupon === null) notFound();
   if (isPending || isError || !coupon) {
     return (
       <MobileShell title={t("wallet.title")} backHref="/my/coupons" bottomNav={<BottomNav activePath="/my" />}>
-        <QueryState isError={isError} errorText={t("loadError")} />
+        <QueryState isError={isError} errorText={t("loadError")} error={error} signInText={t("signIn")} />
       </MobileShell>
     );
   }
@@ -212,7 +212,7 @@ export function ApplyCouponScreen({ reservationId }: { reservationId: string }) 
   if (isLoading || coupons.isPending || coupons.isError) {
     return (
       <MobileShell title={t("apply.title")} backHref={backHref} bottomNav={<BottomNav activePath="/reservations" />}>
-        <QueryState isError={coupons.isError} errorText={t("loadError")} />
+        <QueryState isError={coupons.isError} errorText={t("loadError")} error={coupons.error} signInText={t("signIn")} />
       </MobileShell>
     );
   }

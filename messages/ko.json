@@ -2027,7 +2027,6 @@
     },
     "loadError": "대기 정보를 불러오지 못했습니다. 다시 시도해 주세요.",
     "signIn": "로그인하면 회원 QR과 대기표를 볼 수 있습니다.",
-    "signInAction": "로그인",
     "mine": {
       "title": "대기",
       "qrTitle": "내 회원 QR",
@@ -2305,6 +2304,7 @@
     }
   },
   "Coupons": {
+    "signIn": "로그인하면 내 쿠폰을 볼 수 있습니다.",
     "wallet": {
       "title": "내 쿠폰",
       "available": "사용 가능 {count}",
@@ -2524,6 +2524,7 @@
     "notFoundDescription": "이 페이지는 존재하지 않거나 이동되었습니다."
   },
   "Rewards": {
+    "signIn": "로그인하면 내 리워드를 볼 수 있습니다.",
     "title": "내 리워드",
     "heading": "단골 매장",
     "card": "스탬프 카드",

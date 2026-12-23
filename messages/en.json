@@ -2027,7 +2027,6 @@
     },
     "loadError": "Could not load the waitlist. Please try again.",
     "signIn": "Sign in to see your member QR and waiting tickets.",
-    "signInAction": "Sign in",
     "mine": {
       "title": "Waitlist",
       "qrTitle": "My member QR",
@@ -2305,6 +2304,7 @@
     }
   },
   "Coupons": {
+    "signIn": "Log in to see your coupons.",
     "wallet": {
       "title": "My coupons",
       "available": "Available {count}",
@@ -2524,6 +2524,7 @@
     "notFoundDescription": "This page does not exist or has moved."
   },
   "Rewards": {
+    "signIn": "Log in to see your rewards.",
     "title": "My rewards",
     "heading": "Your regular spots",
     "card": "Stamp card",

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Anchor, Box, Button, Group, Progress, Stack, Text, ThemeIcon, Title, UnstyledButton } from "@mantine/core";
 import { IconCake, IconCheck, IconChevronDown, IconChevronRight, IconGift, IconRotate, IconStarFilled } from "@tabler/icons-react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
-import { QueryState, SectionTitle, StatusBadge, SurfaceCard } from "@/components/ui";
+import { QueryState, SectionTitle, SurfaceCard } from "@/components/ui";
 import { useCouponFormat } from "@/features/coupons/components/coupon-format";
 import type { Coupon } from "@/features/coupons/domain/coupons";
 import { useMyCoupons } from "@/features/coupons/hooks/use-coupons";
@@ -108,7 +108,7 @@ function StampCard({ card, rewards, initiallyOpen }: { card: StampCardRecord; re
 export function RewardsScreen() {
   const t = useTranslations("Rewards");
   const { date, lastDay } = useCouponFormat();
-  const { data, isPending, isError } = useMyRewards();
+  const { data, isPending, isError, error } = useMyRewards();
   const wallet = useMyCoupons();
   const rewards = unusedRewards(data?.recentActivity ?? [], wallet.data ?? []);
   const cards = sortStampCards(data?.stampCards ?? [], rewards);
@@ -119,7 +119,7 @@ export function RewardsScreen() {
   return (
     <MobileShell title={t("title")} backHref="/my" bottomNav={<BottomNav activePath="/my" />}>
       {isPending || isError ? (
-        <QueryState isError={isError} errorText={t("loadError")} />
+        <QueryState isError={isError} errorText={t("loadError")} error={error} signInText={t("signIn")} />
       ) : (
         <>
           <Title order={2}>{t("heading")}</Title>
@@ -154,9 +154,7 @@ export function RewardsScreen() {
                     <Text size="sm" c={uiColors.textSecondary}>
                       {t("birthday.available", { from: date(data.birthdayReward.validFrom, false), until: lastDay(data.birthdayReward.validUntil, false) })}
                     </Text>
-                    <Group gap={6}>
-                      <StatusBadge tone="success">{t("birthday.saved")}</StatusBadge>
-                    </Group>
+                    <Text size="xs" fw={700} c={uiColors.statusSuccessText}>{t("birthday.saved")}</Text>
                   </Stack>
                   <Group gap={2} wrap="nowrap">
                     <Text size="sm" fw={700} c={uiColors.brandPrimary}>{t("birthday.viewCoupon")}</Text>
