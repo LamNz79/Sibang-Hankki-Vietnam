@@ -10,5 +10,6 @@ describe("restaurant admin navigation", () => {
     ]);
     expect(getAdminNavigation("OWNER").map(({ href }) => href)).toContain("/admin/settings");
     expect(getAdminNavigation("OWNER").map(({ href }) => href)).toContain("/admin/coupons");
+    expect(getAdminNavigation("OWNER").map(({ href }) => href)).toContain("/admin/rewards");
   });
 });

@@ -16,22 +16,23 @@ import {
   type RewardCouponForm,
 } from "./reward-coupon-fields";
 
-/** The restaurant's visit-stamp program: goal, on/off and the reward coupon the restaurant pays for. */
 export function OwnerRewardProgramScreen() {
   const t = useTranslations("Rewards.owner");
-  const program = useRewardProgram();
   return (
     <OwnerShell title={t("title")} backHref="/owner/settings">
-      {program.isPending ? (
-        <Group justify="center" py="xl"><Loader /></Group>
-      ) : program.isError ? (
-        <Alert color="red">{t("loadError")}</Alert>
-      ) : (
-        // Keyed so a saved program resets the form to what the server stored.
-        <ProgramForm key={program.data?.updatedAt ?? "new"} program={program.data} />
-      )}
+      <RewardProgramPanel />
     </OwnerShell>
   );
+}
+
+/** The restaurant's visit-stamp program: goal, on/off and the reward coupon the restaurant pays for. */
+export function RewardProgramPanel() {
+  const t = useTranslations("Rewards.owner");
+  const program = useRewardProgram();
+  if (program.isPending) return <Group justify="center" py="xl"><Loader /></Group>;
+  if (program.isError) return <Alert color="red">{t("loadError")}</Alert>;
+  // Keyed so a saved program resets the form to what the server stored.
+  return <ProgramForm key={program.data?.updatedAt ?? "new"} program={program.data} />;
 }
 
 function ProgramForm({ program }: { program: RewardProgramRecord | null }) {
