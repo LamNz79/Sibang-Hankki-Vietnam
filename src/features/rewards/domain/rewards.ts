@@ -26,3 +26,24 @@ export function unusedRewards(activity: RewardActivityRecord[], wallet: Coupon[]
 export function visitsRemaining(card: StampCard): number {
   return Math.max(0, card.goalVisits - Math.max(0, card.stamps));
 }
+
+/** Cards with a reward to use come first, then the ones closest to their next reward. */
+export function sortStampCards<T extends StampCard & { restaurant: { slug: string } }>(cards: T[], rewards: Coupon[]): T[] {
+  const ready = new Set(rewards.map(({ restaurantSlug }) => restaurantSlug));
+  return [...cards].sort(
+    (a, b) =>
+      Number(ready.has(b.restaurant.slug)) - Number(ready.has(a.restaurant.slug)) ||
+      visitsRemaining(a) - visitsRemaining(b),
+  );
+}
+
+/** The visit that completes a card logs a stamp and a reward at the same instant; show them as one entry. */
+export function mergeCompletedCards(activity: RewardActivityRecord[]): (RewardActivityRecord & { completedCard: boolean })[] {
+  const key = (item: RewardActivityRecord) => `${item.restaurantName}|${item.occurredAt}`;
+  const keysOf = (type: RewardActivityRecord["type"]) => new Set(activity.filter((item) => item.type === type).map(key));
+  const stamps = keysOf("STAMP_EARNED");
+  const rewards = keysOf("REWARD_ISSUED");
+  return activity
+    .filter((item) => item.type !== "STAMP_EARNED" || !rewards.has(key(item)))
+    .map((item) => ({ ...item, completedCard: item.type === "REWARD_ISSUED" && stamps.has(key(item)) }));
+}

@@ -2525,14 +2525,16 @@
   },
   "Rewards": {
     "title": "My rewards",
-    "heading": "Your regular spot",
-    "visitRewards": "Visit rewards",
+    "heading": "Your regular spots",
+    "card": "Stamp card",
     "visits": "{count} of {goal} visits",
     "remaining": "{count, plural, one {# more visit} other {# more visits}} to unlock {reward}.",
     "goalReached": "Goal reached! Your reward coupon is in My coupons.",
-    "rewardReady": "Your reward is ready: {reward}",
+    "rewardReady": "Card complete! Reward ready: {reward}",
     "rewardApplied": "Your reward is attached to a booking: {reward}",
-    "newCard": "Your new card",
+    "newCard": "Next stamp card",
+    "book": "Book a table",
+    "showAllCards": "Show all {count} restaurants",
     "noStamps": "Complete a visit to earn your first stamp.",
     "birthday": {
       "label": "Birthday reward",
@@ -2548,6 +2550,8 @@
     "activity": {
       "title": "Recent activity",
       "empty": "No activity yet.",
+      "showAll": "Show all",
+      "cardCompleted": "Card complete, reward coupon issued",
       "STAMP_EARNED": {
         "title": "Completed visit",
         "delta": "+1 stamp"

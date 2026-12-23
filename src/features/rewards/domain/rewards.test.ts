@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Coupon } from "@/features/coupons/domain/coupons";
 import type { RewardActivityRecord } from "../data/contract";
-import { stampSlots, unusedRewards, visitsRemaining } from "./rewards";
+import { mergeCompletedCards, sortStampCards, stampSlots, unusedRewards, visitsRemaining } from "./rewards";
 
 const coupon = (id: string, patch: Partial<Coupon> = {}): Coupon => ({
   id, ruleId: "r", fundedBy: "restaurant", status: "available", title: "Free tea", description: null,
@@ -33,5 +33,22 @@ describe("stamp card", () => {
     expect(stampSlots({ goalVisits: 3, stamps: 7 })).toEqual([true, true, true]);
     expect(stampSlots({ goalVisits: 2, stamps: -1 })).toEqual([false, false]);
     expect(visitsRemaining({ goalVisits: 3, stamps: 7 })).toBe(0);
+  });
+});
+
+describe("sortStampCards", () => {
+  it("puts cards with a reward first, then the closest to the goal", () => {
+    const card = (slug: string, stamps: number, goalVisits: number) => ({ restaurant: { slug }, stamps, goalVisits });
+    const cards = [card("far", 2, 10), card("near", 4, 5), card("anan", 0, 5)];
+    expect(sortStampCards(cards, [coupon("reward")]).map(({ restaurant }) => restaurant.slug)).toEqual(["anan", "near", "far"]);
+  });
+});
+
+describe("mergeCompletedCards", () => {
+  it("folds the last stamp into its reward and keeps other entries", () => {
+    const earlier = { ...activity("s1", "STAMP_EARNED"), occurredAt: "2026-12-14T00:00:00Z" };
+    const birthday = { ...activity("b"), restaurantName: "Sibang" };
+    const merged = mergeCompletedCards([activity("reward"), activity("s2", "STAMP_EARNED"), birthday, earlier]);
+    expect(merged.map(({ id, completedCard }) => [id, completedCard])).toEqual([["reward", true], ["b", false], ["s1", false]]);
   });
 });
