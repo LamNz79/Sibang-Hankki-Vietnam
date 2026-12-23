@@ -25,7 +25,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 export function BirthdayRewardScreen() {
   const t = useTranslations("Rewards");
   const f = useCouponFormat();
-  const { data, isPending, isError } = useMyRewards();
+  const { data, isPending, isError, error } = useMyRewards();
   const reward = data?.birthdayReward;
   const shell = (children: React.ReactNode) => (
     <MobileShell title={t("birthday.detailTitle")} backHref="/my/rewards" bottomNav={<BottomNav activePath="/my" />}>
@@ -33,7 +33,7 @@ export function BirthdayRewardScreen() {
     </MobileShell>
   );
 
-  if (isPending || isError) return shell(<QueryState isError={isError} errorText={t("loadError")} />);
+  if (isPending || isError) return shell(<QueryState isError={isError} errorText={t("loadError")} error={error} signInText={t("signIn")} />);
   if (!reward) return shell(<Text ta="center" c={uiColors.textSecondary}>{t("birthday.none")}</Text>);
 
   const available = reward.status === "AVAILABLE";

@@ -65,6 +65,10 @@ export async function apiSend<T>(
   });
 }
 
+/** The request needs an account and there is no session (or not one with access). */
+export const isSignedOut = (error: unknown) =>
+  error instanceof ApiError && (error.status === 401 || error.status === 403);
+
 /** The backend's error `code` (e.g. "COUPON_EXPIRED") when it starts with `prefix`; null for network errors, 5xx and other codes. */
 export function apiErrorCode<C extends string = string>(error: unknown, prefix = ""): C | null {
   if (!(error instanceof ApiError)) return null;
