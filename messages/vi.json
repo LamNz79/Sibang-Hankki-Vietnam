@@ -2526,13 +2526,15 @@
   "Rewards": {
     "title": "Phần thưởng của tôi",
     "heading": "Quán quen của bạn",
-    "visitRewards": "Thưởng lượt ghé",
+    "card": "Thẻ tem",
     "visits": "{count}/{goal} lượt ghé",
     "remaining": "Còn {count} lượt ghé nữa để nhận {reward}.",
     "goalReached": "Đã đạt mục tiêu! Coupon thưởng đã có trong Coupon của tôi.",
-    "rewardReady": "Quà của bạn đã sẵn sàng: {reward}",
+    "rewardReady": "Đã đủ tem! Quà sẵn sàng: {reward}",
     "rewardApplied": "Quà của bạn đang gắn với một lượt đặt bàn: {reward}",
-    "newCard": "Thẻ tem mới",
+    "newCard": "Thẻ tem tiếp theo",
+    "book": "Đặt bàn",
+    "showAllCards": "Xem tất cả {count} quán",
     "noStamps": "Hoàn thành một lượt ghé để nhận tem đầu tiên.",
     "birthday": {
       "label": "Quà sinh nhật",
@@ -2548,6 +2550,8 @@
     "activity": {
       "title": "Hoạt động gần đây",
       "empty": "Chưa có hoạt động nào.",
+      "showAll": "Xem tất cả",
+      "cardCompleted": "Đủ tem, nhận coupon thưởng",
       "STAMP_EARNED": {
         "title": "Đã hoàn thành lượt ghé",
         "delta": "+1 tem"
