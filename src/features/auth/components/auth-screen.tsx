@@ -22,7 +22,7 @@ import { useState } from "react";
 import { login, registerCustomer } from "@/features/auth/data/session";
 import { isValidPhone } from "@/features/reservations/domain/phone";
 import { LanguageSelect } from "@/features/i18n";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, apiErrorCode } from "@/lib/api/client";
 import { uiColors, uiShadows } from "@/theme";
 
 type AuthMode = "login" | "signUp";
@@ -35,6 +35,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   const alternateHref = isSignUp ? "/login" : "/sign-up";
   const [submitting, setSubmitting] = useState(false);
   const [phoneInvalid, setPhoneInvalid] = useState(false);
+  const [emailTaken, setEmailTaken] = useState(false);
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -70,11 +71,12 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
       return;
     }
 
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const phone = String(form.get("phone") ?? "").trim();
     if (!isValidPhone(phone)) {
       setPhoneInvalid(true);
-      (event.currentTarget.elements.namedItem("phone") as HTMLInputElement).focus();
+      (formElement.elements.namedItem("phone") as HTMLInputElement).focus();
       return;
     }
     setSubmitting(true);
@@ -93,6 +95,11 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
       });
       router.push("/login");
     } catch (error) {
+      if (apiErrorCode(error) === "EMAIL_TAKEN") {
+        setEmailTaken(true);
+        (formElement.elements.namedItem("email") as HTMLInputElement).focus();
+        return;
+      }
       notifications.show({
         color: "red",
         title: t("signUp.errorTitle"),
@@ -191,6 +198,8 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
                     label={t("fields.email")}
                     placeholder={t("fields.emailPlaceholder")}
                     autoComplete="email"
+                    error={emailTaken ? t("signUp.emailTaken") : undefined}
+                    onChange={() => setEmailTaken(false)}
                     required
                   />
                 ) : null}
