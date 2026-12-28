@@ -2,7 +2,7 @@
 
 import "dayjs/locale/ko";
 import "dayjs/locale/vi";
-import { MantineProvider } from "@mantine/core";
+import { MantineProvider, mergeThemeOverrides } from "@mantine/core";
 import { DatesProvider } from "@mantine/dates";
 import { Notifications } from "@mantine/notifications";
 import { useLocale } from "next-intl";
@@ -10,6 +10,11 @@ import { isSignedOut } from "@/lib/api/client";
 import { appTheme } from "@/theme";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+// Korean writes the year first; the other languages keep Mantine's "MMMM YYYY".
+const koreanTheme = mergeThemeOverrides(appTheme, {
+  components: { MonthLevel: { defaultProps: { monthLabelFormat: "YYYY년 M월" } } },
+});
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
@@ -22,7 +27,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
   return (
     <QueryClientProvider client={queryClient}>
-      <MantineProvider theme={appTheme}>
+      <MantineProvider theme={locale === "ko" ? koreanTheme : appTheme}>
         <DatesProvider settings={{ locale }}>
           <Notifications position="top-right" />
           {children}

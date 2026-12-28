@@ -167,7 +167,7 @@ export function RewardsScreen() {
 
           {data.birthDate ? (
             <Text size="sm" c={uiColors.textSecondary}>
-              {t("birthDate.current", { date: data.birthDate.split("-").reverse().join("/") })}
+              {t("birthDate.current", { date: date(data.birthDate) })}
             </Text>
           ) : (
             <BirthDateCard />
