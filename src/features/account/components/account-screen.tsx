@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import dayjs from "dayjs";
 import {
   ActionIcon,
   Alert,
@@ -35,7 +34,7 @@ import {
   IconGift,
 } from "@tabler/icons-react";
 import type { Icon } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { BottomNav, MobileShell } from "@/components/layout/customer";
 import { SurfaceCard, WorkspaceSwitcher } from "@/components/ui";
@@ -56,7 +55,7 @@ import { VisitStatus } from "@/features/reservations/types";
 import { ApiError, apiErrorCode } from "@/lib/api/client";
 import { uiColors } from "@/theme";
 import { useSavedRestaurants } from "@/features/restaurants/hooks/use-saved-restaurants";
-import { getRestaurantDateTimeKey } from "@/lib/date-time";
+import { getRestaurantDateTimeKey, restaurantTimeZone, toRestaurantDate } from "@/lib/date-time";
 
 /** Configuration accepted by a row in the customer account menu. */
 type AccountMenuItemProps = {
@@ -113,6 +112,7 @@ function AccountMenuItem({
 /** Customer profile overview with reservation summary and account navigation. */
 export function AccountScreen() {
   const t = useTranslations("Account");
+  const format = useFormatter();
   const router = useRouter();
   const queryClient = useQueryClient();
   const reservations = useCustomerReservations();
@@ -353,7 +353,10 @@ export function AccountScreen() {
                   <Group gap={5} wrap="nowrap">
                     <IconClock size={14} color={uiColors.textSecondary} />
                     <Text size="xs" c={uiColors.textSecondary}>
-                      {dayjs(getReservationDisplaySlot(latestCompletedVisit).date).format("DD/MM/YYYY")} · {t("completed")}
+                      {format.dateTime(toRestaurantDate(getReservationDisplaySlot(latestCompletedVisit).date), {
+                        dateStyle: "medium",
+                        timeZone: restaurantTimeZone,
+                      })} · {t("completed")}
                     </Text>
                   </Group>
                 </Stack>

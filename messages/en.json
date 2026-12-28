@@ -333,7 +333,7 @@
     "footerGuests": "{count, plural, one {# guest} other {# guests}}",
     "submit": {
       "change": "Request this time",
-      "reservation": "Request reservation",
+      "reservation": "Send booking request",
       "selectTime": "Select an available time",
       "review": "Review booking"
     },
@@ -368,7 +368,7 @@
       "title": "Requests and pre-order",
       "description": "Optional information for the restaurant to prepare before you arrive.",
       "specialRequest": "Special request (optional)",
-      "specialRequestPlaceholder": "For example: window seat, child chair, or allergy information",
+      "specialRequestPlaceholder": "For example: window seat, high chair, or allergy information",
       "menu": {
         "title": "Choose dishes (optional)",
         "description": "Select dishes and quantities to include in your pre-order request.",
@@ -389,14 +389,14 @@
       "preOrderDescription": "Your note is shared with the restaurant together with any dishes you selected.",
       "preOrderNoteOnly": "Food note (optional)",
       "preOrderNoteOnlyDescription": "Tell the restaurant about dishes to prepare or dietary preferences.",
-      "preOrderPlaceholder": "For example: no peanuts or separate the sauce",
+      "preOrderPlaceholder": "For example: no peanuts, or sauce on the side",
       "preOrderBelowMinimum": "Pre-orders at this restaurant start from {amount, number} VND. Add more dishes or clear your selection."
     },
     "errors": {
-      "changeTitle": "Unable to change this reservation",
+      "changeTitle": "Unable to change this booking",
       "changeDescription": "A time-change request is already waiting for the restaurant.",
-      "submissionTitle": "Unable to send reservation",
-      "submissionDescription": "Check your information and try again.",
+      "submissionTitle": "Could not send your booking request",
+      "submissionDescription": "Check your details and try again.",
       "preOrder": {
         "disabled": "This restaurant no longer accepts pre-orders. Remove your selected dishes and try again.",
         "menuChanged": "Some selected dishes are no longer available. Refresh the page and review your selection.",
@@ -410,7 +410,7 @@
       "errorDescription": "Available times could not be loaded.",
       "retry": "Try again",
       "confirmationTitle": "Restaurant confirmation required",
-      "confirmationDescription": "Choose an available time and send your request. The reservation will remain pending until the restaurant confirms it."
+      "confirmationDescription": "Choose an available time and send your request. Your booking stays pending until the restaurant confirms it."
     },
     "success": {
       "changeTitle": "New time request sent",
@@ -627,11 +627,11 @@
     },
     "overview": {
       "summary": {
-        "bookings": "{count, plural, one {# table} other {# tables}}",
+        "bookings": "{count, plural, one {# booking} other {# bookings}}",
         "guests": "{count, plural, one {# guest} other {# guests}}",
         "preOrders": "{count, plural, one {# pre-order} other {# pre-orders}}",
-        "vipGuests": "{count} VIP",
-        "pendingPreOrders": "{count} menu to review"
+        "vipGuests": "{count, plural, one {# VIP} other {# VIPs}}",
+        "pendingPreOrders": "{count, plural, one {# pre-order} other {# pre-orders}} to review"
       },
       "nextArrival": "Next arrival",
       "vip": "VIP",
@@ -653,11 +653,11 @@
       "guestDetails": "Guest details",
       "selectAny": "Select any",
       "reset": "Reset",
-      "show": "Show {count} reservations",
+      "show": "Show {count, plural, one {# reservation} other {# reservations}}",
       "statuses": {
         "all": "All",
         "pending": "Pending",
-        "waitingGuest": "Waiting guest",
+        "waitingGuest": "Waiting for guest",
         "confirmed": "Confirmed",
         "declined": "Declined",
         "expired": "Expired",
@@ -696,7 +696,7 @@
     "alerts": {
       "today": "Today",
       "pendingTitle": "{count, plural, one {# request} other {# requests}} to confirm",
-      "cancelledTitle": "{count, plural, one {# booking} other {# bookings}} just cancelled by guests"
+      "cancelledTitle": "{count, plural, one {# booking} other {# bookings}} recently cancelled by guests"
     }
   },
   "OwnerReservationDetails": {
