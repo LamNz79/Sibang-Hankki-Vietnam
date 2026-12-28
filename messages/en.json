@@ -44,7 +44,8 @@
       "successMessage": "Log in with your new account.",
       "errorTitle": "Could not create account",
       "errorMessage": "Check your details and try again.",
-      "duplicateMessage": "That user ID is already taken. Choose another one."
+      "duplicateMessage": "That user ID is already taken. Choose another one.",
+      "emailTaken": "This email already has an account. Log in instead, or contact Sibang Hankki if you forgot your password."
     }
   },
   "Home": {
@@ -274,6 +275,7 @@
     "save": "Save changes",
     "saved": "Profile updated.",
     "saveError": "Could not update your profile.",
+    "emailTaken": "Another account already uses this email.",
     "loginRequired": "Log in to view your profile.",
     "loadError": "Could not load your profile.",
     "login": "Log in",

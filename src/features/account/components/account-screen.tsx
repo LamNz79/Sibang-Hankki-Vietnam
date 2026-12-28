@@ -53,7 +53,7 @@ import {
 } from "@/features/reservations/domain/selectors";
 import { useCustomerReservations } from "@/features/reservations/hooks/use-customer-reservations";
 import { VisitStatus } from "@/features/reservations/types";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, apiErrorCode } from "@/lib/api/client";
 import { uiColors } from "@/theme";
 import { useSavedRestaurants } from "@/features/restaurants/hooks/use-saved-restaurants";
 import { getRestaurantDateTimeKey } from "@/lib/date-time";
@@ -135,7 +135,11 @@ export function AccountScreen() {
       editor.close();
       notifications.show({ color: "teal", message: t("saved") });
     },
-    onError: () => notifications.show({ color: "red", message: t("saveError") }),
+    onError: (error) =>
+      notifications.show({
+        color: "red",
+        message: t(apiErrorCode(error) === "EMAIL_TAKEN" ? "emailTaken" : "saveError"),
+      }),
   });
   const signOut = useMutation({
     mutationFn: logout,

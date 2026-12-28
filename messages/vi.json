@@ -44,7 +44,8 @@
       "successMessage": "Hãy đăng nhập bằng tài khoản mới.",
       "errorTitle": "Không thể tạo tài khoản",
       "errorMessage": "Kiểm tra lại thông tin và thử lại.",
-      "duplicateMessage": "Tên đăng nhập này đã được sử dụng. Hãy chọn tên khác."
+      "duplicateMessage": "Tên đăng nhập này đã được sử dụng. Hãy chọn tên khác.",
+      "emailTaken": "Email này đã có tài khoản. Hãy đăng nhập, hoặc liên hệ Sibang Hankki nếu bạn quên mật khẩu."
     }
   },
   "Home": {
@@ -274,6 +275,7 @@
     "save": "Lưu thay đổi",
     "saved": "Đã cập nhật hồ sơ.",
     "saveError": "Không thể cập nhật hồ sơ.",
+    "emailTaken": "Email này đã được một tài khoản khác sử dụng.",
     "loginRequired": "Đăng nhập để xem hồ sơ của bạn.",
     "loadError": "Không thể tải hồ sơ của bạn.",
     "login": "Đăng nhập",
