@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError, apiFetch, isSignedOut } from "./client";
 
 afterEach(() => {
-  vi.useRealTimers();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -16,7 +16,8 @@ describe("isSignedOut", () => {
 
 describe("apiFetch", () => {
   it("keeps the timeout when the caller provides a signal", async () => {
-    vi.useFakeTimers();
+    const timeoutController = new AbortController();
+    vi.spyOn(AbortSignal, "timeout").mockReturnValue(timeoutController.signal);
     const fetchMock = vi.fn().mockReturnValue(new Promise(() => undefined));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -24,7 +25,7 @@ describe("apiFetch", () => {
     const signal = fetchMock.mock.calls[0][1].signal as AbortSignal;
 
     expect(signal.aborted).toBe(false);
-    vi.advanceTimersByTime(10_000);
+    timeoutController.abort();
     expect(signal.aborted).toBe(true);
   });
 });
